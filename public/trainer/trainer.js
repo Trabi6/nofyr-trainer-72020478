@@ -1434,6 +1434,8 @@ function initSpeechRecognition() {
 }
 
 function startScenario() {
+    unlockSpeechSynthesis();
+    try { unlockAudioContext(); } catch (e) {}
     try {
         if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
             addLog("Fehler: szenarien.js fehlt!", "alert");
