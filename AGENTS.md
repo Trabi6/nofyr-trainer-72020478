@@ -35,3 +35,4 @@ use the editor.
 - Persist trainer preferences in Lovable Cloud through a validated same-origin endpoint and an opaque HttpOnly device cookie; never store training preferences in browser storage.
 - Keep the preference table inaccessible through direct public reads; capability-scoped RPCs accept only the secret device token and supported settings.
 - Keep root metadata, favicon, and install manifest at the main app origin so installation opens the React home route.
+- Root index.html, szenarien.js, reaper.png, icons and manifest are a build-free GitHub Pages copy of the trainer (trainer.js inlined, preferences in localStorage since Pages has no server); regenerate it from public/trainer when the trainer changes.
