@@ -5,3 +5,8 @@
 - [x] Report browser-dependent voice and installation checks needing a real device.
 
 Real-device voice, audible output, wake-lock, and actual home-screen installation remain unverified; they require user interaction with a supported device.
+
+# v1.9.2
+- [ ] Blutungsstatus und gezielte Rückfragen einschließlich Hals-/Junktionalversorgung ergänzen.
+- [ ] Versionsanzeige und buildfreie Root-Kopie synchronisieren.
+- [ ] Regeln und beide App-Ansichten testen; bestehende Audiofunktionen auf unveränderten Stand prüfen.
