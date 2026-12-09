@@ -14,13 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      trainer_preferences: {
+        Row: {
+          device_hash: string
+          preferences: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_hash: string
+          preferences?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          device_hash?: string
+          preferences?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      read_trainer_preferences: {
+        Args: { device_token: string }
+        Returns: Json
+      }
+      write_trainer_preference: {
+        Args: {
+          device_token: string
+          preference_key: string
+          preference_value: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
