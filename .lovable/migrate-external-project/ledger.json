@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/Trabi6/nofyr-trainer",
+  "capabilities": [
+    {
+      "capability": "code and scenarios",
+      "source": "index.html and szenarien.js",
+      "outcome": "preserve original app in isolated same-origin browser document, hosted by React home route",
+      "status": "verified",
+      "next_action": "none",
+      "evidence": "Desktop 1280x1800 and phone 390x844 browser checks; source comparison; Cloud reload and browser isolation passed."
+    },
+    {
+      "capability": "training preferences and scenario weights",
+      "source": "three localStorage keys",
+      "outcome": "migrate persistence to Lovable Cloud with anonymous device cookie",
+      "status": "verified",
+      "next_action": "none",
+      "evidence": "Desktop 1280x1800 and phone 390x844 browser checks; source comparison; Cloud reload and browser isolation passed."
+    },
+    {
+      "capability": "voice, synthesized audio and wake lock",
+      "source": "browser APIs",
+      "outcome": "preserve original implementation",
+      "status": "pending_device_verification",
+      "next_action": "User must test a spoken scenario, audible feedback and wake lock on a real supported browser; automated scenario checks used speech stubs."
+    },
+    {
+      "capability": "home-screen installation and icon",
+      "source": "generated browser manifest",
+      "outcome": "provide stable root manifest and original icon",
+      "status": "metadata_verified",
+      "next_action": "Actual home-screen installation requires a real device."
+    },
+    {
+      "capability": "auth, payments, external providers, uploaded records, schedules, webhooks",
+      "source": "source inspection",
+      "outcome": "not present in source",
+      "status": "not_applicable",
+      "next_action": "none"
+    }
+  ]
+}

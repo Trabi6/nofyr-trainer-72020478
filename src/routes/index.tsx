@@ -1,23 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "No FYR – xABCDE Tactical Trainer" },
+    { name: "description", content: "Interaktives xABCDE-Training mit Sprachsteuerung, Einsatzszenarien und strukturiertem Debriefing." },
+    { property: "og:title", content: "No FYR – xABCDE Tactical Trainer" },
+    { property: "og:description", content: "Trainiere Untersuchung, Massnahmen und RTW-Uebergabe mit deinem virtuellen Buddy." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <iframe
+    title="No FYR Tactical Trainer"
+    src="/trainer/index.html"
+    allow="microphone; autoplay; screen-wake-lock"
+    className="trainer-frame"
+  />;
 }
