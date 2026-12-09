@@ -24,7 +24,7 @@ describe('v1.9.2 bleeding rules', () => {
     expect(run('bleedIsControlled(activeBleeds[0])')).toBe(false);
   });
   it('does not invent a bleed from an explicitly negative finding', () => {
-    const run = trainer(); run(`initScenarioBleeds({dispatch:'Keine Blutung',x:''},Date.now())`);
+    const run = trainer(); run(`initScenarioBleeds({dispatch:'Keine offensichtliche aeussere Blutung erkennbar',x:''},Date.now())`);
     expect(run('activeBleeds.length')).toBe(0);
   });
   it('requires a location before marking treatment controlled', () => {

@@ -201,6 +201,7 @@ function initScenarioBleeds(sc, nowMs) {
     pendingBleedReport = false;
     pendingBleedMaterialLocation = "";
     var combinedDesc = ((sc.dispatch || "") + " " + (sc.x || "")).toLowerCase();
+    combinedDesc = combinedDesc.replace(/\bkeine?\b[^.!?,;]*\bblutung(?:en)?\b[^.!?,;]*/g, "");
     var hasExplicitBleed = /\b(blut|blutet|blutung|spritzend|starke blutung|stark blutend|amputat|stumpfblutung|risswunde|schnittwunde|blutende wunde)\b/.test(combinedDesc);
     var isNegatedOnly = /\bkein[e]?\s+(blut|blutung|wunde)\b/.test(combinedDesc) && !/\b(blutet|spritzend|starke blutung|stark blutend|amputat)\b/.test(combinedDesc);
 
@@ -1654,7 +1655,7 @@ function processCommand(cmd, confidence) {
         return;
     }
 
-    if (hasAny(clean, ["blutung versorgen", "blutung behandeln", "blutung stoppen", "wunde versorgen"]) &&
+    if (/\b(blutung|wunde)\b.*\b(versorgen|behandeln|stoppen)\b/.test(clean) &&
         !hasAny(clean, ["druckverband", "tourniquet", "packing", "tamponade", "kompression", "druck"])) {
         pendingBleedMaterialLocation = clean;
         speak("Welches Material oder welche Maßnahme nutzt du: Druckverband, Tourniquet oder Wundpacking? Nenne auch die Stelle.", "buddy");

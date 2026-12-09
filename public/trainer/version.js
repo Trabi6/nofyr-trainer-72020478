@@ -7,6 +7,7 @@ var NOFYR_CHANGES = [
 ];
 (function () {
     function init() {
+        document.querySelectorAll("[data-current-version]").forEach(function(el) { el.textContent = NOFYR_VERSION; });
         var header = document.querySelector('header');
         if (!header || document.getElementById('versionInfo')) return;
         var st = document.createElement('style');
