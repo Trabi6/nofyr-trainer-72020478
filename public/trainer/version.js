@@ -1,12 +1,13 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.1";
+var NOFYR_VERSION = "v1.9.2";
 var NOFYR_CHANGES = [
-    "Beta-Fallauswahl (Zufallspool oder gezieltes Szenario)",
-    "Schalter für Entlastungspunktion (Spannungspneumothorax EIN/AUS)",
-    "Verbesserte Sprachausgabe und Mikrofonsteuerung für Android Chrome"
+    "Blutungs-Tracking (Lokalisation, Maßnahme und Versorgungsstatus)",
+    "Gezielte Buddy-Rückfragen bei Blutungen und Maßnahmen",
+    "Unterstützung für Hals-Kompression / Wundkompression"
 ];
 (function () {
     function init() {
+        document.querySelectorAll("[data-current-version]").forEach(function(el) { el.textContent = NOFYR_VERSION; });
         var header = document.querySelector('header');
         if (!header || document.getElementById('versionInfo')) return;
         var st = document.createElement('style');

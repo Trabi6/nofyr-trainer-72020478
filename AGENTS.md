@@ -37,3 +37,5 @@ use the editor.
 - Keep root metadata, favicon, and install manifest at the main app origin so installation opens the React home route.
 - Root index.html, szenarien.js, reaper.png, icons and manifest are a build-free GitHub Pages copy of the trainer (trainer.js inlined, preferences in localStorage since Pages has no server); regenerate it from public/trainer when the trainer changes.
 - App version and "Was ist neu?" list live only in version.js (public/trainer/version.js and its root copy, kept identical); bump both on every change so testers see the running version.
+
+- Bleeding status is derived from explicit location, suitable treatment and required neck/junctional compression; keep this logic in the standalone trainer so Pages and Cloud share the same training rules.
