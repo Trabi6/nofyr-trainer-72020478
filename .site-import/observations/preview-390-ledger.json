@@ -1,0 +1,37 @@
+{
+  "route": "/",
+  "layout": "preview-390-ledger",
+  "source": "GitHub repository original standalone application",
+  "checks": [
+    {
+      "control": "welcome and 3-step tour",
+      "result": "passed"
+    },
+    {
+      "control": "briefing open, scroll and close",
+      "result": "passed"
+    },
+    {
+      "control": "optional training toggle",
+      "result": "passed"
+    },
+    {
+      "control": "targeted scenario, handover, debrief, rating",
+      "result": "passed",
+      "speech": "stubbed; real microphone not verified"
+    },
+    {
+      "control": "next scenario",
+      "result": "passed"
+    },
+    {
+      "control": "bottom sections after wheel scrolling",
+      "result": "passed"
+    },
+    {
+      "control": "cloud preference reload and browser isolation",
+      "result": "passed"
+    }
+  ],
+  "evidence_directory": "/tmp/browser/nofyr-import"
+}
