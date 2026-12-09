@@ -1,9 +1,9 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
 var NOFYR_VERSION = "v1.9.1";
 var NOFYR_CHANGES = [
-    "Sprachausgabe und Spracherkennung wieder wie im bewährten v1.9-Stand (Android Chrome)",
-    "Versionsanzeige und „Was ist neu?“-Box hinzugefügt",
-    "Beta-Fallauswahl und Pneumothorax-Schalter unverändert verfügbar"
+    "Beta-Fallauswahl (Zufallspool oder gezieltes Szenario)",
+    "Schalter für Entlastungspunktion (Spannungspneumothorax EIN/AUS)",
+    "Verbesserte Sprachausgabe und Mikrofonsteuerung für Android Chrome"
 ];
 (function () {
     function init() {
@@ -19,8 +19,9 @@ var NOFYR_CHANGES = [
         var d = document.createElement('details');
         d.id = 'versionInfo';
         var s = document.createElement('summary');
-        s.innerHTML = '<span class="vbadge"></span><span>Was ist neu?</span>';
+        s.innerHTML = '<span class="vbadge"></span><span class="vtitle"></span>';
         s.firstChild.textContent = NOFYR_VERSION;
+        s.lastChild.textContent = 'Was ist neu in ' + NOFYR_VERSION + '?';
         var ul = document.createElement('ul');
         NOFYR_CHANGES.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
         d.appendChild(s); d.appendChild(ul);
