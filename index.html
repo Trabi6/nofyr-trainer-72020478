@@ -968,6 +968,9 @@
             gap: 8px;
         }
         .hidden { display: none !important; }
+        .bleed-tracking { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: 13px; line-height: 1.6; }
+        .bleed-tracking ul { margin: 6px 0; padding-left: 18px; }
+        .bleed-tracking small { color: var(--muted); }
     </style>
     <script>
         window.onerror = function(msg, url, line, col) {
@@ -1021,6 +1024,11 @@
             <div class="pill" id="pill-d">D</div>
             <div class="pill" id="pill-e">E</div>
         </div>
+        <section class="bleed-tracking hidden" id="bleedTracking" aria-label="Blutungsübersicht">
+            <strong id="bleedTrackingSummary" role="status"></strong>
+            <ul id="bleedTrackingList"></ul>
+            <small>Dokumentiert angesagte Maßnahmen – Blutungskontrolle vor Ort weiter prüfen.</small>
+        </section>
         <div class="hero-box" id="heroBox">
             <img width="1312" height="1199" fetchpriority="high" src="reaper.png" alt="No FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
             <div class="hero-caption">
@@ -1336,6 +1344,7 @@ window.trainerStore={getItem:function(k){try{return localStorage.getItem(k);}cat
 </script>
 <script>
 
+
 var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
@@ -1352,6 +1361,7 @@ var isTargetedTestRun = false;
 // Blutungs-Tracking (X) + Buddy-Rueckfrage auf Extremitaet/Stelle + Hals-Wundpacking-Kompression
 var activeBleeds = [];
 var pendingBleedLocationBleedId = null;
+var pendingBleedTreatment = null;
 
 function setStatusMessage(msg, colorHex) {
     if (!statusText) return;
@@ -1444,7 +1454,7 @@ function onScenarioSelectChange() {
             if (SCENARIOS[i].id === selectedScenarioId) {
                 if (isTensionPneumoScenario(SCENARIOS[i]) && !allowTensionPneumo) {
                     allowTensionPneumo = true;
-                    try { trainerStore.setItem('fyr_tension_pneumo_enabled', '1'); } catch (e) {}
+                    try { localStorage.setItem('fyr_tension_pneumo_enabled', '1'); } catch (e) {}
                     updatePneumoToggleUi();
                 }
                 break;
@@ -1486,7 +1496,8 @@ function detectRegionInfo(text) {
 
     var bodyPart = null;
     if (/\b(hals|kehle|nacken|kragen|halsschlagader|karotis)\b/.test(t)) bodyPart = "hals";
-    else if (/\b(oberarm|schulter|achsel)\b/.test(t)) bodyPart = "arm";
+    else if (/\b(achsel|leiste|junktional|junktionalbereich)\b/.test(t)) bodyPart = "junktional";
+    else if (/\b(oberarm|schulter)\b/.test(t)) bodyPart = "arm";
     else if (/\b(unterarm|ellbogen|handgelenk|hand)\b/.test(t)) bodyPart = "arm";
     else if (/\b(arm|arme)\b/.test(t)) bodyPart = "arm";
     else if (/\b(oberschenkel|leiste)\b/.test(t)) bodyPart = "bein";
@@ -1497,6 +1508,9 @@ function detectRegionInfo(text) {
     if (side) labelParts.push(side);
     if (/\b(halsschlagader|karotis)\b/.test(t)) labelParts.push("Hals (Halsschlagader)");
     else if (/\b(hals|kehle|nacken)\b/.test(t)) labelParts.push("Hals");
+    else if (/\bachsel\b/.test(t)) labelParts.push("Achsel");
+    else if (/\bleiste\b/.test(t)) labelParts.push("Leiste");
+    else if (/\bjunktional/.test(t)) labelParts.push("Junktionalbereich");
     else if (/\boberarm\b/.test(t)) labelParts.push("Oberarm");
     else if (/\bunterarm\b/.test(t)) labelParts.push("Unterarm");
     else if (/\b(hand|handgelenk)\b/.test(t)) labelParts.push("Hand");
@@ -1514,7 +1528,7 @@ function detectRegionInfo(text) {
 }
 
 function getPreferredToolForBodyPart(bodyPart, severityHint) {
-    if (bodyPart === "hals") return "Wundpacking + mehrminutige Kompression (oder Druckverband; kein Tourniquet)";
+    if (bodyPart === "hals" || bodyPart === "junktional") return "Wundpacking + mehrminutige Kompression (oder Druckverband; kein Tourniquet)";
     if (bodyPart === "arm" || bodyPart === "bein") {
         if (severityHint === "arterial" || severityHint === "massive") {
             return "Tourniquet (oder Wundpacking/Druckverband)";
@@ -1527,6 +1541,7 @@ function getPreferredToolForBodyPart(bodyPart, severityHint) {
 function initScenarioBleeds(sc, nowMs) {
     activeBleeds = [];
     pendingBleedLocationBleedId = null;
+    pendingBleedTreatment = null;
     var combinedDesc = ((sc.dispatch || "") + " " + (sc.x || "")).toLowerCase();
     var hasExplicitBleed = /\b(blut|blutet|blutung|spritzend|starke blutung|stark blutend|amputat|stumpfblutung|risswunde|schnittwunde|blutende wunde)\b/.test(combinedDesc);
     var isNegatedOnly = /\bkein[e]?\s+(blut|blutung|wunde)\b/.test(combinedDesc) && !/\b(blutet|spritzend|starke blutung|stark blutend|amputat)\b/.test(combinedDesc);
@@ -1556,6 +1571,7 @@ function initScenarioBleeds(sc, nowMs) {
             locationNote: ""
         });
     }
+    renderBleedTracking();
 }
 
 function registerHiddenBleedFound(locationDesc, stepNum) {
@@ -1583,29 +1599,57 @@ function registerHiddenBleedFound(locationDesc, stepNum) {
         locationMatched: null,
         locationNote: ""
     });
+    renderBleedTracking();
 }
 
-function findOpenBleedTarget(preferredRegion) {
-    if (preferredRegion && (preferredRegion.bodyPart || preferredRegion.label)) {
+function bleedIsControlled(b) {
+    return b.treatedAt !== null && b.locationMatched === true && !b.invalidTool &&
+        (!b.isNeckPacking || b.compressionContinued);
+}
+
+function escapeBleedText(value) {
+    return String(value || "").replace(/[&<>"']/g, function(c) {
+        return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c];
+    });
+}
+
+function renderBleedTracking() {
+    var box = document.getElementById('bleedTracking');
+    if (!box) return;
+    box.classList.toggle('hidden', mode === "idle");
+    var open = activeBleeds.filter(function(b) { return !bleedIsControlled(b); });
+    document.getElementById('bleedTrackingSummary').textContent = activeBleeds.length
+        ? "Blutungskontrolle (X): " + open.length + " offen · " + (activeBleeds.length - open.length) + " versorgt"
+        : "Blutungskontrolle (X): Keine kritische Blutung erkannt";
+    document.getElementById('bleedTrackingList').innerHTML = activeBleeds.map(function(b) {
+        var ok = bleedIsControlled(b);
+        var note = b.invalidTool ? " – ungeeignetes Tourniquet" :
+            b.locationMatched !== true && b.toolUsed ? " – Lokalisation klären" :
+            b.isNeckPacking && !b.compressionContinued ? " – Kompression/Gegendruck bestätigen" : "";
+        return '<li class="' + (ok ? 'bleed-ok' : 'bleed-warn') + '"><strong>' +
+            escapeBleedText(b.locationText) + '</strong> · ' + escapeBleedText(b.toolUsed || 'keine Maßnahme') +
+            ' · ' + (ok ? 'versorgt (angesagt)' : 'offen/unversorgt') + note + '</li>';
+    }).join('');
+}
+
+function findOpenBleedTarget(region) {
+    if (region && region.bodyPart) {
         for (var r = 0; r < activeBleeds.length; r++) {
-            var cand = activeBleeds[r];
-            if (cand.treatedAt !== null && !cand.isNeckPacking) continue;
-            if (preferredRegion.bodyPart && cand.bodyPart === preferredRegion.bodyPart) {
-                if (!preferredRegion.side || !cand.side || preferredRegion.side === cand.side) {
-                    return cand;
-                }
-            }
+            var b = activeBleeds[r];
+            if (!bleedIsControlled(b) && b.bodyPart === region.bodyPart &&
+                (!region.side || !b.side || region.side === b.side)) return b;
         }
+        return null;
     }
     for (var i = 0; i < activeBleeds.length; i++) {
-        if (activeBleeds[i].treatedAt === null) return activeBleeds[i];
+        if (!bleedIsControlled(activeBleeds[i])) return activeBleeds[i];
     }
     return null;
 }
 
 function findBleedAwaitingNeckCompression() {
     for (var i = 0; i < activeBleeds.length; i++) {
-        if (activeBleeds[i].bodyPart === "hals" && activeBleeds[i].isNeckPacking && !activeBleeds[i].compressionContinued) {
+        if ((activeBleeds[i].bodyPart === "hals" || activeBleeds[i].bodyPart === "junktional") && activeBleeds[i].isNeckPacking && !activeBleeds[i].compressionContinued) {
             return activeBleeds[i];
         }
     }
@@ -1665,130 +1709,91 @@ function isNeckCompressionContinuation(cleanCmd) {
         "weiter komprimier", "weiter drueck", "druck halten", "druck aufrechterhalt",
         "druck weiter", "kompression halten", "kompression weiter", "weiterhin druecken",
         "weiterhin komprimieren", "bleibe auf dem druck", "halte druck", "weiter abdruecken",
-        "mehrere minuten druecken", "druckverband"
+        "mehrere minuten druecken", "gegendruck", "gegenlager", "kompression aufrechterhalt"
     ]);
 }
 
 function handleBleedDefinitiveTreatment(act, cleanCmd) {
-    var spokenReg = detectRegionInfo(cleanCmd);
-    var target = findOpenBleedTarget(spokenReg);
-    var nowMs = Date.now();
-    var actTag = act.tag;
-    var isPacking = (act.type === "packing");
-    var isNeckBleed = (spokenReg.bodyPart === "hals") || (target && target.bodyPart === "hals") || (!target && !spokenReg.bodyPart && hasAny(cleanCmd, ["hals", "kehle", "nacken"]));
-
+    var reg = detectRegionInfo(cleanCmd);
+    var target = pendingBleedTreatment ? findBleedById(pendingBleedTreatment.id) : findOpenBleedTarget(reg);
+    var now = Date.now();
     if (!target) {
-        if (spokenReg.label || spokenReg.bodyPart || isPacking) {
-            var newId = "user_bleed_" + nowMs;
-            var bp = spokenReg.bodyPart || (isNeckBleed ? "hals" : null);
-            var needsComp = (bp === "hals" && isPacking);
-            activeBleeds.push({
-                id: newId,
-                source: "Durch dich versorgt",
-                locationText: spokenReg.label || (bp === "hals" ? "Hals" : "angegebene Stelle"),
-                bodyPart: bp,
-                side: spokenReg.side,
-                severity: "massive",
-                startedAt: startTime || nowMs,
-                foundAt: startTime || nowMs,
-                treatedAt: nowMs,
-                treatedTimeSec: Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000)),
-                totalTimeSec: Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000)),
-                toolUsed: actTag,
-                isNeckPacking: needsComp,
-                packingAt: isPacking ? nowMs : null,
-                compressionContinued: !needsComp,
-                compressionAt: !needsComp ? nowMs : null,
-                locationMatched: !!(spokenReg.bodyPart || spokenReg.label),
-                locationNote: (spokenReg.bodyPart || spokenReg.label) ? ("Stelle genannt: " + (spokenReg.label || spokenReg.bodyPart)) : "Stelle nicht explizit genannt"
-            });
-            return {
-                bleedId: newId,
-                needsLocationPrompt: !(spokenReg.bodyPart || spokenReg.label),
-                needsNeckCompressionHint: needsComp
-            };
-        }
-        return { bleedId: null, needsLocationPrompt: false, needsNeckCompressionHint: false };
+        target = { id: "user_bleed_" + now + "_" + activeBleeds.length, source: "Durch dich erkannt",
+            locationText: reg.label || "Lokalisation offen", bodyPart: reg.bodyPart, side: reg.side,
+            severity: "massive", startedAt: startTime || now, foundAt: now, treatedAt: null,
+            treatedTimeSec: null, totalTimeSec: null, toolUsed: null, isNeckPacking: false,
+            packingAt: null, compressionContinued: false, compressionAt: null,
+            locationMatched: null, locationNote: "" };
+        activeBleeds.push(target);
     }
-
-    var hasExplicitLocation = !!(spokenReg.bodyPart || spokenReg.label);
-    var locCheck = checkBleedLocationMatch(target, spokenReg);
-    var effectiveIsNeck = (target.bodyPart === "hals") || (spokenReg.bodyPart === "hals");
-    var needsNeckComp = effectiveIsNeck && isPacking;
-
-    target.treatedAt = nowMs;
-    target.treatedTimeSec = Math.max(0, Math.round((nowMs - (target.foundAt || startTime || nowMs)) / 1000));
-    target.totalTimeSec = Math.max(0, Math.round((nowMs - (startTime || nowMs)) / 1000));
-    target.toolUsed = actTag;
-    target.isNeckPacking = needsNeckComp;
-    target.packingAt = isPacking ? nowMs : target.packingAt;
-    target.compressionContinued = needsNeckComp ? false : true;
-    target.compressionAt = needsNeckComp ? null : nowMs;
-    target.locationMatched = locCheck.ok;
-    target.locationNote = locCheck.note;
-
-    if (target.id.indexOf("hidden_bleed_") === 0) {
-        hiddenBleedTreated = true;
-        addLog("Entdeckte Blutung (" + target.locationText + ") nach " + target.treatedTimeSec + "s mit " + actTag + " versorgt!", "buddy");
-    } else {
-        addLog("Blutung (" + target.locationText + ") nach " + target.treatedTimeSec + "s (ab Einsatzstart: " + target.totalTimeSec + "s) mit " + actTag + " versorgt!", "buddy");
-    }
-
-    var needsPrompt = !hasExplicitLocation && (target.bodyPart === "arm" || target.bodyPart === "bein" || target.bodyPart === "extremitaet" || !target.bodyPart);
-    if (needsPrompt) {
+    if (!reg.bodyPart) {
+        target.toolUsed = act.tag;
+        pendingBleedTreatment = { id: target.id, act: act };
         pendingBleedLocationBleedId = target.id;
+        renderBleedTracking();
+        return { bleedId: target.id, needsLocationPrompt: true, needsNeckCompressionHint: false };
     }
-    return {
-        bleedId: target.id,
-        needsLocationPrompt: needsPrompt,
-        needsNeckCompressionHint: needsNeckComp
-    };
+    var check = checkBleedLocationMatch(target, reg);
+    if (target.bodyPart && !check.ok) {
+        pendingBleedTreatment = { id: target.id, act: act };
+        pendingBleedLocationBleedId = target.id;
+        target.locationMatched = false; target.locationNote = check.note;
+        renderBleedTracking();
+        return { bleedId: target.id, needsLocationPrompt: true, needsNeckCompressionHint: false };
+    }
+    target.bodyPart = target.bodyPart || reg.bodyPart;
+    target.side = target.side || reg.side;
+    target.locationText = reg.label || target.locationText;
+    target.locationMatched = true; target.locationNote = reg.label + " passend angegeben";
+    target.toolUsed = act.tag;
+    var junction = target.bodyPart === "hals" || target.bodyPart === "junktional";
+    target.invalidTool = junction && act.type === "tourniquet";
+    if (target.invalidTool) {
+        target.treatedAt = null;
+        target.safetyIssues = target.safetyIssues || [];
+        target.safetyIssues.push("Tourniquet am " + target.locationText + " erwähnt – ungeeignet.");
+        pendingBleedTreatment = null; pendingBleedLocationBleedId = null;
+        renderBleedTracking();
+        return { bleedId: target.id, invalidTool: true };
+    }
+    target.isNeckPacking = junction;
+    target.packingAt = act.type === "packing" ? now : target.packingAt;
+    target.compressionContinued = !junction || isNeckCompressionContinuation(cleanCmd);
+    target.compressionAt = target.compressionContinued ? now : null;
+    target.treatedAt = act.type === "manual_pressure" ? null : now;
+    target.treatedTimeSec = Math.max(0, Math.round((now - target.foundAt) / 1000));
+    target.totalTimeSec = Math.max(0, Math.round((now - (startTime || now)) / 1000));
+    pendingBleedTreatment = null; pendingBleedLocationBleedId = null;
+    if (target.id.indexOf("hidden_bleed_") === 0) hiddenBleedTreated = bleedIsControlled(target);
+    renderBleedTracking();
+    return { bleedId: target.id, needsLocationPrompt: false,
+        needsNeckCompressionHint: junction && !target.compressionContinued };
 }
 
 function confirmNeckCompressionContinuation(cleanCmd) {
-    var pendingNeck = findBleedAwaitingNeckCompression();
-    if (!pendingNeck) return false;
-    var nowMs = Date.now();
-    pendingNeck.compressionContinued = true;
-    pendingNeck.compressionAt = nowMs;
-    var compSec = pendingNeck.packingAt ? Math.max(0, Math.round((nowMs - pendingNeck.packingAt) / 1000)) : 0;
-    recordAction("Kompression am Hals nach Wundpacking weitergefuehrt");
-    addLog("Hals-Kompression nach Wundpacking bestaetigt (nach " + compSec + "s – fuer mehrere Minuten halten).", "buddy");
-    speak("Verstanden, du haeltst den Druck auf dem Wundpacking am Hals weiter – fuer mehrere Minuten fest komprimieren, bis die Blutung steht.", "buddy");
+    var b = findBleedAwaitingNeckCompression();
+    if (!b) return false;
+    var reg = detectRegionInfo(cleanCmd);
+    if (reg.bodyPart && reg.bodyPart !== b.bodyPart) return false;
+    b.compressionContinued = true; b.compressionAt = Date.now();
+    recordAction("Gezielte Kompression/Gegendruck (" + escapeBleedText(b.locationText) + ") weitergeführt");
+    if (b.id.indexOf("hidden_bleed_") === 0) hiddenBleedTreated = bleedIsControlled(b);
+    renderBleedTracking();
+    speak("Gezielte Wundkompression und Gegendruck an " + escapeBleedText(b.locationText) + " notiert. Druck aufrechterhalten, Blutung kontrollieren. Am Hals niemals zirkulär abbinden. Gibt es weitere Blutungen?", "buddy");
     return true;
 }
 
 function resolvePendingBleedLocation(cleanCmd) {
-    if (!pendingBleedLocationBleedId) return false;
-    var spokenReg = detectRegionInfo(cleanCmd);
-    if (!spokenReg.bodyPart && !spokenReg.label) return false;
-
-    var b = findBleedById(pendingBleedLocationBleedId);
-    pendingBleedLocationBleedId = null;
-    if (!b) return false;
-
-    if (spokenReg.bodyPart === "hals") {
-        b.bodyPart = "hals";
-        b.locationText = spokenReg.label || "Hals";
-        if ((b.toolUsed && b.toolUsed.toLowerCase().indexOf("tamponade") !== -1) || (b.toolUsed && b.toolUsed.toLowerCase().indexOf("packing") !== -1)) {
-            b.isNeckPacking = true;
-            b.packingAt = b.packingAt || Date.now();
-            b.compressionContinued = false;
-        }
-    }
-
-    var locCheck = checkBleedLocationMatch(b, spokenReg);
-    b.locationMatched = locCheck.ok;
-    b.locationNote = locCheck.note;
-    if (spokenReg.label) {
-        recordAction((b.toolUsed || "Blutungskontrolle") + " (" + spokenReg.label + ")");
-    }
-    addLog("Buddy-Nachfrage beantwortet: " + (spokenReg.label || spokenReg.bodyPart) + " (" + locCheck.note + ").", "buddy");
-    if (b.isNeckPacking && !b.compressionContinued) {
-        speak("Verstanden, " + (spokenReg.label || spokenReg.bodyPart) + " ist notiert. Wichtig am Hals: Nach dem Wundpacking fuer mehrere Minuten weiter fest komprimieren!", "buddy");
-    } else {
-        speak("Verstanden, " + (spokenReg.label || spokenReg.bodyPart) + " ist notiert. Weiter im Schema.", "buddy");
-    }
+    if (!pendingBleedTreatment) return false;
+    var reg = detectRegionInfo(cleanCmd);
+    if (!reg.bodyPart) return false;
+    // A newly named tool must pass through the normal action path, not be swallowed as a location answer.
+    if (hasAny(cleanCmd, ["tourniquet", "druckverband", "wundpacking", "tamponade"])) return false;
+    var result = handleBleedDefinitiveTreatment(pendingBleedTreatment.act, cleanCmd);
+    speak(result.invalidTool ? "Am Hals und im Junktionalbereich kein Tourniquet. Welche geeignete Maßnahme nutzt du?" :
+        result.needsLocationPrompt ? "Die Stelle passt noch nicht. Wo genau sitzt die Blutung?" :
+        result.needsNeckCompressionHint ? "Lokalisation notiert. Wie hältst du gezielte Kompression und Gegendruck aufrecht?" :
+        "Lokalisation und Maßnahme notiert. Gibt es weitere Blutungen?", "buddy");
     return true;
 }
 
@@ -1801,21 +1806,23 @@ function buildBleedDebriefHtml(elapsedSec) {
         var b = activeBleeds[i];
         var rec = getPreferredToolForBodyPart(b.bodyPart, b.severity);
         html += "<div class='bleed-item'>";
-        html += "<strong>" + (i + 1) + ". " + b.locationText + "</strong> <span style='color:#94a3b8;'>(" + b.source + ")</span><br>";
+        html += "<strong>" + (i + 1) + ". " + escapeBleedText(b.locationText) + "</strong> <span style='color:#94a3b8;'>(" + escapeBleedText(b.source) + ")</span><br>";
         html += "Empfohlenes Mittel: <span style='color:#e2e8f0;'>" + rec + "</span><br>";
 
+        html += "Status: <strong>" + (bleedIsControlled(b) ? "versorgt (angesagt)" : "offen/unversorgt") + "</strong><br>";
+        (b.safetyIssues || []).forEach(function(issue) { html += "<span class='bleed-warn'>" + escapeBleedText(issue) + "</span><br>"; });
         if (b.treatedAt !== null) {
             var sinceFound = b.treatedTimeSec !== null ? b.treatedTimeSec : 0;
             var sinceStart = b.totalTimeSec !== null ? b.totalTimeSec : elapsedSec;
             var timeClass = sinceFound <= 25 ? "bleed-ok" : "bleed-warn";
-            html += "Versorgt mit <strong>" + (b.toolUsed || "Massnahme") + "</strong> &rarr; ";
+            html += "Versorgt mit <strong>" + escapeBleedText(b.toolUsed || "Massnahme") + "</strong> &rarr; ";
             html += "<span class='" + timeClass + "'>Versorgungszeit: " + sinceFound + "s</span> (ab Einsatzstart: " + sinceStart + "s)<br>";
             if (b.locationMatched) {
-                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremitaet: " + (b.locationNote || "passend") + "</span>";
+                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "passend") + "</span>";
             } else {
-                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremitaet: " + (b.locationNote || "nicht eindeutig genannt") + "</span>";
+                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "nicht eindeutig genannt") + "</span>";
             }
-            if (b.bodyPart === "hals" && b.isNeckPacking) {
+            if ((b.bodyPart === "hals" || b.bodyPart === "junktional") && b.isNeckPacking) {
                 var heldSec = Math.max(0, elapsedSec - Math.max(0, Math.round(((b.packingAt || b.treatedAt) - (startTime || b.treatedAt)) / 1000)));
                 if (b.compressionContinued) {
                     html += "<br><span class='bleed-ok'>&#10003; Hals-Kompression nach Wundpacking angesagt (Zeit seit Packing bis Einsatzende: " + heldSec + "s; in der Praxis mehrere Minuten halten).</span>";
@@ -1834,7 +1841,7 @@ function buildBleedDebriefHtml(elapsedSec) {
 
 // Optionaler Toggle: Entlastungspunktion (Spannungspneumothorax) – Standard: AUS
 var allowTensionPneumo = false;
-try { allowTensionPneumo = trainerStore.getItem('fyr_tension_pneumo_enabled') === '1'; } catch (e) { allowTensionPneumo = false; }
+try { allowTensionPneumo = localStorage.getItem('fyr_tension_pneumo_enabled') === '1'; } catch (e) { allowTensionPneumo = false; }
 
 function updatePneumoToggleUi() {
     var btn = document.getElementById('pneumoToggleBtn');
@@ -1846,7 +1853,7 @@ function updatePneumoToggleUi() {
 function toggleTensionPneumo() {
     if (mode !== "idle") return;
     allowTensionPneumo = !allowTensionPneumo;
-    try { trainerStore.setItem('fyr_tension_pneumo_enabled', allowTensionPneumo ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem('fyr_tension_pneumo_enabled', allowTensionPneumo ? '1' : '0'); } catch (e) {}
     updatePneumoToggleUi();
     updateReadyStatusText();
 }
@@ -1981,7 +1988,7 @@ function finishOnboarding() {
     document.getElementById('welcomeModal').classList.add('hidden');
     document.getElementById('tourDimmer').classList.add('hidden');
     document.getElementById('tourBox').classList.add('hidden');
-    try { trainerStore.setItem('fyr_onboarding_seen', '1'); } catch (e) {}
+    try { localStorage.setItem('fyr_onboarding_seen', '1'); } catch (e) {}
 }
 
 function toggleGuide(show) {
@@ -1996,14 +2003,14 @@ function toggleGuide(show) {
 
 (function checkFirstStartOnboarding() {
     var seen = false;
-    try { seen = trainerStore.getItem('fyr_onboarding_seen') === '1'; } catch (e) { seen = false; }
+    try { seen = localStorage.getItem('fyr_onboarding_seen') === '1'; } catch (e) { seen = false; }
     if (!seen) {
         document.getElementById('welcomeModal').classList.remove('hidden');
     }
 })();
 
 var weights = {};
-try { weights = JSON.parse(trainerStore.getItem('fr_weights')) || {}; } catch (e) { weights = {}; }
+try { weights = JSON.parse(localStorage.getItem('fr_weights')) || {}; } catch (e) { weights = {}; }
 if (typeof SCENARIOS !== 'undefined') {
     for (var sIdx = 0; sIdx < SCENARIOS.length; sIdx++) {
         if (!weights[SCENARIOS[sIdx].id]) weights[SCENARIOS[sIdx].id] = 1;
@@ -2985,6 +2992,20 @@ function processCommand(cmd, confidence) {
         return;
     }
 
+    if (hasAny(clean, ["blutung versorgen", "blutung behandeln", "blutung stoppen", "wunde versorgen"]) &&
+        !hasAny(clean, ["druckverband", "tourniquet", "packing", "tamponade", "kompression", "druck"])) {
+        speak("Welches Material oder welche Maßnahme nutzt du: Druckverband, Tourniquet oder Wundpacking? Nenne auch die Stelle.", "buddy");
+        return;
+    }
+    if (hasAny(clean, ["weitere blutung", "zweite blutung", "blutung entdeckt", "blutung gefunden"]) &&
+        !hasAny(clean, ["keine", "nicht", "druckverband", "tourniquet", "packing"])) {
+        var foundReg = detectRegionInfo(clean);
+        if (!foundReg.bodyPart) { speak("Wo genau sitzt die weitere Blutung?", "buddy"); return; }
+        if (!findOpenBleedTarget(foundReg)) registerHiddenBleedFound(foundReg.label, foundReg.bodyPart === "hals" ? 1 : 4);
+        renderBleedTracking();
+        speak("Weitere Blutung an " + foundReg.label + " ist offen. Welche Maßnahme und welches Material nutzt du?", "buddy");
+        return;
+    }
     if (pendingBleedLocationBleedId && resolvePendingBleedLocation(clean)) {
         lowConfidenceCount = 0;
         return;
@@ -3425,12 +3446,12 @@ function processCommand(cmd, confidence) {
     }
 
     var actions = [
-        { keywords: ["hands on red", "hand on red", "hans on red", "hands on read", "hands on rett", "manueller druck", "manuelle kompression", "direkter druck", "direkte kompression", "kompression", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "abdruecken", "hand auf die wunde", "hand auf die blutung"], type: "manual_pressure", tag: "Hands on Red / Manueller Druck", reply: "Verstanden, Hands on Red – manueller Druck auf die Blutung steht." },
         { keywords: ["entlastungspunktion", "thoraxentlastung", "thoraxpunktion", "nadeldekompression", "dekompression", "monaldi", "buelau"], type: "decompression", tag: "Entlastungspunktion (Thorax)", reply: "Verstanden, Entlastungspunktion wird durchgefuehrt – Luft entweicht zischend, der Brustkorb entlastet sich." },
         { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", tag: "Chest Seal", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
         { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", tag: "Tourniquet angelegt", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
         { keywords: ["wundpacking", "gaze stopfen", "gaze einbringen", "haemostyptikum"], type: "packing", tag: "Wundpacking", reply: "Verstanden, Wundpacking wird eingebracht." },
         { keywords: ["druckverband"], type: "bleed", tag: "Druckverband", reply: "Verstanden, Druckverband wird angelegt." },
+        { keywords: ["hands on red", "hand on red", "hans on red", "hands on read", "hands on rett", "manueller druck", "manuelle kompression", "direkter druck", "direkte kompression", "kompression", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "abdruecken", "hand auf die wunde", "hand auf die blutung"], type: "manual_pressure", tag: "Hands on Red / Manueller Druck", reply: "Verstanden, Hands on Red – manueller Druck auf die Blutung steht." },
         { keywords: ["larynxtubus", "laringstubus", "larynx", "larinx", "larings", "supraglottisch"], type: "advanced_airway", tag: "Larynxtubus platziert", reply: "Verstanden, Larynxtubus ist eingefuehrt, geblockt und lagekontrolliert." },
         { keywords: ["igel", "i gel"], type: "advanced_airway", tag: "i-gel-Maske platziert", reply: "Verstanden, i-gel-Maske ist platziert, Atemwege gesichert." },
         { keywords: ["guedel", "guedeltubus", "guertel", "mundtubus"], type: "airway", tag: "Guedel-Tubus", reply: "Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei." },
@@ -3459,10 +3480,6 @@ function processCommand(cmd, confidence) {
                 hiddenBleedManualPressure = true;
                 if (hiddenBleedFound && !hiddenBleedTreated) addLog("Sofortmassnahme: Manueller Druck auf entdeckte Blutung!", "buddy");
             }
-            if (act.type === "tourniquet" && ((hiddenBleedFound && hiddenBleedStep === 1 && (!spokenLoc.bodyPart || spokenLoc.bodyPart === "hals")) || (openBleed && openBleed.bodyPart === "hals") || (!openBleed && spokenLoc.bodyPart === "hals")) && !hiddenBleedTreated) {
-                speak("Achtung, am Hals ist kein Tourniquet moeglich! Nutze Wundpacking und mehrminutige Kompression oder einen Druckverband.", "alert");
-                return;
-            }
             recordAction(spokenLoc.label ? (act.tag + " (" + spokenLoc.label + ")") : act.tag);
             if (act.type === "decompression" && hiddenThoraxFound && hiddenThoraxType === "tension_pneumo" && !hiddenThoraxTreated) {
                 hiddenThoraxTreated = true;
@@ -3470,8 +3487,12 @@ function processCommand(cmd, confidence) {
             }
             if (act.type === "thorax" && hiddenThoraxFound && !hiddenThoraxTreated) { hiddenThoraxTreated = true; addLog("Thoraxwunde mit Chest Seal versorgt!", "buddy"); }
             var bleedRes = { bleedId: null, needsLocationPrompt: false, needsNeckCompressionHint: false };
-            if (act.type === "bleed" || act.type === "tourniquet" || act.type === "packing") {
+            if (act.type === "bleed" || act.type === "tourniquet" || act.type === "packing" || act.type === "manual_pressure") {
                 bleedRes = handleBleedDefinitiveTreatment(act, clean);
+                if (bleedRes.invalidTool) {
+                    speak("Am Hals und im Junktionalbereich kein Tourniquet! Nutze gezielte Wundkompression, geeignetes Wundpacking und Gegendruck; am Hals nicht zirkulär abbinden.", "alert");
+                    return;
+                }
             }
             if (act.type === "advanced_airway") {
                 advancedAirwayPlaced = true;
@@ -3487,18 +3508,25 @@ function processCommand(cmd, confidence) {
             }
             matchedActionReply = act.reply;
             if (bleedRes.needsNeckCompressionHint) {
-                matchedActionReply += " Wichtig am Hals: Nach dem Wundpacking fuer mehrere Minuten weiter fest komprimieren!";
+                matchedActionReply += " Wie hältst du gezielte Wundkompression und Gegendruck aufrecht? Am Hals nicht zirkulär abbinden.";
             }
             if (bleedRes.needsLocationPrompt) {
                 matchedActionReply += " An welcher Extremitaet oder Stelle genau?";
             }
+            if (bleedRes.bleedId && !bleedRes.needsLocationPrompt && !bleedRes.needsNeckCompressionHint) {
+                matchedActionReply += act.type === "manual_pressure" ? " Blutung bleibt bis zur definitiven Versorgung offen. Welches Material nutzt du?" : " Gibt es weitere Blutungen?";
+            }
+            renderBleedTracking();
             break;
         }
     }
 
     var closedKey = detectClosedLayer(clean);
     if (closedKey) {
-        if (closedKey === "x") pendingBleedLocationBleedId = null;
+        if (closedKey === "x" && activeBleeds.some(function(b) { return !bleedIsControlled(b); })) {
+            speak("X noch offen: Lokalisation, geeignete Versorgung und Kompression aller Blutungen klären. Welche Blutung versorgst du als Nächstes?", "buddy");
+            return;
+        }
         if (closedKey === "x" && hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
             speak(hiddenBleedManualPressure ? "Manueller Druck haelt die Blutung auf, aber deine Haende sind gebunden! Versorge die Blutung zuerst dauerhaft." : "Stopp, du hast noch eine unversorgte Blutung entdeckt.", "alert");
             return;
@@ -3710,7 +3738,8 @@ function evaluateHandover() {
     }
     for (var abIdx = 0; abIdx < activeBleeds.length; abIdx++) {
         var ab = activeBleeds[abIdx];
-        if (ab.treatedAt === null) {
+        (ab.safetyIssues || []).forEach(function(issue) { criticalIssues.push(issue); });
+        if (!bleedIsControlled(ab)) {
             criticalIssues.push("Blutung (" + ab.locationText + ") wurde nicht dauerhaft versorgt!");
         } else if (ab.locationMatched === false && ab.locationNote) {
             criticalIssues.push("X-Lokalisation pruefen: " + ab.locationNote + ".");
@@ -3862,7 +3891,7 @@ function evaluateHandover() {
 function rateScenario(isConfident) {
     if (!currentScenario) return;
     weights[currentScenario.id] = isConfident ? 1 : 3;
-    try { trainerStore.setItem('fr_weights', JSON.stringify(weights)); } catch (e) {}
+    try { localStorage.setItem('fr_weights', JSON.stringify(weights)); } catch (e) {}
     addLog(isConfident ? "Bewertung: Normaler Rhythmus." : "Bewertung: Erscheint oefter.", "alert");
     document.getElementById('ratingControls').classList.add('hidden');
 }

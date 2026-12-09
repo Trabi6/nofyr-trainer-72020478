@@ -968,6 +968,9 @@
             gap: 8px;
         }
         .hidden { display: none !important; }
+        .bleed-tracking { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: 13px; line-height: 1.6; }
+        .bleed-tracking ul { margin: 6px 0; padding-left: 18px; }
+        .bleed-tracking small { color: var(--muted); }
     </style>
     <script>
         window.onerror = function(msg, url, line, col) {
@@ -1021,6 +1024,11 @@
             <div class="pill" id="pill-d">D</div>
             <div class="pill" id="pill-e">E</div>
         </div>
+        <section class="bleed-tracking hidden" id="bleedTracking" aria-label="Blutungsübersicht">
+            <strong id="bleedTrackingSummary" role="status"></strong>
+            <ul id="bleedTrackingList"></ul>
+            <small>Dokumentiert angesagte Maßnahmen – Blutungskontrolle vor Ort weiter prüfen.</small>
+        </section>
         <div class="hero-box" id="heroBox">
             <img width="1312" height="1199" fetchpriority="high" src="/__l5e/assets-v1/a5be233a-fcdf-412d-8c93-f5c8b619d42f/reaper.png" alt="No FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
             <div class="hero-caption">
