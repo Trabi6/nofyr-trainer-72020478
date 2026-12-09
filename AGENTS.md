@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Trainer import architecture
+- Host the original standalone trainer in a same-origin iframe from the React home route; its separate document preserves global browser APIs, original styling, and runtime cleanup.
+- Keep original scenario data and runtime under public/trainer; preserve clinical behavior when adapting hosting.
+- Persist trainer preferences in Lovable Cloud through a validated same-origin endpoint and an opaque HttpOnly device cookie; never store training preferences in browser storage.
+- Keep the preference table inaccessible through direct public reads; capability-scoped RPCs accept only the secret device token and supported settings.
+- Keep root metadata, favicon, and install manifest at the main app origin so installation opens the React home route.
