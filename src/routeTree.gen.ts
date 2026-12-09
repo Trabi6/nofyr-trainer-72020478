@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiTrainerPreferencesRouteImport } from './routes/api.trainer-preferences'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTrainerPreferencesRoute = ApiTrainerPreferencesRouteImport.update({
+  id: '/api/trainer-preferences',
+  path: '/api/trainer-preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/trainer-preferences': typeof ApiTrainerPreferencesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/trainer-preferences': typeof ApiTrainerPreferencesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/trainer-preferences': typeof ApiTrainerPreferencesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/trainer-preferences'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/trainer-preferences'
+  id: '__root__' | '/' | '/api/trainer-preferences'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiTrainerPreferencesRoute: typeof ApiTrainerPreferencesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/trainer-preferences': {
+      id: '/api/trainer-preferences'
+      path: '/api/trainer-preferences'
+      fullPath: '/api/trainer-preferences'
+      preLoaderRoute: typeof ApiTrainerPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiTrainerPreferencesRoute: ApiTrainerPreferencesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
