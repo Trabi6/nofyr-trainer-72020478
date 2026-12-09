@@ -16,6 +16,8 @@ var isTargetedTestRun = false;
 var activeBleeds = [];
 var pendingBleedLocationBleedId = null;
 var pendingBleedTreatment = null;
+var pendingBleedReport = false;
+var pendingBleedMaterialLocation = "";
 
 function setStatusMessage(msg, colorHex) {
     if (!statusText) return;
@@ -196,6 +198,8 @@ function initScenarioBleeds(sc, nowMs) {
     activeBleeds = [];
     pendingBleedLocationBleedId = null;
     pendingBleedTreatment = null;
+    pendingBleedReport = false;
+    pendingBleedMaterialLocation = "";
     var combinedDesc = ((sc.dispatch || "") + " " + (sc.x || "")).toLowerCase();
     var hasExplicitBleed = /\b(blut|blutet|blutung|spritzend|starke blutung|stark blutend|amputat|stumpfblutung|risswunde|schnittwunde|blutende wunde)\b/.test(combinedDesc);
     var isNegatedOnly = /\bkein[e]?\s+(blut|blutung|wunde)\b/.test(combinedDesc) && !/\b(blutet|spritzend|starke blutung|stark blutend|amputat)\b/.test(combinedDesc);
@@ -293,6 +297,9 @@ function findOpenBleedTarget(region) {
             if (!bleedIsControlled(b) && b.bodyPart === region.bodyPart &&
                 (!region.side || !b.side || region.side === b.side)) return b;
         }
+        for (var r = 0; r < activeBleeds.length; r++) {
+            if (!bleedIsControlled(activeBleeds[r]) && activeBleeds[r].bodyPart === region.bodyPart) return activeBleeds[r];
+        }
         return null;
     }
     for (var i = 0; i < activeBleeds.length; i++) {
@@ -388,6 +395,7 @@ function handleBleedDefinitiveTreatment(act, cleanCmd) {
         return { bleedId: target.id, needsLocationPrompt: true, needsNeckCompressionHint: false };
     }
     var check = checkBleedLocationMatch(target, reg);
+    if (target.side && !reg.side) check = {ok: false, note: "Seite nicht genannt (Soll: " + target.locationText + ")"};
     if (target.bodyPart && !check.ok) {
         pendingBleedTreatment = { id: target.id, act: act };
         pendingBleedLocationBleedId = target.id;
@@ -1648,14 +1656,23 @@ function processCommand(cmd, confidence) {
 
     if (hasAny(clean, ["blutung versorgen", "blutung behandeln", "blutung stoppen", "wunde versorgen"]) &&
         !hasAny(clean, ["druckverband", "tourniquet", "packing", "tamponade", "kompression", "druck"])) {
+        pendingBleedMaterialLocation = clean;
         speak("Welches Material oder welche Maßnahme nutzt du: Druckverband, Tourniquet oder Wundpacking? Nenne auch die Stelle.", "buddy");
         return;
+    }
+    if (pendingBleedMaterialLocation && hasAny(clean, ["druckverband", "tourniquet", "wundpacking", "kompression", "druck"])) {
+        clean += " " + pendingBleedMaterialLocation;
+        pendingBleedMaterialLocation = "";
+    }
+    if (pendingBleedReport && detectRegionInfo(clean).bodyPart) {
+        pendingBleedReport = false;
+        clean = "weitere blutung " + clean;
     }
     if (hasAny(clean, ["weitere blutung", "zweite blutung", "blutung entdeckt", "blutung gefunden"]) &&
         !hasAny(clean, ["keine", "nicht", "druckverband", "tourniquet", "packing"])) {
         var foundReg = detectRegionInfo(clean);
-        if (!foundReg.bodyPart) { speak("Wo genau sitzt die weitere Blutung?", "buddy"); return; }
-        if (!findOpenBleedTarget(foundReg)) registerHiddenBleedFound(foundReg.label, foundReg.bodyPart === "hals" ? 1 : 4);
+        if (!foundReg.bodyPart) { pendingBleedReport = true; speak("Wo genau sitzt die weitere Blutung?", "buddy"); return; }
+        if (!findOpenBleedTarget(foundReg)) registerHiddenBleedFound(foundReg.label, foundReg.bodyPart === "hals" ? 1 : foundReg.bodyPart === "arm" ? 2 : 4);
         renderBleedTracking();
         speak("Weitere Blutung an " + foundReg.label + " ist offen. Welche Maßnahme und welches Material nutzt du?", "buddy");
         return;
