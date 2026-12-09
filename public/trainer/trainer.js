@@ -239,7 +239,7 @@ function registerHiddenBleedFound(locationDesc, stepNum) {
     var bp = isNeck ? "hals" : (reg.bodyPart || (stepNum <= 3 ? "arm" : "bein"));
     var nowMs = Date.now();
     activeBleeds.push({
-        id: "hidden_bleed_" + stepNum,
+        id: "hidden_bleed_" + stepNum + "_" + activeBleeds.length,
         source: "Zufaellig entdeckt (Blood-Sweep)",
         locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremitaet"),
         bodyPart: bp,
@@ -367,6 +367,7 @@ function checkBleedLocationMatch(bleed, spokenReg) {
 }
 
 function isNeckCompressionContinuation(cleanCmd) {
+    if (/\b(kein\w*|nicht|unklar)\b/.test(cleanCmd)) return false;
     return hasAny(cleanCmd, [
         "weiter komprimier", "weiter drueck", "druck halten", "druck aufrechterhalt",
         "druck weiter", "kompression halten", "kompression weiter", "weiterhin druecken",
@@ -1669,11 +1670,17 @@ function processCommand(cmd, confidence) {
         pendingBleedReport = false;
         clean = "weitere blutung " + clean;
     }
-    if (hasAny(clean, ["weitere blutung", "zweite blutung", "blutung entdeckt", "blutung gefunden"]) &&
+    if ((hasAny(clean, ["weitere blutung", "zweite blutung", "blutung entdeckt", "blutung gefunden"]) || (/\bblutung\b/.test(clean) && detectRegionInfo(clean).bodyPart)) &&
         !hasAny(clean, ["keine", "nicht", "druckverband", "tourniquet", "packing"])) {
         var foundReg = detectRegionInfo(clean);
         if (!foundReg.bodyPart) { pendingBleedReport = true; speak("Wo genau sitzt die weitere Blutung?", "buddy"); return; }
-        if (!findOpenBleedTarget(foundReg)) registerHiddenBleedFound(foundReg.label, foundReg.bodyPart === "hals" ? 1 : foundReg.bodyPart === "arm" ? 2 : 4);
+        var alreadyKnown = activeBleeds.some(function(b) {
+            return b.bodyPart === foundReg.bodyPart && (!foundReg.side || !b.side || b.side === foundReg.side);
+        });
+        if (!alreadyKnown) {
+            registerHiddenBleedFound(foundReg.label, foundReg.bodyPart === "hals" ? 1 : foundReg.bodyPart === "arm" ? 2 : 4);
+            activeBleeds[activeBleeds.length - 1].source = "Durch dich erkannt";
+        }
         renderBleedTracking();
         speak("Weitere Blutung an " + foundReg.label + " ist offen. Welche Maßnahme und welches Material nutzt du?", "buddy");
         return;

@@ -46,6 +46,12 @@ describe('v1.9.2 bleeding rules', () => {
     run(`confirmNeckCompressionContinuation('druck halten mit gegendruck')`);
     expect(run('bleedIsControlled(activeBleeds[0])')).toBe(true);
   });
+  it('does not accept negated or unclear compression as confirmed', () => {
+    const run = trainer();
+    expect(run("isNeckCompressionContinuation('kein gegendruck')")).toBe(false);
+    expect(run("isNeckCompressionContinuation('kompression weiter unklar')")).toBe(false);
+    expect(run("isNeckCompressionContinuation('druck halten mit gegendruck')")).toBe(true);
+  });
   it('rejects a neck tourniquet and retains the warning after correction', () => {
     const run = trainer(); run(`handleBleedDefinitiveTreatment(${tq},'tourniquet am hals')`);
     expect(run('bleedIsControlled(activeBleeds[0])')).toBe(false);
