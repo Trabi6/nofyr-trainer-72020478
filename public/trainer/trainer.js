@@ -1671,7 +1671,7 @@ function processCommand(cmd, confidence) {
         clean = "weitere blutung " + clean;
     }
     if ((hasAny(clean, ["weitere blutung", "zweite blutung", "blutung entdeckt", "blutung gefunden"]) || (/\bblutung\b/.test(clean) && detectRegionInfo(clean).bodyPart)) &&
-        !hasAny(clean, ["keine", "nicht", "druckverband", "tourniquet", "packing"])) {
+        !hasAny(clean, ["kein", "nicht", "druckverband", "tourniquet", "packing", "druck", "kompression"])) {
         var foundReg = detectRegionInfo(clean);
         if (!foundReg.bodyPart) { pendingBleedReport = true; speak("Wo genau sitzt die weitere Blutung?", "buddy"); return; }
         var alreadyKnown = activeBleeds.some(function(b) {
