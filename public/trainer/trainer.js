@@ -967,14 +967,7 @@ function loadVoices() {
             deVoices.push(voices[i]);
         }
     }
-    if (!deVoices.length) {
-        // Mobile: voices may be empty or non-German at first; fall back to system default.
-        if (!buddyVoice && voices.length) {
-            for (var d = 0; d < voices.length; d++) { if (voices[d]['default']) { buddyVoice = voices[d]; break; } }
-        }
-        return;
-    }
-    if (buddyVoice && (buddyVoice.lang || '').toLowerCase().indexOf('de') !== 0) buddyVoice = null;
+    if (!deVoices.length) return;
 
     var maleHints = ["markus", "stefan", "conrad", "florian", "killian", "jonas", "christoph", "male", "mann", "daniel", "hans"];
     var femaleHints = ["katja", "hedda", "anna", "petra", "vicki", "marlene", "amala", "female", "frau", "gisela"];
@@ -1002,26 +995,6 @@ function loadVoices() {
 if ('speechSynthesis' in window) {
     loadVoices();
     window.speechSynthesis.onvoiceschanged = loadVoices;
-}
-
-var speechUnlocked = false;
-// Must run synchronously inside the tap so mobile Safari/Chrome allow later speech.
-function unlockSpeechSynthesis() {
-    if (!('speechSynthesis' in window)) return;
-    try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
-        var u = new SpeechSynthesisUtterance(' ');
-        u.volume = 0; u.rate = 10; u.lang = 'de-DE';
-        window.speechSynthesis.speak(u);
-        speechUnlocked = true;
-        loadVoices();
-    } catch (e) {}
-}
-
-function pauseRecognitionForSpeech() {
-    clearTimeout(micRestartTimer);
-    if (recognition) { try { recognition.abort(); } catch (e) {} }
 }
 
 function normalizeText(str) {
@@ -1091,9 +1064,7 @@ function updateSchemaPills() {
 }
 
 function onSpeechOutputFinished(callback) {
-    if (!isSpeaking && !callback) return;
     isSpeaking = false;
-    if (recognition && (mode === "active" || mode === "handover")) scheduleMicStart(isIOS ? 350 : 150, false);
     if (mode === "active" && !commPaused) {
         playReadyCue();
         pulseMicReadyIndicator();
@@ -1112,9 +1083,8 @@ function speak(text, type, callback) {
         if (!buddyVoice || !moderatorVoice) loadVoices();
         window.speechSynthesis.cancel();
         isSpeaking = true;
-        pauseRecognitionForSpeech();
         var u = new SpeechSynthesisUtterance(text);
-        u.lang = (u.voice && u.voice.lang) || 'de-DE';
+        u.lang = 'de-DE';
 
         if (type === "buddy") {
             if (buddyVoice) u.voice = buddyVoice;
@@ -1128,20 +1098,8 @@ function speak(text, type, callback) {
 
         u.onend = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
         u.onerror = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
-        var done = false, finish = function() { if (done) return; done = true; clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
-        u.onend = finish; u.onerror = finish;
-        if (u.voice && u.voice.lang) u.lang = u.voice.lang;
-        window.speechSynthesis.resume();
         window.speechSynthesis.speak(u);
-        window.speechSynthesis.resume();
-        var check = function() {
-            if (done) return;
-            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-                window.speechSynthesis.resume();
-                speakFallbackTimer = setTimeout(check, 500);
-            } else finish();
-        };
-        speakFallbackTimer = setTimeout(check, Math.min(4800, Math.max(1600, text.length * 60)));
+        speakFallbackTimer = setTimeout(function() { onSpeechOutputFinished(callback); }, Math.min(4800, Math.max(1600, text.length * 60)));
     } catch (e) {
         onSpeechOutputFinished(callback);
     }
@@ -1434,8 +1392,6 @@ function initSpeechRecognition() {
 }
 
 function startScenario() {
-    unlockSpeechSynthesis();
-    try { unlockAudioContext(); } catch (e) {}
     try {
         if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
             addLog("Fehler: szenarien.js fehlt!", "alert");
