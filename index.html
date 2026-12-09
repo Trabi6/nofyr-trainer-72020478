@@ -2409,6 +2409,7 @@ function onSpeechOutputFinished(callback) {
     if (callback) callback();
 }
 
+var speakToken = 0;
 function speak(text, type, callback) {
     addLog(text, type || "app");
     clearTimeout(speakFallbackTimer);
@@ -2416,30 +2417,41 @@ function speak(text, type, callback) {
         onSpeechOutputFinished(callback);
         return;
     }
-    try {
-        if (!buddyVoice || !moderatorVoice) loadVoices();
-        window.speechSynthesis.cancel();
-        isSpeaking = true;
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'de-DE';
-
-        if (type === "buddy") {
-            if (buddyVoice) u.voice = buddyVoice;
-            u.pitch = 0.85;
-            u.rate = 0.97;
-        } else {
-            if (moderatorVoice) u.voice = moderatorVoice;
-            u.pitch = 1.05;
-            u.rate = 1.08;
-        }
-
-        u.onend = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
-        u.onerror = function() { clearTimeout(speakFallbackTimer); onSpeechOutputFinished(callback); };
-        window.speechSynthesis.speak(u);
-        speakFallbackTimer = setTimeout(function() { onSpeechOutputFinished(callback); }, Math.min(4800, Math.max(1600, text.length * 60)));
-    } catch (e) {
+    var token = ++speakToken;
+    isSpeaking = true;
+    clearTimeout(micRestartTimer);
+    var hadSpeech = false;
+    try { hadSpeech = window.speechSynthesis.speaking || window.speechSynthesis.pending; } catch (e) {}
+    // Android Chrome: release the microphone before speaking; cancel only when something is queued, never in the same tick as speak().
+    if (recognition) { try { recognition.stop(); } catch (e) {} }
+    if (hadSpeech) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var done = false;
+    var finish = function() {
+        if (done || token !== speakToken) return;
+        done = true;
+        clearTimeout(speakFallbackTimer);
         onSpeechOutputFinished(callback);
-    }
+        if (recognition && (mode === "active" || mode === "handover")) scheduleMicStart(isIOS ? 350 : 150, isIOS);
+    };
+    setTimeout(function() {
+        if (token !== speakToken) return;
+        try {
+            if (!buddyVoice || !moderatorVoice) loadVoices();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = 'de-DE';
+            var v = type === "buddy" ? buddyVoice : moderatorVoice;
+            if (v) { u.voice = v; u.lang = v.lang || 'de-DE'; }
+            if (type === "buddy") { u.pitch = 0.85; u.rate = 0.97; }
+            else { u.pitch = 1.05; u.rate = 1.08; }
+            u.onend = finish;
+            u.onerror = finish;
+            window.speechSynthesis.resume();
+            window.speechSynthesis.speak(u);
+            speakFallbackTimer = setTimeout(finish, Math.max(5000, text.length * 75));
+        } catch (e) {
+            finish();
+        }
+    }, 180);
 }
 
 function resetAedState() {
@@ -2704,7 +2716,7 @@ function initSpeechRecognition() {
     };
     recognition.onend = function() {
         micDot.classList.remove('active');
-        if (mode !== "idle") scheduleMicStart(isIOS ? 350 : 80, isIOS);
+        if (mode !== "idle" && !isSpeaking) scheduleMicStart(isIOS ? 350 : 80, isIOS);
     };
     recognition.onerror = function(event) {
         micDot.classList.remove('active');
