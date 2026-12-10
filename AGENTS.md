@@ -39,3 +39,4 @@ use the editor.
 - App version and "Was ist neu?" list live only in version.js (public/trainer/version.js and its root copy, kept identical); bump both on every change so testers see the running version.
 
 - Bleeding status is derived from explicit location, suitable treatment and required neck/junctional compression; keep this logic in the standalone trainer so Pages and Cloud share the same training rules.
+- Keep normalized speech/assessment keywords and parser source texts unchanged during copy edits; format their displayed labels separately so spelling cannot change clinical evaluation.

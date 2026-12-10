@@ -5,6 +5,18 @@ var micDot = document.getElementById('micDot');
 var liveHeardBox = document.getElementById('liveHeardBox');
 
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// Presentation only: normalized recognition keys stay unchanged.
+function formatTrainerText(text) {
+    var words = {"jaehriger":"jähriger","buero":"büro","aengstlich":"ängstlich","aeussere":"äussere","fremdkoerper":"fremdkörper","saetzen":"sätzen","ruecken":"rücken","unauffaellig":"unauffällig","ueber":"über","fadenfoermig":"fadenförmig","verzoegert":"verzögert","kuehle":"kühle","verlaengert":"verlängert","drueckenden":"drückenden","ploetzlich":"plötzlich","uebelkeit":"übelkeit","unvertraeglichkeiten":"unverträglichkeiten","erhoehte":"erhöhte","broetchen":"brötchen","langjaehriger":"langjähriger","schaedel":"schädel","extremitaeten":"extremitäten","auffaellig":"auffällig","koerpertemperatur":"körpertemperatur","oberkoerper":"oberkörper","erhoeht":"erhöht","waermeerhalt":"wärmeerhalt","schuerfwunde":"schürfwunde","atemgeraeusch":"atemgeräusch","ausgepraegte":"ausgeprägte","fruehstueck":"frühstück","gestuerzt":"gestürzt","abgeschwaechter":"abgeschwächter","oberflaechliche":"oberflächliche","extremitaetenblutung":"extremitätenblutung","schlaefrig":"schläfrig","oeffnet":"öffnet","stoehnt":"stöhnt","kuehl":"kühl","verzoegerter":"verzögerter","kaeltegefuehl":"kältegefühl","blutverduenner":"blutverdünner","uebrige":"übrige","abdruecken":"abdrücken","waerme":"wärme","hypoglykaemie":"hypoglykämie","jaehrige":"jährige","ruetteln":"rütteln","faellt":"fällt","zurueck":"zurück","schnarchgeraeusche":"schnarchgeräusche","vesikulaeratmen":"vesikuläratmen","kraeftig":"kräftig","zurueckgekommen":"zurückgekommen","eingetruebt":"eingetrübt","koerperliche":"körperliche","koerper":"körper","guertel":"gürtel","ueberstrecken":"überstrecken","geroetet":"gerötet","geroeteter":"geröteter","gefaessweitstellung":"gefässweitstellung","klossgefuehl":"klossgefühl","regelmaessige":"regelmässige","stueck":"stück","fruehere":"frühere","hautroetung":"hautrötung","kuehlen":"kühlen","kueche":"küche","ploetzliche":"plötzliche","sprachstoerung":"sprachstörung","schwaeche":"schwäche","koerperhaelfte":"körperhälfte","unverstaendlich":"unverständlich","haengt":"hängt","unregelmaessig":"unregelmässig","haengender":"hängender","laehmung":"lähmung","koennen":"können","halbseitenschwaeche":"halbseitenschwäche","rueckenlage":"rückenlage","belueftet":"belüftet","laehmungen":"lähmungen","bewusstseinstruebung":"bewusstseinstrübung","medikamentenluecke":"medikamentenlücke","pruefen":"prüfen","ploetzlichem":"plötzlichem","aeusseren":"äusseren","traege":"träge","ploetzlicher":"plötzlicher","ankuendigung":"ankündigung","maennlich":"männlich","unverzueglicher":"unverzüglicher","fruehzeitige":"frühzeitige","zuegigen":"zügigen","oeffentlicher":"öffentlicher","unverzuegliche":"unverzügliche","lueckenlose":"lückenlose","uebergabe":"übergabe","kuechentisch":"küchentisch","saetze":"sätze","interkostalraeume":"interkostalräume","verlaengertes":"verlängertes","erschoepfung":"erschöpfung","regelmaessig":"regelmässig","fingernaegeln":"fingernägeln","gesprueht":"gesprüht","fuenfmal":"fünfmal","oberkoerperhochlagerung":"oberkörperhochlagerung","unterstuetzen":"unterstützen","zuegige":"zügige","hoehe":"höhe","schuerfwunden":"schürfwunden","haenden":"händen","stoehnend":"stöhnend","aeusserlich":"äusserlich","abgeschwaecht":"abgeschwächt","blaesse":"blässe","haende":"hände","verkuerzt":"verkürzt","haemorrhagischen":"hämorrhagischen","ganzkoerperimmobilisation":"ganzkörperimmobilisation","drueckt":"drückt","blutgetraenkt":"blutgetränkt","auskuehlung":"auskühlung","haelt":"hält","moeglich":"möglich","mehrminuetige":"mehrminütige","abwuerung":"abwürung","rueckfrage":"rückfrage","extremitaet":"extremität","playreadycue":"playreadycü","frequency":"freqüncy","setvalueattime":"setvalüattime","linearramptovalueattime":"linearramptovalüattime","exponentialramptovalueattime":"exponentialramptovalüattime","zufaellig":"zufällig","prioritaet":"priorität","compressioncontinued":"compressioncontinüd","drueck":"drück","druecken":"drücken","druckfortfuehrung":"druckfortführung","continue":"continü","druecke":"drücke","einsatzuebernahme":"einsatzübernahme","einsaetze":"einsätze","standardmaessig":"standardmässig","regulaere":"reguläre","faelle":"fälle","zufaelliger":"zufälliger","gewaehlte":"gewählte","requestwakelock":"reqüstwakelock","request":"reqüst","aedmode":"ädmode","aedfetchtimer":"ädfetchtimer","aedcycleinterval":"ädcycleinterval","aedcycleseconds":"ädcycleseconds","aedshockrecommended":"ädshockrecommended","aedshockcount":"ädshockcount","aedanalysiscount":"ädanalysiscount","schlaege":"schläge","pruefe":"prüfe","fuellbar":"füllbar","uebel":"übel","unvertraeglich":"unverträglich","blutverduenn":"blutverdünn","nuechtern":"nüchtern","waehrend":"während","ausloeser":"auslöser","uebergewicht":"übergewicht","familiaer":"familiär","haematom":"hämatom","schuerf":"schürf","auffaelligkeiten":"auffälligkeiten","saettigung":"sättigung","sauerstoffs":"saürstoffs","gleichmaessig":"gleichmässig","rasselgeraeusche":"rasselgeräusche","belueftung":"belüftung","laeuft":"läuft","tuer":"tür","ganzkoerpercheck":"ganzkörpercheck","ganzkoerper":"ganzkörper","ganzkoerperuntersuchung":"ganzkörperuntersuchung","playaedtone":"playädtone","resetaedstate":"resetädstate","aedbanner":"ädbanner","startaedcycletimer":"startädcycletimer","aedtitle":"ädtitle","aedsub":"ädsub","aedtimer":"ädtimer","naechste":"nächste","runvirtualaedanalysis":"runvirtualädanalysis","beruehren":"berühren","geraet":"gerät","laedt":"lädt","deliveraedshock":"deliverädshock","zaehle":"zähle","verfuegbar":"verfügbar","betraegt":"beträgt","unterstuetzt":"unterstützt","fuer":"für","ausgefuehrt":"ausgeführt","hoere":"höre","hoert":"hört","gehoert":"gehört","geprueften":"geprüften","schluesselbeins":"schlüsselbeins","unberuehrt":"unberührt","gezaehlt":"gezählt","tatsaechlich":"tatsächlich","uebernimm":"übernimm","abloesen":"ablösen","abloesung":"ablösung","bestaetigt":"bestätigt","uebernehme":"übernehme","uebernimmst":"übernimmst","drueckst":"drückst","ausloesen":"auslösen","fuehre":"führe","entbloessten":"entblössten","hoeren":"hören","bewusstseinspruefung":"bewusstseinsprüfung","atemzuege":"atemzüge","auszaehlen":"auszählen","hoerbar":"hörbar","zaehlen":"zählen","geprueft":"geprüft","fuehlen":"fühlen","pulsqualitaet":"pulsqualität","qualitaet":"qualität","sehstoerung":"sehstörung","laecheln":"lächeln","haendedruck":"händedruck","ausfaelle":"ausfälle","verstaendlich":"verständlich","unvertraeglichkeit":"unverträglichkeit","vollstaendiger":"vollständiger","vollstaendigen":"vollständigen","vollstaendig":"vollständig","pruef":"prüf","zuverlaessige":"zuverlässige","buelau":"bülau","durchgefuehrt":"durchgeführt","tuernik":"türnik","haemostyptikum":"hämostyptikum","eingefuehrt":"eingeführt","kuehlpack":"kühlpack","kuehlung":"kühlung","ueberwacht":"überwacht","abhoeren":"abhören","halbseitenlaehmung":"halbseitenlähmung","ueberhitzung":"überhitzung","gekuehlt":"gekühlt","tuecher":"tücher","weitergefuehrt":"weitergeführt","uebergabetext":"übergabetext","queryselector":"qüryselector","luecken":"lücken","schluesselmassnahmen":"schlüsselmassnahmen","uebergabepunkte":"übergabepunkte","oefter":"öfter","uebersteuert":"übersteuert"};
+    return String(text).replace(/[A-Za-z]+/g, function(word) {
+        var translated = words[word.toLowerCase()];
+        if (!translated) return word;
+        if (word === word.toUpperCase()) return translated.toUpperCase();
+        return /^[A-Z]/.test(word) ? translated.charAt(0).toUpperCase() + translated.slice(1) : translated;
+    });
+}
+
 var commPaused = false;
 var lowConfidenceCount = 0;
 
@@ -482,16 +494,16 @@ function buildBleedDebriefHtml(elapsedSec) {
             html += "Versorgt mit <strong>" + escapeBleedText(b.toolUsed || "Massnahme") + "</strong> &rarr; ";
             html += "<span class='" + timeClass + "'>Versorgungszeit: " + sinceFound + "s</span> (ab Einsatzstart: " + sinceStart + "s)<br>";
             if (b.locationMatched) {
-                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "passend") + "</span>";
+                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremität: " + escapeBleedText(b.locationNote || "passend") + "</span>";
             } else {
-                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "nicht eindeutig genannt") + "</span>";
+                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremität: " + escapeBleedText(b.locationNote || "nicht eindeutig genannt") + "</span>";
             }
             if ((b.bodyPart === "hals" || b.bodyPart === "junktional") && b.isNeckPacking) {
                 var heldSec = Math.max(0, elapsedSec - Math.max(0, Math.round(((b.packingAt || b.treatedAt) - (startTime || b.treatedAt)) / 1000)));
                 if (b.compressionContinued) {
                     html += "<br><span class='bleed-ok'>&#10003; Hals-Kompression nach Wundpacking angesagt (Zeit seit Packing bis Einsatzende: " + heldSec + "s; in der Praxis mehrere Minuten halten).</span>";
                 } else {
-                    html += "<br><span class='bleed-warn'>&#9888; Nach Wundpacking am Hals mehrminutige Kompression/Druckfortfuehrung nicht explizit angesagt.</span>";
+                    html += "<br><span class='bleed-warn'>&#9888; Nach Wundpacking am Hals mehrminutige Kompression/Druckfortführung nicht explizit angesagt.</span>";
                 }
             }
         } else {
@@ -793,7 +805,7 @@ function getRadialPulseAssessment() {
     var quality = (m.sys < 100 || m.hr > 115 || low.indexOf("schwach") !== -1 || low.indexOf("fadenfoermig") !== -1)
         ? "schwach und fadenförmig"
         : "kräftig und gut füllbar";
-    var rhythm = isArrhythmic ? "unregelmaessig" : "regelmaessig";
+    var rhythm = isArrhythmic ? "unregelmässig" : "regelmässig";
     var speedDesc = m.hr > 100 ? "deutlich beschleunigt" : (m.hr < 55 ? "verlangsamt" : "normofrequent");
 
     return {
@@ -2190,7 +2202,7 @@ function processCommand(cmd, confidence) {
                 matchedActionReply += " Wie hältst du gezielte Wundkompression und Gegendruck aufrecht? Am Hals nicht zirkulär abbinden.";
             }
             if (bleedRes.needsLocationPrompt) {
-                matchedActionReply += " An welcher Extremitaet oder Stelle genau?";
+                matchedActionReply += " An welcher Extremität oder Stelle genau?";
             }
             if (bleedRes.bleedId && !bleedRes.needsLocationPrompt && !bleedRes.needsNeckCompressionHint) {
                 matchedActionReply += act.type === "manual_pressure" ? " Blutung bleibt bis zur definitiven Versorgung offen. Welches Material nutzt du?" : " Gibt es weitere Blutungen?";
@@ -2264,7 +2276,7 @@ function processCommand(cmd, confidence) {
     } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") {
         recordAction("Kreislaufstatus (Puls/RR)");
         if (isReanimation) speak("Kein Puls tastbar – Kreislaufstillstand! Herzdruckmassage einleiten.", "alert");
-        else speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
+        else speak(formatTrainerText(isWorse ? currentScenario.c_worse : currentScenario.c), "app");
     } else if (hasAny(clean, ["bewusstsein", "pupillen", "check d"]) || clean === "d") {
         recordAction("Neurologie");
         speak(stripGcsFromText(currentScenario.d), "app");
@@ -2413,7 +2425,7 @@ function evaluateHandover() {
     if (isReanimation && !cprStarted) {
         criticalIssues.push("Keine Herzdruckmassage durchgeführt!");
     } else if (!interventionDone) {
-        criticalIssues.push("Kritische Basismassnahme (" + currentScenario.criticalAction[0].toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
+        criticalIssues.push("Kritische Basismassnahme (" + formatTrainerText(currentScenario.criticalAction[0]).toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
     }
     for (var abIdx = 0; abIdx < activeBleeds.length; abIdx++) {
         var ab = activeBleeds[abIdx];
@@ -2486,13 +2498,13 @@ function evaluateHandover() {
         for (var hk = 0; hk < hitKeywords.length; hk++) {
             var hChip = document.createElement('span');
             hChip.className = "chip-done";
-            hChip.textContent = "✓ " + hitKeywords[hk];
+            hChip.textContent = "✓ " + formatTrainerText(hitKeywords[hk]);
             hoKwEl.appendChild(hChip);
         }
         for (var mk = 0; mk < missingKeywords.length; mk++) {
             var mChip = document.createElement('span');
             mChip.className = "chip-miss";
-            mChip.textContent = "✗ " + missingKeywords[mk];
+            mChip.textContent = "✗ " + formatTrainerText(missingKeywords[mk]);
             hoKwEl.appendChild(mChip);
         }
     }
@@ -2561,9 +2573,9 @@ function evaluateHandover() {
     if (criticalIssues.length > 0) {
         spokenFeedback += "Achtung: " + criticalIssues[0] + " ";
     } else {
-        spokenFeedback += "Alle kritischen Massnahmen wurden durchgefuehrt. ";
+        spokenFeedback += "Alle kritischen Massnahmen wurden durchgeführt. ";
     }
-    spokenFeedback += "Uebergabe-Score " + combinedHandoverScore + " Prozent. " + currentScenario.debriefing;
+    spokenFeedback += "Übergabe-Score " + combinedHandoverScore + " Prozent. " + currentScenario.debriefing;
     speak(spokenFeedback, "app");
 }
 
