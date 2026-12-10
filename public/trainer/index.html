@@ -998,13 +998,13 @@
     </header>
 
     <div class="rr-banner hidden" id="rrBanner">
-        <span id="rrLabel">Atemgeraeusch laeuft</span>: <span id="rrCountdown">10</span>s
+        <span id="rrLabel">Atemgeräusch läuft</span>: <span id="rrCountdown">10</span>s
     </div>
 
     <div class="aed-banner hidden" id="aedBanner">
         <div class="aed-info">
             <strong id="aedTitle">AED-MODUS AKTIV</strong>
-            <span id="aedSub">Zyklus laeuft...</span>
+            <span id="aedSub">Zyklus läuft...</span>
         </div>
         <button class="shock-btn hidden" id="shockBtn" type="button" onclick="deliverAedShock()">SCHOCK</button>
         <div class="aed-timer" id="aedTimer">02:00</div>
@@ -1015,7 +1015,7 @@
             <div class="mic-dot" id="micDot"></div>
             <span id="statusText">Lade Skript...</span>
         </div>
-        <div class="live-heard hidden" id="liveHeardBox">Zuletzt gehoert: –</div>
+        <div class="live-heard hidden" id="liveHeardBox">Zuletzt gehört: –</div>
         <div class="schema-pills">
             <div class="pill" id="pill-x">x</div>
             <div class="pill" id="pill-a">A</div>
@@ -1043,8 +1043,8 @@
     </div>
 
     <div class="btn-grid" id="mainControls" style="margin-bottom: 10px;">
-        <button id="startBtn" type="button" onclick="startScenario()">Einsatzuebernahme</button>
-        <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
+        <button id="startBtn" type="button" onclick="startScenario()">Einsatzübernahme</button>
+        <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Übergabe an den RTW</button>
     </div>
 
     <!-- Beta-Test: Optionale gezielte Sachverhalts-Auswahl (Standard: Zufaellig) -->
@@ -1052,12 +1052,12 @@
         <div class="option-header-row">
             <div class="option-text">
                 <strong>Sachverhalt (Training / Beta-Test)</strong>
-                <span>Standardmaessig Zufallsmodus – fuer gezielte Tests kannst du hier einen einzelnen Fall waehlen.</span>
+                <span>Standardmässig Zufallsmodus – für gezielte Tests kannst du hier einen einzelnen Fall wählen.</span>
             </div>
             <span class="beta-badge" id="scenarioModeBadge">Zufall</span>
         </div>
         <select aria-label="Sachverhalt" class="scenario-select" id="scenarioSelect" onchange="onScenarioSelectChange()">
-            <option value="random">Zufaellig (Standard-Training)</option>
+            <option value="random">Zufällig (Standard-Training)</option>
         </select>
     </div>
 
@@ -1065,7 +1065,7 @@
     <div class="option-bar" id="pneumoOptionBar">
         <div class="option-text">
             <strong>Entlastungspunktion (Spannungspneumothorax)</strong>
-            <span>Keine First-Responder-Standardmassnahme – nur zuschalten, wenn du diese Faelle trainieren willst.</span>
+            <span>Keine First-Responder-Standardmassnahme – nur zuschalten, wenn du diese Fälle trainieren willst.</span>
         </div>
         <button class="toggle-pill" aria-label="Entlastungspunktion umschalten" id="pneumoToggleBtn" type="button" onclick="toggleTensionPneumo()">AUS</button>
     </div>
@@ -1073,7 +1073,7 @@
     <!-- Live-Uebergabe Card -->
     <div class="handover-card hidden" id="handoverCard">
         <div class="handover-head">
-            <strong>Live-Uebergabe an den RTW</strong>
+            <strong>Live-Übergabe an den RTW</strong>
             <span style="font-size:0.75rem; color:var(--muted);">Sprich jetzt ins Mikrofon</span>
         </div>
         <div class="handover-guide" id="handoverGuideTags">
@@ -1083,8 +1083,8 @@
             <span class="ho-tag" id="hoTag-actions">4. Massnahmen</span>
             <span class="ho-tag" id="hoTag-sampler">5. SAMPLER / Vorerkrankung</span>
         </div>
-        <div class="handover-live-box" id="handoverLiveText">Warte auf deine gesprochene Uebergabe...</div>
-        <button class="success" type="button" style="width:100%;" onclick="evaluateHandover()">Uebergabe auswerten</button>
+        <div class="handover-live-box" id="handoverLiveText">Warte auf deine gesprochene Übergabe...</div>
+        <button class="success" type="button" style="width:100%;" onclick="evaluateHandover()">Übergabe auswerten</button>
     </div>
 
     <!-- Strukturiertes Debriefing -->
@@ -1093,7 +1093,7 @@
             <h2>Debriefing</h2>
             <div class="debrief-metrics">
                 <span class="metric-pill" id="debriefTime">00:00</span>
-                <span class="metric-pill" id="debriefScore">Uebergabe: 0%</span>
+                <span class="metric-pill" id="debriefScore">Übergabe: 0%</span>
             </div>
         </div>
 
@@ -1113,7 +1113,7 @@
         </div>
 
         <div class="debrief-block handover-debrief">
-            <span class="debrief-label">Uebergabe-Debriefing (RTW)</span>
+            <span class="debrief-label">Übergabe-Debriefing (RTW)</span>
             <div id="debriefHandoverStructure" style="margin-bottom:6px;"></div>
             <div class="ho-transcript-quote" id="debriefHandoverTranscript"></div>
             <div class="debrief-chips" id="debriefHandoverKeywords"></div>
@@ -1134,7 +1134,7 @@
         <button class="success" id="rateGoodBtn" type="button" onclick="rateScenario(true)">Sicher</button>
         <button class="secondary" id="rateBadBtn" type="button" onclick="rateScenario(false)">Unsicher</button>
     </div>
-    <button id="nextScenarioBtn" class="hidden" type="button" style="width: 100%; margin-bottom: 10px;" onclick="startScenario()">Naechster Einsatz</button>
+    <button id="nextScenarioBtn" class="hidden" type="button" style="width: 100%; margin-bottom: 10px;" onclick="startScenario()">Nächster Einsatz</button>
 
     <div class="card hidden" id="logCard">
         <div class="log-wrapper">
@@ -1152,7 +1152,7 @@
             <div class="pocket-row x-bleed">
                 <div class="pocket-key">X</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Xtreme Bleeding:</span> Hals (Prioritaet: Wundpacking + mehrminutige Kompression / Druckverband) &amp; Extremitaeten checken.
+                    <span class="pocket-title">Xtreme Bleeding:</span> Extremitäten checken und Blutungen kontrollieren
                 </div>
             </div>
             <div class="pocket-row">
@@ -1164,7 +1164,7 @@
             <div class="pocket-row">
                 <div class="pocket-key">B</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Breathing:</span> Atemfrequenz, Lunge und Box checken &middot; Pulsoxi.
+                    <span class="pocket-title">Breathing:</span> Atemfrequenz, Lunge und Box checken &middot; SpO2 messen.
                 </div>
             </div>
             <div class="pocket-row">
@@ -1183,7 +1183,7 @@
             <div class="pocket-row">
                 <div class="pocket-key">E</div>
                 <div class="pocket-body">
-                    <span class="pocket-title">Exposure:</span> Bodycheck (Kopf–Fuss), Waermeerhalt
+                    <span class="pocket-title">Exposure:</span> Bodycheck (Kopf–Fuss), Wärmeerhalt
                     <span class="pocket-subschema"><strong>SAMPLER:</strong> Symptoms &middot; Allergies &middot; Medication &middot; Past medical history &middot; Last oral intake &middot; Events &middot; Risk factors</span>
                 </div>
             </div>
@@ -1200,19 +1200,19 @@
     <div class="welcome-card">
         <h2 class="welcome-title">Herzlich willkommen, First Responder!</h2>
         <p class="welcome-body">
-            Ich bin dein Moderator und Buddy fuer das xABCDE-Training. Behandle mich wie einen echten Partner an deiner Seite: Sprich deine Untersuchungen und Massnahmen einfach aus &ndash; ich gebe dir die Rueckmeldungen zur Lage, bestaetige deine Schritte und unterstuetze dich bis zur RTW-Uebergabe.
+            Ich bin dein Moderator und Buddy für das xABCDE-Training. Behandle mich wie einen echten Partner an deiner Seite: Sprich deine Untersuchungen und Massnahmen einfach aus &ndash; ich gebe dir die Rückmeldungen zur Lage, bestätige deine Schritte und unterstütze dich bis zur RTW-Übergabe.
         </p>
         <p class="welcome-body">
             Keine Angst &ndash; du weisst, was zu tun ist. Gemeinsam sagen wir dem Reaper heute: <em>Nicht mit uns.</em>
         </p>
         <p class="welcome-tip">
-            <strong>Display-Hinweis:</strong> Waehrend eines aktiven Einsatzes haelt die App den Bildschirm ueber Wake Lock wach, damit das Mikrofon bei laengeren Faellen nicht durch die automatische Displaysperre abgeschaltet wird. Falls dein Smartphone das uebersteuert (z. B. durch Energiesparmodus), musst du das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones anpassen.
+            <strong>Display-Hinweis:</strong> Während eines aktiven Einsatzes hält die App den Bildschirm über Wake Lock wach, damit das Mikrofon bei längeren Fällen nicht durch die automatische Displaysperre abgeschaltet wird. Falls dein Smartphone das übersteuert (z. B. durch Energiesparmodus), musst du das Display-Timeout manuell über die Systemeinstellungen des Smartphones anpassen.
         </p>
         <p class="welcome-tip">
             <strong>iPhone-Mikrofon (iOS):</strong> Falls das Mikrofon auf dem iPhone nicht anspringt, aktiviere unter <em>Einstellungen &rarr; Allgemein &rarr; Tastatur</em> die <strong>Diktierfunktion</strong> und erlaube <em>Einstellungen &rarr; Apps &rarr; Safari &rarr; Mikrofon</em> (andere iOS-Browser nutzen ebenfalls WebKit). Mehr dazu unter <strong>? Briefing</strong>.
         </p>
         <p class="welcome-tip">
-            <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhoerer bzw. ein Headset die Spracherkennung verbessern und dir die Haende frei halten &ndash; teste am besten beides im direkten Vergleich.
+            <strong>Test-Hinweis:</strong> Probier gern aus, ob Kopfhörer bzw. ein Headset die Spracherkennung verbessern und dir die Hände frei halten &ndash; teste am besten beides im direkten Vergleich.
         </p>
         <div class="welcome-punch">
             <span class="nofyr-brand">No F<span>Y</span>R</span>
@@ -1232,7 +1232,7 @@
     <h3 id="tourStepTitle">Tiefere Briefing-Informationen</h3>
     <p id="tourStepText">Hier oben unter <strong>? Briefing</strong> findest du jederzeit alle Sprachbefehle im Detail, iPhone-Mikrofonhilfe, Funk-Tipps und ein Beispiel-Protokoll.</p>
     <div class="tour-actions">
-        <button class="secondary" type="button" onclick="finishOnboarding()">Ueberspringen</button>
+        <button class="secondary" type="button" onclick="finishOnboarding()">Überspringen</button>
         <button type="button" id="tourNextBtn" onclick="nextSpotlightStep()">Weiter</button>
     </div>
 </div>
@@ -1251,8 +1251,8 @@
         <div class="guide-section">
             <h3>Training im Überblick</h3>
             <ul>
-                <li><strong>Beta-Fallauswahl neben Zufallsmodus:</strong> Standardmaessig startet der Zufallsgenerator. Fuer gezielte Beta-Tests einzelner Funktionen kannst du im Dropdown vor Einsatzbeginn einen bestimmten Sachverhalt direkt ansteuern.</li>
-                <li><strong>Hals-Prioritaet &amp; Wundpacking + Kompression:</strong> Halsblutungen werden gezielt priorisiert. Nach dem Wundpacking weist der Buddy auf die <strong>mehrminuetige Kompression</strong> hin und erfasst, wenn du die Kompression/Druck weiterfuehrst.</li>
+                <li><strong>Beta-Fallauswahl neben Zufallsmodus:</strong> Standardmässig startet der Zufallsgenerator. Für gezielte Beta-Tests einzelner Funktionen kannst du im Dropdown vor Einsatzbeginn einen bestimmten Sachverhalt direkt ansteuern.</li>
+                <li><strong>Hals-Priorität &amp; Wundpacking + Kompression:</strong> Halsblutungen werden gezielt priorisiert. Nach dem Wundpacking weist der Buddy auf die <strong>mehrminütige Kompression</strong> hin und erfasst, wenn du die Kompression/Druck weiterführst.</li>
                 <li><strong>Buddy-Nachfrage bei X &amp; Funkpause:</strong> Fehlt bei einer Blutungsmassnahme die Stelle, hakt der Buddy nach. Mit <em>„Funkpause“</em> und <em>„Weiter funken“</em> pausierst du kurz die Befehlserkennung.</li>
             </ul>
         </div>
@@ -1263,14 +1263,14 @@
                 <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
                 <li><strong>iPhone / iOS-Mikrofon (Fehlerbehebung):</strong>
                     <ul>
-                        <li><strong>Diktierfunktion aktivieren:</strong> Unter <em>Einstellungen &rarr; Allgemein &rarr; Tastatur</em> die Option <strong>Diktierfunktion</strong> einschalten (wird unter iOS fuer die Web-Spracherkennung benoetigt).</li>
+                        <li><strong>Diktierfunktion aktivieren:</strong> Unter <em>Einstellungen &rarr; Allgemein &rarr; Tastatur</em> die Option <strong>Diktierfunktion</strong> einschalten (wird unter iOS für die Web-Spracherkennung benötigt).</li>
                         <li><strong>Mikrofon &amp; Website freigeben:</strong> Unter <em>Einstellungen &rarr; Apps &rarr; Safari &rarr; Mikrofon</em> den Zugriff erlauben und in Safari links in der Adressleiste unter <em>Website-Einstellungen</em> das Mikrofon freigeben.</li>
                         <li><strong>Wichtiger iOS-Hinweis:</strong> Auf dem iPhone nutzen auch Chrome, Edge und Firefox intern Apples WebKit-Engine – es gelten dieselben iOS-Einstellungen wie in Safari.</li>
                     </ul>
                 </li>
-                <li><strong>Display-Timeout &amp; Wake Lock:</strong> Waehrend eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Uebersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell ueber die Systemeinstellungen des Smartphones eingestellt werden.</li>
-                <li><strong>Kopfhoerer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhoerer-Mikrofon die Spracherkennung verbessert und Nebengeraeusche bzw. Rueckkopplungen reduziert &ndash; gern im direkten Vergleich mit und ohne Kopfhoerer testen.</li>
-                <li><strong>Funkdisziplin:</strong> Warte kurz auf das Ready-Signal am Mikrofonpunkt, bis die App bzw. dein Buddy fertig ausgesprochen hat. Mit <em>„Funkpause“</em> kannst du das Mithoeren kurz pausieren.</li>
+                <li><strong>Display-Timeout &amp; Wake Lock:</strong> Während eines Einsatzes wird Wake Lock angefordert, um das Display wachzuhalten. Übersteuert das Smartphone dies (z. B. durch Energiesparmodus), muss das Display-Timeout manuell über die Systemeinstellungen des Smartphones eingestellt werden.</li>
+                <li><strong>Kopfhörer / Headset (Test-Hinweis):</strong> Ausprobieren, ob ein Kopfhörer-Mikrofon die Spracherkennung verbessert und Nebengeräusche bzw. Rückkopplungen reduziert &ndash; gern im direkten Vergleich mit und ohne Kopfhörer testen.</li>
+                <li><strong>Funkdisziplin:</strong> Warte kurz auf das Ready-Signal am Mikrofonpunkt, bis die App bzw. dein Buddy fertig ausgesprochen hat. Mit <em>„Funkpause“</em> kannst du das Mithören kurz pausieren.</li>
             </ul>
         </div>
 
@@ -1279,39 +1279,39 @@
             <div class="cheatsheet-grid">
                 <div class="cs-row">
                     <strong>Erstkontakt, Funkpause &amp; Allgemeines</strong>
-                    <em>„Funkpause“</em> / <em>„Weiter funken“</em> &bull; <em>„Patient ansprechen“</em>, <em>„Hallo / Hoeren Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> &bull; <em>„Notarzt nachfordern / NEF“</em> &bull; <em>„Waermeerhalt / Rettungsdecke“</em>
+                    <em>„Funkpause“</em> / <em>„Weiter funken“</em> &bull; <em>„Patient ansprechen“</em>, <em>„Hallo / Hören Sie mich?“</em>, <em>„Reaktion / Schmerzreiz“</em> &bull; <em>„Notarzt nachfordern / NEF“</em> &bull; <em>„Wärmeerhalt / Rettungsdecke“</em>
                 </div>
                 <div class="cs-row">
                     <strong>X – Xtreme Bleeding (Hals priorisiert: Wundpacking + Kompression / Druckverband)</strong>
-                    5&times; <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) &bull; Sofort: <em>„Hands on Red / Manueller Druck / Abdruecken“</em> &bull; Hals: <em>„Wundpacking / Wundtamponade am Hals“</em> + danach <em>„Weiter komprimieren / Druck halten“</em> oder <em>„Druckverband am Hals“</em> (kein Tourniquet am Hals) &bull; Extremitaeten: <em>„Tourniquet am linken Oberschenkel“</em>, <em>„Druckverband am rechten Unterarm“</em> &bull; Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
+                    5&times; <em>„Kein Blut, keine Wunde“</em> (Hals, Arme, Beine) &bull; Sofort: <em>„Hands on Red / Manueller Druck / Abdrücken“</em> &bull; Hals: <em>„Wundpacking / Wundtamponade am Hals“</em> + danach <em>„Weiter komprimieren / Druck halten“</em> oder <em>„Druckverband am Hals“</em> (kein Tourniquet am Hals) &bull; Extremitäten: <em>„Tourniquet am linken Oberschenkel“</em>, <em>„Druckverband am rechten Unterarm“</em> &bull; Abschluss: <em>„Kein X-Problem“</em> / <em>„X-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>A – Airway (Atemweg/Rachen checken)</strong>
                     <em>„Mundraum / Rachen / Atemweg checken“</em> &bull; Sicherung: <em>„Esmarch-Handgriff“</em>, <em>„Absaugen“</em>, <em>„Guedel-Tubus“</em>, <em>„Wendl-Tubus“</em>, <em>„Larynxtubus“</em>, <em>„i-gel“</em>, <em>„Stabile Seitenlage“</em> &bull; Abschluss: <em>„Kein A-Problem“</em> / <em>„A-Problem gesichert“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>B – Breathing (Atemfrequenz, Lunge und Box checken &middot; Pulsoxi)</strong>
-                    Box/Inspektion (10–30 s): <em>„Box / Oberkoerper / Thorax / Ruecken / Leiste checken“</em> &bull; Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhoeren / Auskultieren“</em> (nur Atemgeraeusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) &bull; Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkoerper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) &bull; Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
+                    <strong>B – Breathing (Atemfrequenz, Lunge und Box checken &middot; SpO2 messen)</strong>
+                    Box/Inspektion (10–30 s): <em>„Box / Oberkörper / Thorax / Rücken / Leiste checken“</em> &bull; Diagnostik: <em>„Atemfrequenz“</em> (10 s Audio), <em>„Lunge abhören / Auskultieren“</em> (nur Atemgeräusche), <em>„Pulsoximeter / SpO2“</em> (Reevaluation ca. 18 s nach O2) &bull; Massnahmen: <em>„Sauerstoff [X] Liter“</em>, <em>„Chest Seal“</em>, <em>„Oberkörper hoch“</em> (optional bei aktivem Toggle: <em>„Entlastungspunktion“</em>) &bull; Abschluss: <em>„Kein B-Problem“</em> / <em>„B-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>C – Circulation (Radialispuls, Recapzeit)</strong>
-                    <em>„Radialispuls tasten“</em> &bull; <em>„Puls auszaehlen“</em> (10 s Tonmessung) &bull; <em>„Blutdruck / Kreislauf“</em> &bull; <em>„Recap-Zeit“</em> &bull; Massnahme: <em>„Schocklage / Beine hoch“</em> &bull; Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
+                    <em>„Radialispuls tasten“</em> &bull; <em>„Puls auszählen“</em> (10 s Tonmessung) &bull; <em>„Blutdruck / Kreislauf“</em> &bull; <em>„Recap-Zeit“</em> &bull; Massnahme: <em>„Schocklage / Beine hoch“</em> &bull; Abschluss: <em>„Kein C-Problem“</em> / <em>„C-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>D – Disability (Neurologie &amp; BEFAST)</strong>
-                    <em>„Blutzucker / BZ“</em> &bull; <em>„Pupillenreaktion“</em> &bull; <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstoerung, Laecheln, Armvorhalte, Sprache pruefen</em>) &bull; Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
+                    <em>„Blutzucker / BZ“</em> &bull; <em>„Pupillenreaktion“</em> &bull; <em>„BEFAST-Schema / FAST-Test“</em> (oder einzeln: <em>Gleichgewicht, Sehstörung, Lächeln, Armvorhalte, Sprache prüfen</em>) &bull; Abschluss: <em>„Kein D-Problem“</em> / <em>„D-Problem unter Kontrolle“</em>
                 </div>
                 <div class="cs-row">
                     <strong>E – Exposure &amp; SAMPLER</strong>
-                    <em>„Ich fuehre einen Bodycheck durch“</em> / <em>„Koerper komplett von Kopf bis Fuß untersuchen“</em> (12 s) &bull; <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> &bull; <em>„Symptombeginn / Last Seen Well“</em> &bull; Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
+                    <em>„Ich führe einen Bodycheck durch“</em> / <em>„Körper komplett von Kopf bis Fuß untersuchen“</em> (12 s) &bull; <em>„SAMPLER“</em> oder einzeln: <em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em> &bull; <em>„Symptombeginn / Last Seen Well“</em> &bull; Abschluss: <em>„Kein E-Problem“</em> / <em>„E-Problem unter Kontrolle“</em> / <em>„xABCDE abgeschlossen“</em>
                 </div>
                 <div class="cs-row">
                     <strong>Reanimation, Team-CPR &amp; AED</strong>
-                    <em>„Herzdruckmassage starten“</em> &bull; <em>„30 zu 2“</em> &bull; <em>„Beatmungsbeutel anschliessen“</em> &bull; Rollenwechsel: <em>„Buddy uebernimmt Herzdruckmassage / Beatmung“</em>, <em>„Wechsel“</em> &bull; AED: <em>„Hol einen AED“</em> (App-AED) oder <em>„Ich klebe Pads“</em> (eigener AED-Trainer), <em>„Kein AED“</em>, <em>„Schock abgeben“</em>
+                    <em>„Herzdruckmassage starten“</em> &bull; <em>„30 zu 2“</em> &bull; <em>„Beatmungsbeutel anschliessen“</em> &bull; Rollenwechsel: <em>„Buddy übernimmt Herzdruckmassage / Beatmung“</em>, <em>„Wechsel“</em> &bull; AED: <em>„Hol einen AED“</em> (App-AED) oder <em>„Ich klebe Pads“</em> (eigener AED-Trainer), <em>„Kein AED“</em>, <em>„Schock abgeben“</em>
                 </div>
                 <div class="cs-row">
-                    <strong>RTW-Uebergabe</strong>
-                    Start: <em>„Uebergabe an den RTW“</em> &bull; Nenne Verdacht, xABCDE-Befunde, Vitalwerte, Massnahmen &amp; SAMPLER &bull; Ende: <em>„Uebergabe fertig“</em> oder Button <em>„Uebergabe auswerten“</em>
+                    <strong>RTW-Übergabe</strong>
+                    Start: <em>„Übergabe an den RTW“</em> &bull; Nenne Verdacht, xABCDE-Befunde, Vitalwerte, Massnahmen &amp; SAMPLER &bull; Ende: <em>„Übergabe fertig“</em> oder Button <em>„Übergabe auswerten“</em>
                 </div>
             </div>
         </div>
@@ -1322,14 +1322,14 @@
                 <strong>Du:</strong> „Patient ansprechen.“ &rarr; <em>Lage antwortet</em><br>
                 <strong>Du:</strong> 5&times; „Kein Blut, keine Wunde.“ &rarr; „Kein X-Problem, weiter mit A.“<br>
                 <strong>Du:</strong> „Mundraum und Atemweg checken.“ &rarr; „Atemweg gesichert, weiter mit B.“<br>
-                <strong>Du:</strong> „Box, Ruecken und Leiste checken. Atemfrequenz. Lunge abhoeren. Pulsoximeter.“<br>
+                <strong>Du:</strong> „Box, Rücken und Leiste checken. Atemfrequenz. Lunge abhören. Pulsoximeter.“<br>
                 <strong>Du:</strong> „Radialispuls tasten, Recapzeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
-                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“ &rarr; „E-Problem unter Kontrolle.“<br>
-                <strong>Du:</strong> „Uebergabe an den RTW.“ &rarr; <em>Deine Uebergabe sprechen</em> &rarr; „Uebergabe fertig.“
+                <strong>Du:</strong> „Ich führe einen Bodycheck durch. SAMPLER und Symptombeginn.“ &rarr; „E-Problem unter Kontrolle.“<br>
+                <strong>Du:</strong> „Übergabe an den RTW.“ &rarr; <em>Deine Übergabe sprechen</em> &rarr; „Übergabe fertig.“
             </div>
         </div>
 
-        <button id="guideCloseBtn" type="button" style="width: 100%;" onclick="toggleGuide(false)">Verstanden, zurueck zum Einsatz</button>
+        <button id="guideCloseBtn" type="button" style="width: 100%;" onclick="toggleGuide(false)">Verstanden, zurück zum Einsatz</button>
     </div>
 </div>
 

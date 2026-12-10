@@ -1,9 +1,9 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.2";
+var NOFYR_VERSION = "v1.9.3";
 var NOFYR_CHANGES = [
-    "Blutungs-Tracking (Lokalisation, Maßnahme und Versorgungsstatus)",
-    "Gezielte Buddy-Rückfragen bei Blutungen und Maßnahmen",
-    "Unterstützung für Hals-Kompression / Wundkompression"
+    "Umlaut-Korrekturen in sichtbaren Texten und Szenarioausgaben",
+    "X-Box: Extremitäten checken und Blutungen kontrollieren",
+    "B-Box: SpO2 messen statt Pulsoxi"
 ];
 (function () {
     function init() {

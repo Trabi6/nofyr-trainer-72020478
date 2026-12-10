@@ -5,6 +5,18 @@ var micDot = document.getElementById('micDot');
 var liveHeardBox = document.getElementById('liveHeardBox');
 
 var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// Presentation only: normalized recognition keys stay unchanged.
+function formatTrainerText(text) {
+    var words = {"jaehriger":"jähriger","buero":"büro","aengstlich":"ängstlich","aeussere":"äussere","fremdkoerper":"fremdkörper","saetzen":"sätzen","ruecken":"rücken","unauffaellig":"unauffällig","ueber":"über","fadenfoermig":"fadenförmig","verzoegert":"verzögert","kuehle":"kühle","verlaengert":"verlängert","drueckenden":"drückenden","ploetzlich":"plötzlich","uebelkeit":"übelkeit","unvertraeglichkeiten":"unverträglichkeiten","erhoehte":"erhöhte","broetchen":"brötchen","langjaehriger":"langjähriger","schaedel":"schädel","extremitaeten":"extremitäten","auffaellig":"auffällig","koerpertemperatur":"körpertemperatur","oberkoerper":"oberkörper","erhoeht":"erhöht","waermeerhalt":"wärmeerhalt","schuerfwunde":"schürfwunde","atemgeraeusch":"atemgeräusch","ausgepraegte":"ausgeprägte","fruehstueck":"frühstück","gestuerzt":"gestürzt","abgeschwaechter":"abgeschwächter","oberflaechliche":"oberflächliche","extremitaetenblutung":"extremitätenblutung","schlaefrig":"schläfrig","oeffnet":"öffnet","stoehnt":"stöhnt","kuehl":"kühl","verzoegerter":"verzögerter","kaeltegefuehl":"kältegefühl","blutverduenner":"blutverdünner","uebrige":"übrige","abdruecken":"abdrücken","waerme":"wärme","hypoglykaemie":"hypoglykämie","jaehrige":"jährige","ruetteln":"rütteln","faellt":"fällt","zurueck":"zurück","schnarchgeraeusche":"schnarchgeräusche","vesikulaeratmen":"vesikuläratmen","kraeftig":"kräftig","zurueckgekommen":"zurückgekommen","eingetruebt":"eingetrübt","koerperliche":"körperliche","koerper":"körper","guertel":"gürtel","ueberstrecken":"überstrecken","geroetet":"gerötet","geroeteter":"geröteter","gefaessweitstellung":"gefässweitstellung","klossgefuehl":"klossgefühl","regelmaessige":"regelmässige","stueck":"stück","fruehere":"frühere","hautroetung":"hautrötung","kuehlen":"kühlen","kueche":"küche","ploetzliche":"plötzliche","sprachstoerung":"sprachstörung","schwaeche":"schwäche","koerperhaelfte":"körperhälfte","unverstaendlich":"unverständlich","haengt":"hängt","unregelmaessig":"unregelmässig","haengender":"hängender","laehmung":"lähmung","koennen":"können","halbseitenschwaeche":"halbseitenschwäche","rueckenlage":"rückenlage","belueftet":"belüftet","laehmungen":"lähmungen","bewusstseinstruebung":"bewusstseinstrübung","medikamentenluecke":"medikamentenlücke","pruefen":"prüfen","ploetzlichem":"plötzlichem","aeusseren":"äusseren","traege":"träge","ploetzlicher":"plötzlicher","ankuendigung":"ankündigung","maennlich":"männlich","unverzueglicher":"unverzüglicher","fruehzeitige":"frühzeitige","zuegigen":"zügigen","oeffentlicher":"öffentlicher","unverzuegliche":"unverzügliche","lueckenlose":"lückenlose","uebergabe":"übergabe","kuechentisch":"küchentisch","saetze":"sätze","interkostalraeume":"interkostalräume","verlaengertes":"verlängertes","erschoepfung":"erschöpfung","regelmaessig":"regelmässig","fingernaegeln":"fingernägeln","gesprueht":"gesprüht","fuenfmal":"fünfmal","oberkoerperhochlagerung":"oberkörperhochlagerung","unterstuetzen":"unterstützen","zuegige":"zügige","hoehe":"höhe","schuerfwunden":"schürfwunden","haenden":"händen","stoehnend":"stöhnend","aeusserlich":"äusserlich","abgeschwaecht":"abgeschwächt","blaesse":"blässe","haende":"hände","verkuerzt":"verkürzt","haemorrhagischen":"hämorrhagischen","ganzkoerperimmobilisation":"ganzkörperimmobilisation","drueckt":"drückt","blutgetraenkt":"blutgetränkt","auskuehlung":"auskühlung","haelt":"hält","moeglich":"möglich","mehrminuetige":"mehrminütige","abwuerung":"abwürung","rueckfrage":"rückfrage","extremitaet":"extremität","playreadycue":"playreadycü","frequency":"freqüncy","setvalueattime":"setvalüattime","linearramptovalueattime":"linearramptovalüattime","exponentialramptovalueattime":"exponentialramptovalüattime","zufaellig":"zufällig","prioritaet":"priorität","compressioncontinued":"compressioncontinüd","drueck":"drück","druecken":"drücken","druckfortfuehrung":"druckfortführung","continue":"continü","druecke":"drücke","einsatzuebernahme":"einsatzübernahme","einsaetze":"einsätze","standardmaessig":"standardmässig","regulaere":"reguläre","faelle":"fälle","zufaelliger":"zufälliger","gewaehlte":"gewählte","requestwakelock":"reqüstwakelock","request":"reqüst","aedmode":"ädmode","aedfetchtimer":"ädfetchtimer","aedcycleinterval":"ädcycleinterval","aedcycleseconds":"ädcycleseconds","aedshockrecommended":"ädshockrecommended","aedshockcount":"ädshockcount","aedanalysiscount":"ädanalysiscount","schlaege":"schläge","pruefe":"prüfe","fuellbar":"füllbar","uebel":"übel","unvertraeglich":"unverträglich","blutverduenn":"blutverdünn","nuechtern":"nüchtern","waehrend":"während","ausloeser":"auslöser","uebergewicht":"übergewicht","familiaer":"familiär","haematom":"hämatom","schuerf":"schürf","auffaelligkeiten":"auffälligkeiten","saettigung":"sättigung","sauerstoffs":"saürstoffs","gleichmaessig":"gleichmässig","rasselgeraeusche":"rasselgeräusche","belueftung":"belüftung","laeuft":"läuft","tuer":"tür","ganzkoerpercheck":"ganzkörpercheck","ganzkoerper":"ganzkörper","ganzkoerperuntersuchung":"ganzkörperuntersuchung","playaedtone":"playädtone","resetaedstate":"resetädstate","aedbanner":"ädbanner","startaedcycletimer":"startädcycletimer","aedtitle":"ädtitle","aedsub":"ädsub","aedtimer":"ädtimer","naechste":"nächste","runvirtualaedanalysis":"runvirtualädanalysis","beruehren":"berühren","geraet":"gerät","laedt":"lädt","deliveraedshock":"deliverädshock","zaehle":"zähle","verfuegbar":"verfügbar","betraegt":"beträgt","unterstuetzt":"unterstützt","fuer":"für","ausgefuehrt":"ausgeführt","hoere":"höre","hoert":"hört","gehoert":"gehört","geprueften":"geprüften","schluesselbeins":"schlüsselbeins","unberuehrt":"unberührt","gezaehlt":"gezählt","tatsaechlich":"tatsächlich","uebernimm":"übernimm","abloesen":"ablösen","abloesung":"ablösung","bestaetigt":"bestätigt","uebernehme":"übernehme","uebernimmst":"übernimmst","drueckst":"drückst","ausloesen":"auslösen","fuehre":"führe","entbloessten":"entblössten","hoeren":"hören","bewusstseinspruefung":"bewusstseinsprüfung","atemzuege":"atemzüge","auszaehlen":"auszählen","hoerbar":"hörbar","zaehlen":"zählen","geprueft":"geprüft","fuehlen":"fühlen","pulsqualitaet":"pulsqualität","qualitaet":"qualität","sehstoerung":"sehstörung","laecheln":"lächeln","haendedruck":"händedruck","ausfaelle":"ausfälle","verstaendlich":"verständlich","unvertraeglichkeit":"unverträglichkeit","vollstaendiger":"vollständiger","vollstaendigen":"vollständigen","vollstaendig":"vollständig","pruef":"prüf","zuverlaessige":"zuverlässige","buelau":"bülau","durchgefuehrt":"durchgeführt","tuernik":"türnik","haemostyptikum":"hämostyptikum","eingefuehrt":"eingeführt","kuehlpack":"kühlpack","kuehlung":"kühlung","ueberwacht":"überwacht","abhoeren":"abhören","halbseitenlaehmung":"halbseitenlähmung","ueberhitzung":"überhitzung","gekuehlt":"gekühlt","tuecher":"tücher","weitergefuehrt":"weitergeführt","uebergabetext":"übergabetext","queryselector":"qüryselector","luecken":"lücken","schluesselmassnahmen":"schlüsselmassnahmen","uebergabepunkte":"übergabepunkte","oefter":"öfter","uebersteuert":"übersteuert"};
+    return String(text).replace(/[A-Za-z]+/g, function(word) {
+        var translated = words[word.toLowerCase()];
+        if (!translated) return word;
+        if (word === word.toUpperCase()) return translated.toUpperCase();
+        return /^[A-Z]/.test(word) ? translated.charAt(0).toUpperCase() + translated.slice(1) : translated;
+    });
+}
+
 var commPaused = false;
 var lowConfidenceCount = 0;
 
@@ -76,7 +88,7 @@ function populateScenarioSelector() {
     var sel = document.getElementById('scenarioSelect');
     if (!sel || typeof SCENARIOS === 'undefined' || !SCENARIOS.length) return;
     var prevVal = sel.value || selectedScenarioId || "random";
-    sel.innerHTML = '<option value="random">Zufaellig (Standard-Training)</option>';
+    sel.innerHTML = '<option value="random">Zufällig (Standard-Training)</option>';
     for (var i = 0; i < SCENARIOS.length; i++) {
         var sc = SCENARIOS[i];
         var opt = document.createElement('option');
@@ -129,13 +141,13 @@ function getMicErrorGuidance(errCode) {
     }
     if (errCode === 'audio-capture') {
         return isIOS
-            ? ("Kein aktives Mikrofon erkannt (z. B. Headset/Bluetooth pruefen). " + baseIosHint)
+            ? ("Kein aktives Mikrofon erkannt (z. B. Headset/Bluetooth prüfen). " + baseIosHint)
             : "Kein Mikrofon gefunden oder durch eine andere App belegt.";
     }
     if (errCode === 'network') {
         return isIOS
-            ? ("Netzwerk-/Sprachdienst-Fehler auf iOS (Diktierfunktion & Verbindung pruefen). " + baseIosHint)
-            : "Netzwerkfehler bei der Spracherkennung – Verbindung pruefen.";
+            ? ("Netzwerk-/Sprachdienst-Fehler auf iOS (Diktierfunktion & Verbindung prüfen). " + baseIosHint)
+            : "Netzwerkfehler bei der Spracherkennung – Verbindung prüfen.";
     }
     return isIOS
         ? ("Spracherkennung unterbrochen (" + (errCode || "unbekannt") + "). " + baseIosHint)
@@ -240,8 +252,8 @@ function registerHiddenBleedFound(locationDesc, stepNum) {
     var nowMs = Date.now();
     activeBleeds.push({
         id: "hidden_bleed_" + stepNum + "_" + activeBleeds.length,
-        source: "Zufaellig entdeckt (Blood-Sweep)",
-        locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremitaet"),
+        source: "Zufällig entdeckt (Blood-Sweep)",
+        locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremität"),
         bodyPart: bp,
         side: reg.side || null,
         severity: "massive",
@@ -340,13 +352,13 @@ function checkBleedLocationMatch(bleed, spokenReg) {
         if (!spokenReg.bodyPart) {
             return {
                 ok: false,
-                note: "Keine Extremitaet genannt (Soll: " + bleed.locationText + ")"
+                note: "Keine Extremität genannt (Soll: " + bleed.locationText + ")"
             };
         }
         if (spokenReg.bodyPart !== bleed.bodyPart) {
             return {
                 ok: false,
-                note: "Falsche Extremitaet genannt ('" + (spokenReg.label || spokenReg.bodyPart) + "' statt " + bleed.locationText + ")"
+                note: "Falsche Extremität genannt ('" + (spokenReg.label || spokenReg.bodyPart) + "' statt " + bleed.locationText + ")"
             };
         }
         if (bleed.side && spokenReg.side && bleed.side !== spokenReg.side) {
@@ -362,7 +374,7 @@ function checkBleedLocationMatch(bleed, spokenReg) {
     }
     return {
         ok: !!spokenReg.label,
-        note: spokenReg.label ? ("Stelle genannt: " + spokenReg.label) : "Stelle/Extremitaet nicht explizit genannt"
+        note: spokenReg.label ? ("Stelle genannt: " + spokenReg.label) : "Stelle/Extremität nicht explizit genannt"
     };
 }
 
@@ -482,16 +494,16 @@ function buildBleedDebriefHtml(elapsedSec) {
             html += "Versorgt mit <strong>" + escapeBleedText(b.toolUsed || "Massnahme") + "</strong> &rarr; ";
             html += "<span class='" + timeClass + "'>Versorgungszeit: " + sinceFound + "s</span> (ab Einsatzstart: " + sinceStart + "s)<br>";
             if (b.locationMatched) {
-                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "passend") + "</span>";
+                html += "<span class='bleed-ok'>&#10003; Lokalisation/Extremität: " + escapeBleedText(b.locationNote || "passend") + "</span>";
             } else {
-                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremitaet: " + escapeBleedText(b.locationNote || "nicht eindeutig genannt") + "</span>";
+                html += "<span class='bleed-warn'>&#9888; Lokalisation/Extremität: " + escapeBleedText(b.locationNote || "nicht eindeutig genannt") + "</span>";
             }
             if ((b.bodyPart === "hals" || b.bodyPart === "junktional") && b.isNeckPacking) {
                 var heldSec = Math.max(0, elapsedSec - Math.max(0, Math.round(((b.packingAt || b.treatedAt) - (startTime || b.treatedAt)) / 1000)));
                 if (b.compressionContinued) {
                     html += "<br><span class='bleed-ok'>&#10003; Hals-Kompression nach Wundpacking angesagt (Zeit seit Packing bis Einsatzende: " + heldSec + "s; in der Praxis mehrere Minuten halten).</span>";
                 } else {
-                    html += "<br><span class='bleed-warn'>&#9888; Nach Wundpacking am Hals mehrminutige Kompression/Druckfortfuehrung nicht explizit angesagt.</span>";
+                    html += "<br><span class='bleed-warn'>&#9888; Nach Wundpacking am Hals mehrminutige Kompression/Druckfortführung nicht explizit angesagt.</span>";
                 }
             }
         } else {
@@ -558,10 +570,10 @@ function updateReadyStatusText() {
                 break;
             }
         }
-        setStatusMessage('Beta-Auswahl aktiv: „' + foundTitle + '“. Druecke Einsatzuebernahme.', '');
+        setStatusMessage('Beta-Auswahl aktiv: „' + foundTitle + '“. Drücke Einsatzübernahme.', '');
     } else {
         var eligibleCount = getEligibleScenarios().length;
-        setStatusMessage('Bereit (' + eligibleCount + ' Einsaetze im Zufallspool). Druecke Einsatzuebernahme.', '');
+        setStatusMessage('Bereit (' + eligibleCount + ' Einsätze im Zufallspool). Drücke Einsatzübernahme.', '');
     }
 }
 
@@ -586,15 +598,15 @@ var tourSteps = [
         position: "top",
         badge: "Schritt 2 von 3",
         title: "Optionale Entlastungspunktion",
-        text: "Standardmaessig deaktiviert, da sie keine regulaere First-Responder-Massnahme ist. Wenn du den Schalter auf <strong>EIN</strong> stellst, mischt der Zufallsgenerator auch Spannungspneumothorax-Faelle mit Entlastungspunktion unter.",
+        text: "Standardmässig deaktiviert, da sie keine reguläre First-Responder-Massnahme ist. Wenn du den Schalter auf <strong>EIN</strong> stellst, mischt der Zufallsgenerator auch Spannungspneumothorax-Fälle mit Entlastungspunktion unter.",
         btnLabel: "Weiter"
     },
     {
         targetId: "startBtn",
         position: "top",
         badge: "Schritt 3 von 3",
-        title: "Einsatzuebernahme starten",
-        text: "Mit einem Tipp auf <strong>Einsatzuebernahme</strong> startet dein zufaelliger Sachverhalt (oder deine gewaehlte Beta-Testlage) inklusive Sprachsteuerung. Viel Erfolg im Einsatz!",
+        title: "Einsatzübernahme starten",
+        text: "Mit einem Tipp auf <strong>Einsatzübernahme</strong> startet dein zufälliger Sachverhalt (oder deine gewählte Beta-Testlage) inklusive Sprachsteuerung. Viel Erfolg im Einsatz!",
         btnLabel: "Fertig"
     }
 ];
@@ -783,7 +795,7 @@ function getRadialPulseAssessment() {
 
     if (m.sys < 80 || low.indexOf("nicht tastbar") !== -1 || low.indexOf("kein radialispuls") !== -1) {
         return {
-            text: "Radialispuls ist nicht mehr tastbar – Hinweis auf kritische Zentralisation mit systolischem Blutdruck unter 80 mmHg! Pruefe den Karotispuls.",
+            text: "Radialispuls ist nicht mehr tastbar – Hinweis auf kritische Zentralisation mit systolischem Blutdruck unter 80 mmHg! Prüfe den Karotispuls.",
             alert: true,
             palpable: false,
             hr: m.hr
@@ -791,9 +803,9 @@ function getRadialPulseAssessment() {
     }
 
     var quality = (m.sys < 100 || m.hr > 115 || low.indexOf("schwach") !== -1 || low.indexOf("fadenfoermig") !== -1)
-        ? "schwach und fadenfoermig"
-        : "kraeftig und gut fuellbar";
-    var rhythm = isArrhythmic ? "unregelmaessig" : "regelmaessig";
+        ? "schwach und fadenförmig"
+        : "kräftig und gut füllbar";
+    var rhythm = isArrhythmic ? "unregelmässig" : "regelmässig";
     var speedDesc = m.hr > 100 ? "deutlich beschleunigt" : (m.hr < 55 ? "verlangsamt" : "normofrequent");
 
     return {
@@ -832,10 +844,10 @@ function extractSamplerPart(aspect) {
 
     var fallbacks = {
         symptome: currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, ""),
-        allergien: "Keine Allergien oder Unvertraeglichkeiten bekannt.",
-        medikamente: "Keine regelmaessige Dauermedikation bekannt.",
+        allergien: "Keine Allergien oder Unverträglichkeiten bekannt.",
+        medikamente: "Keine regelmässige Dauermedikation bekannt.",
         vorerkrankungen: "Keine relevanten Vorerkrankungen bekannt.",
-        mahlzeit: "Letzte Mahlzeit vor rund zwei Stunden, unauffaellig.",
+        mahlzeit: "Letzte Mahlzeit vor rund zwei Stunden, unauffällig.",
         ereignis: "Akutes Auftreten der Beschwerden kurz vor dem Notruf.",
         risikofaktoren: "Keine weiteren akuten Risikofaktoren bekannt."
     };
@@ -852,16 +864,16 @@ function getBodycheckResponse() {
         if (traumaHints.test(sentences[i])) found.push(sentences[i].trim());
     }
     if (found.length > 0) {
-        return "Bodycheck von Kopf bis Fuß abgeschlossen: Schaedel, HWS und Becken stabil. Folgende Auffaelligkeiten: " + found.join(" ");
+        return "Bodycheck von Kopf bis Fuß abgeschlossen: Schädel, HWS und Becken stabil. Folgende Auffälligkeiten: " + found.join(" ");
     }
-    return "Bodycheck von Kopf bis Fuß ohne weitere Auffaelligkeiten: Schaedel und Gesicht unauffaellig, HWS ohne Druckschmerz, Thorax und Abdomen weich, Becken stabil, alle vier Extremitaeten frei beweglich ohne Fehlstellungen oder Prellmarken.";
+    return "Bodycheck von Kopf bis Fuß ohne weitere Auffälligkeiten: Schädel und Gesicht unauffällig, HWS ohne Druckschmerz, Thorax und Abdomen weich, Becken stabil, alle vier Extremitäten frei beweglich ohne Fehlstellungen oder Prellmarken.";
 }
 
 function getLungAuscultationText() {
     if (isReanimation) return "Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht.";
     if (airwayBlocked) return "Achtung, Atemwege noch verlegt! Kaum Luftaustausch.";
     if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
-        return "Einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.";
+        return "Einseitig aufgehobenes Atemgeräusch und hypersonorer Klopfschall.";
     }
     if (currentScenario.b_lung) return currentScenario.b_lung;
 
@@ -873,8 +885,8 @@ function getLungAuscultationText() {
 
     if (!cleaned) {
         return (currentScenario.breathSoundType === "wheeze")
-            ? "Verlaengertes Exspirium mit deutlichem Giemen und Brummen beidseits."
-            : "Vesikulaeratmen beidseits gleichmaessig, keine feuchten Rasselgeraeusche.";
+            ? "Verlängertes Exspirium mit deutlichem Giemen und Brummen beidseits."
+            : "Vesikuläratmen beidseits gleichmässig, keine feuchten Rasselgeräusche.";
     }
     return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
@@ -894,13 +906,13 @@ function getReevaluatedSpo2Response() {
 
     if (airwayBlocked) {
         return {
-            text: "Trotz Sauerstoffgabe bleibt die Saettigung kritisch niedrig – die verlegten Atemwege verhindern einen ausreichenden Gasaustausch!",
+            text: "Trotz Sauerstoffgabe bleibt die Sättigung kritisch niedrig – die verlegten Atemwege verhindern einen ausreichenden Gasaustausch!",
             alert: true
         };
     }
     if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
         return {
-            text: "Pulsoximeter zeigt weiterhin kritische 85 Prozent bei Tachykardie – die unversorgte Thoraxverletzung behindert die Belueftung!",
+            text: "Pulsoximeter zeigt weiterhin kritische 85 Prozent bei Tachykardie – die unversorgte Thoraxverletzung behindert die Belüftung!",
             alert: true
         };
     }
@@ -917,7 +929,7 @@ function getReevaluatedSpo2Response() {
             };
         }
         return {
-            text: "Die Saettigung beginnt unter Sauerstoffgabe langsam zu steigen, stabilisiert sich in wenigen Sekunden.",
+            text: "Die Sättigung beginnt unter Sauerstoffgabe langsam zu steigen, stabilisiert sich in wenigen Sekunden.",
             alert: false
         };
     }
@@ -942,13 +954,13 @@ function getReevaluatedSpo2Response() {
         }
         var flowInfo = oxygenFlowLiters > 0 ? (oxygenFlowLiters + " Litern ") : "";
         return {
-            text: "Reevaluation erfolgreich: Unter " + flowInfo + "Sauerstoff ist die Saettigung auf " + targetSpo2 + " Prozent angestiegen.",
+            text: "Reevaluation erfolgreich: Unter " + flowInfo + "Sauerstoff ist die Sättigung auf " + targetSpo2 + " Prozent angestiegen.",
             alert: false
         };
     }
 
     return {
-        text: "Reevaluation: Unter Sauerstoffgabe hat sich die Saettigung deutlich auf 97 Prozent verbessert.",
+        text: "Reevaluation: Unter Sauerstoffgabe hat sich die Sättigung deutlich auf 97 Prozent verbessert.",
         alert: false
     };
 }
@@ -956,12 +968,12 @@ function getReevaluatedSpo2Response() {
 function scheduleRtwArrival() {
     if (!rtwArrivalTimer && !rtwArrived) {
         var rtwEtaSec = Math.floor(Math.random() * 181) + 180;
-        addLog("RTW-Anfahrt laeuft im Hintergrund (ETA ca. " + Math.round(rtwEtaSec / 60) + " Min.).", "buddy");
+        addLog("RTW-Anfahrt läuft im Hintergrund (ETA ca. " + Math.round(rtwEtaSec / 60) + " Min.).", "buddy");
         rtwArrivalTimer = setTimeout(function() {
             if (mode !== "active") return;
             rtwArrived = true;
-            addLog("RTW ist vor Ort eingetroffen (Uebergabe jederzeit per Sprachbefehl moeglich).", "alert");
-            speak("Info vom Buddy: Der Rettungswagen ist gerade eingetroffen. Sage 'Uebergabe an den RTW', sobald du bereit bist – oder arbeite noch weiter.", "buddy");
+            addLog("RTW ist vor Ort eingetroffen (Übergabe jederzeit per Sprachbefehl möglich).", "alert");
+            speak("Info vom Buddy: Der Rettungswagen ist gerade eingetroffen. Sage 'Übergabe an den RTW', sobald du bereit bist – oder arbeite noch weiter.", "buddy");
         }, rtwEtaSec * 1000);
     }
 }
@@ -1164,10 +1176,10 @@ function startAedCycleTimer(silentPhysical) {
 
     if (silentPhysical) {
         titleEl.textContent = "EIGENER AED-TRAINER AKTIV";
-        subEl.textContent = "App-Sprachausgabe stumm – naechste Analyse in:";
+        subEl.textContent = "App-Sprachausgabe stumm – nächste Analyse in:";
     } else {
         titleEl.textContent = "SMARTPHONE-AED AKTIV";
-        subEl.textContent = "CPR fortsetzen – naechste Analyse in:";
+        subEl.textContent = "CPR fortsetzen – nächste Analyse in:";
     }
 
     aedCycleInterval = setInterval(function() {
@@ -1198,10 +1210,10 @@ function runVirtualAedAnalysis() {
     banner.classList.remove('hidden', 'shock');
     shockBtn.classList.add('hidden');
     titleEl.textContent = "AED: ANALYSE LAEUFT";
-    subEl.textContent = "Patient nicht beruehren!";
+    subEl.textContent = "Patient nicht berühren!";
     playAedTone(660, 300);
 
-    speak("AED: Herzrhythmus wird analysiert. Patient nicht beruehren!", "app", function() {
+    speak("AED: Herzrhythmus wird analysiert. Patient nicht berühren!", "app", function() {
         setTimeout(function() {
             if (mode !== "active" || aedMode !== "virtual") return;
             aedShockRecommended = aedAnalysisCount === 1 ? (Math.random() < 0.75) : (Math.random() < 0.45);
@@ -1209,9 +1221,9 @@ function runVirtualAedAnalysis() {
                 banner.classList.add('shock');
                 shockBtn.classList.remove('hidden');
                 titleEl.textContent = "AED: SCHOCK EMPFOHLEN!";
-                subEl.textContent = "Alle weg! Sage 'Schock abgeben' oder druecke SCHOCK.";
+                subEl.textContent = "Alle weg! Sage 'Schock abgeben' oder drücke SCHOCK.";
                 playAedTone(980, 600);
-                speak("AED: Schock empfohlen. Geraet laedt. Alle weg vom Patienten! Schock jetzt abgeben!", "alert");
+                speak("AED: Schock empfohlen. Gerät lädt. Alle weg vom Patienten! Schock jetzt abgeben!", "alert");
             } else {
                 titleEl.textContent = "AED: KEIN SCHOCK EMPFOHLEN";
                 subEl.textContent = "Sofort mit Herzdruckmassage fortfahren!";
@@ -1240,7 +1252,7 @@ function playBreathingAudio(rrPerMin, soundType) {
     var banner = document.getElementById('rrBanner');
     var labelEl = document.getElementById('rrLabel');
     var countdownEl = document.getElementById('rrCountdown');
-    if (labelEl) labelEl.textContent = "Atemgeraeusch laeuft";
+    if (labelEl) labelEl.textContent = "Atemgeräusch läuft";
     banner.classList.remove('hidden');
     var secLeft = 10;
     countdownEl.textContent = secLeft;
@@ -1281,7 +1293,7 @@ function playBreathingAudio(rrPerMin, soundType) {
         }
         src.connect(flt); flt.connect(gain); gain.connect(audioCtx.destination);
         isSpeaking = true;
-        setStatusMessage("10-Sekunden-Messung laeuft... Zaehle mit!", '');
+        setStatusMessage("10-Sekunden-Messung läuft... Zähle mit!", '');
         src.start(now); src.stop(now + duration);
         setTimeout(function() {
             isSpeaking = false; waitingForRRCount = true; banner.classList.add('hidden');
@@ -1290,7 +1302,7 @@ function playBreathingAudio(rrPerMin, soundType) {
         }, 10200);
     } catch (e) {
         isSpeaking = false; banner.classList.add('hidden');
-        speak("Audio nicht verfuegbar. Atemfrequenz betraegt " + rrPerMin + " pro Minute.", "app");
+        speak("Audio nicht verfügbar. Atemfrequenz beträgt " + rrPerMin + " pro Minute.", "app");
     }
 }
 
@@ -1299,7 +1311,7 @@ function playPulseAudio(hrPerMin) {
     var banner = document.getElementById('rrBanner');
     var labelEl = document.getElementById('rrLabel');
     var countdownEl = document.getElementById('rrCountdown');
-    if (labelEl) labelEl.textContent = "Radialispuls-Messung laeuft";
+    if (labelEl) labelEl.textContent = "Radialispuls-Messung läuft";
     banner.classList.remove('hidden');
     var secLeft = 10;
     countdownEl.textContent = secLeft;
@@ -1328,7 +1340,7 @@ function playPulseAudio(hrPerMin) {
             osc.stop(now + t + 0.12);
         }
         isSpeaking = true;
-        setStatusMessage("10-Sekunden-Pulsmessung laeuft... Zaehle mit!", '');
+        setStatusMessage("10-Sekunden-Pulsmessung läuft... Zähle mit!", '');
         setTimeout(function() {
             isSpeaking = false; waitingForHRCount = true; banner.classList.add('hidden');
             setStatusMessage("Pulsmessung beendet - nenne Pulsfrequenz!", '');
@@ -1336,7 +1348,7 @@ function playPulseAudio(hrPerMin) {
         }, 10200);
     } catch (e) {
         isSpeaking = false; banner.classList.add('hidden');
-        speak("Audio nicht verfuegbar. Pulsfrequenz betraegt " + hrPerMin + " pro Minute.", "app");
+        speak("Audio nicht verfügbar. Pulsfrequenz beträgt " + hrPerMin + " pro Minute.", "app");
     }
 }
 
@@ -1359,8 +1371,8 @@ function initSpeechRecognition() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
         var noSrMsg = isIOS
-            ? "Spracherkennung unter iOS nicht verfuegbar. Pruefe Einstellungen > Allgemein > Tastatur > Diktierfunktion und Einstellungen > Apps > Safari > Mikrofon (? Briefing)."
-            : "Browser unterstuetzt keine Spracherkennung.";
+            ? "Spracherkennung unter iOS nicht verfügbar. Prüfe Einstellungen > Allgemein > Tastatur > Diktierfunktion und Einstellungen > Apps > Safari > Mikrofon (? Briefing)."
+            : "Browser unterstützt keine Spracherkennung.";
         setStatusMessage(noSrMsg, '#ef4444');
         addLog(noSrMsg, "alert");
         return false;
@@ -1373,13 +1385,13 @@ function initSpeechRecognition() {
         micDot.classList.add('active');
         if (!waitingForRRCount && !waitingForHRCount) {
             if (commPaused) {
-                setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
-                setLiveHeardText("Funkpause aktiv (Befehle werden nicht ausgefuehrt)", true);
+                setStatusMessage("Funkpause aktiv – sag 'Weiter funken' für Kommandos.", '#f59e0b');
+                setLiveHeardText("Funkpause aktiv (Befehle werden nicht ausgeführt)", true);
             } else {
                 setStatusMessage(
                     mode === "handover"
-                        ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)"
-                        : "Mikrofon aktiv - Buddy hoert zu.",
+                        ? "Höre Übergabe an den RTW zu... (Sag Übergabe fertig)"
+                        : "Mikrofon aktiv - Buddy hört zu.",
                     ''
                 );
             }
@@ -1404,7 +1416,7 @@ function initSpeechRecognition() {
         var resObj = event.results[event.results.length - 1];
         var transcript = resObj[0].transcript;
         var conf = (typeof resObj[0].confidence === "number") ? resObj[0].confidence : 1;
-        setLiveHeardText("Zuletzt gehoert: „" + transcript.trim() + "“", commPaused);
+        setLiveHeardText("Zuletzt gehört: „" + transcript.trim() + "“", commPaused);
         addLog(transcript, "user");
         processCommand(transcript, conf);
     };
@@ -1466,20 +1478,20 @@ function startScenario() {
 
         var bleedLocs = [
             "am seitlichen Hals unter dem Kragen",
-            "am ersten geprueften Oberarm",
-            "am zweiten geprueften Unterarm",
-            "am ersten geprueften Oberschenkel",
-            "am zweiten geprueften Unterschenkel"
+            "am ersten geprüften Oberarm",
+            "am zweiten geprüften Unterarm",
+            "am ersten geprüften Oberschenkel",
+            "am zweiten geprüften Unterschenkel"
         ];
         hiddenBleedLocation = bleedLocs[hiddenBleedStep - 1];
 
         hiddenThoraxActive = !isReanimation && !hiddenBleedActive && !isTensionPneumoScenario(currentScenario) && (Math.random() < 0.35);
         hiddenThoraxType = (allowTensionPneumo && Math.random() < 0.5) ? "tension_pneumo" : "open_wound";
         var thoraxSites = [
-            "an der rechten vorderen Brustwand unterhalb des Schluesselbeins",
+            "an der rechten vorderen Brustwand unterhalb des Schlüsselbeins",
             "in der linken seitlichen Flanke unter dem Arm",
-            "am Ruecken rechts unterhalb des Schulterblatts",
-            "am Ruecken links paravertebral"
+            "am Rücken rechts unterhalb des Schulterblatts",
+            "am Rücken links paravertebral"
         ];
         hiddenThoraxLocation = thoraxSites[Math.floor(Math.random() * thoraxSites.length)];
         hiddenThoraxSearching = false; hiddenThoraxFound = false; hiddenThoraxTreated = false;
@@ -1497,10 +1509,10 @@ function startScenario() {
         document.getElementById('heroBox').classList.add('hidden');
         document.getElementById('dispatchBox').classList.remove('hidden');
         document.getElementById('dispatchText').textContent = currentScenario.dispatch;
-        setLiveHeardText("Zuletzt gehoert: warte auf Stimme...", false);
+        setLiveHeardText("Zuletzt gehört: warte auf Stimme...", false);
 
         if (isTargetedTestRun) {
-            addLog("Beta-Testlauf gestartet: " + currentScenario.title + " (Zufallsgewichtung bleibt unberuehrt).", "buddy");
+            addLog("Beta-Testlauf gestartet: " + currentScenario.title + " (Zufallsgewichtung bleibt unberührt).", "buddy");
         }
 
         startTime = Date.now();
@@ -1599,7 +1611,7 @@ function detectClosedLayer(clean) {
 function updateLiveHandoverUi() {
     var liveBox = document.getElementById('handoverLiveText');
     if (liveBox) {
-        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Uebergabe...";
+        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Übergabe...";
     }
     var st = analyzeHandoverStructure(handoverTranscript);
     var map = {
@@ -1623,9 +1635,9 @@ function processCommand(cmd, confidence) {
         if (hasAny(clean, ["weiter funken", "funk frei", "funk fortsetzen", "funk an", "weiter gehts", "weiter geht es", "ich bin bereit"])) {
             commPaused = false;
             lowConfidenceCount = 0;
-            setStatusMessage("Mikrofon aktiv - Buddy hoert zu.", '');
+            setStatusMessage("Mikrofon aktiv - Buddy hört zu.", '');
             setLiveHeardText("Funkpause beendet – Kommandos aktiv", false);
-            speak("Funkpause beendet, ich hoere wieder zu.", "buddy");
+            speak("Funkpause beendet, ich höre wieder zu.", "buddy");
         }
         return;
     }
@@ -1650,7 +1662,7 @@ function processCommand(cmd, confidence) {
 
     if (hasAny(clean, ["funkpause", "funk pause", "kurz pause", "sprechpause", "kurz sortieren", "kurz notieren"])) {
         commPaused = true;
-        setStatusMessage("Funkpause aktiv – sag 'Weiter funken' fuer Kommandos.", '#f59e0b');
+        setStatusMessage("Funkpause aktiv – sag 'Weiter funken' für Kommandos.", '#f59e0b');
         setLiveHeardText("Funkpause aktiv – sag „Weiter funken“", true);
         speak("Funkpause aktiv. Sag 'Weiter funken', wenn du wieder Kommandos geben willst.", "buddy");
         return;
@@ -1701,9 +1713,9 @@ function processCommand(cmd, confidence) {
             waitingForRRCount = false;
             lowConfidenceCount = 0;
             var uRR = parseInt(m[1], 10);
-            recordAction("Atemfrequenz gezaehlt (" + uRR + "/min)");
+            recordAction("Atemfrequenz gezählt (" + uRR + "/min)");
             if (Math.abs(uRR - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + uRR + " pro Minute korrekt.", "buddy");
-            else speak("Du hast " + uRR + " gezaehlt, tatsaechlich sind es " + expectedRR + " pro Minute.", "alert");
+            else speak("Du hast " + uRR + " gezählt, tatsächlich sind es " + expectedRR + " pro Minute.", "alert");
             return;
         }
     }
@@ -1714,9 +1726,9 @@ function processCommand(cmd, confidence) {
             waitingForHRCount = false;
             lowConfidenceCount = 0;
             var uHR = parseInt(hm[1], 10);
-            recordAction("Pulsfrequenz gezaehlt (" + uHR + "/min)");
+            recordAction("Pulsfrequenz gezählt (" + uHR + "/min)");
             if (Math.abs(uHR - expectedHR) <= 4) speak("Verstanden, Pulsfrequenz " + uHR + " pro Minute korrekt.", "buddy");
-            else speak("Du hast " + uHR + " gezaehlt, tatsaechlich sind es " + expectedHR + " pro Minute.", "alert");
+            else speak("Du hast " + uHR + " gezählt, tatsächlich sind es " + expectedHR + " pro Minute.", "alert");
             return;
         }
     }
@@ -1735,13 +1747,13 @@ function processCommand(cmd, confidence) {
         isReanimation = true;
         cprStarted = true;
         cprPerformer = "buddy";
-        recordAction("Team-CPR: Buddy drueckt, Du beatmest");
+        recordAction("Team-CPR: Buddy drückt, Du beatmest");
         if (!interventionDone) {
             interventionDone = true;
-            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE durch Buddy) bestaetigt!", "buddy");
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE durch Buddy) bestätigt!", "buddy");
         }
         scheduleRtwArrival();
-        speak("Verstanden, ich uebernehme sofort die Herzdruckmassage mit 100 bis 120 pro Minute – du uebernimmst Atemweg und Beatmung!", "buddy");
+        speak("Verstanden, ich übernehme sofort die Herzdruckmassage mit 100 bis 120 pro Minute – du übernimmst Atemweg und Beatmung!", "buddy");
         return;
     }
 
@@ -1750,16 +1762,16 @@ function processCommand(cmd, confidence) {
         cprStarted = true;
         ventilationStarted = true;
         cprPerformer = "user";
-        recordAction("Team-CPR: Du drueckst, Buddy beatmet");
+        recordAction("Team-CPR: Du drückst, Buddy beatmet");
         if (!interventionDone) {
             interventionDone = true;
-            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestaetigt!", "buddy");
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestätigt!", "buddy");
         }
         scheduleRtwArrival();
         if (advancedAirwayPlaced) {
-            speak("Verstanden, ich uebernehme die Beatmung ueber den liegenden Atemweg – alle 6 Sekunden ein Hub, du drueckst durchgehend!", "buddy");
+            speak("Verstanden, ich übernehme die Beatmung über den liegenden Atemweg – alle 6 Sekunden ein Hub, du drückst durchgehend!", "buddy");
         } else {
-            speak("Verstanden, ich uebernehme die Beutel-Masken-Beatmung im Wechsel 30 zu 2 – du drueckst!", "buddy");
+            speak("Verstanden, ich übernehme die Beutel-Masken-Beatmung im Wechsel 30 zu 2 – du drückst!", "buddy");
         }
         return;
     }
@@ -1771,10 +1783,10 @@ function processCommand(cmd, confidence) {
         recordAction("Herzdruckmassage eingeleitet");
         if (!interventionDone) {
             interventionDone = true;
-            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestaetigt!", "buddy");
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestätigt!", "buddy");
         }
         scheduleRtwArrival();
-        speak("Verstanden, Herzdruckmassage laeuft mit 100 bis 120 pro Minute, Drucktiefe 5 bis 6 Zentimeter.", "buddy");
+        speak("Verstanden, Herzdruckmassage läuft mit 100 bis 120 pro Minute, Drucktiefe 5 bis 6 Zentimeter.", "buddy");
         return;
     }
 
@@ -1784,9 +1796,9 @@ function processCommand(cmd, confidence) {
             ventilationStarted = true;
             if (isReanimation && !interventionDone) {
                 interventionDone = true;
-                addLog("Kritische Basismassnahme (BEATMUNG) bestaetigt!", "buddy");
+                addLog("Kritische Basismassnahme (BEATMUNG) bestätigt!", "buddy");
             }
-            speak("Verstanden, Beatmungsbeutel angeschlossen – Beatmung im Wechsel 30 zu 2 laeuft.", "buddy");
+            speak("Verstanden, Beatmungsbeutel angeschlossen – Beatmung im Wechsel 30 zu 2 läuft.", "buddy");
         } else {
             speak("Verstanden, Beatmungsbeutel mit Reservoir und Sauerstoff ist angeschlossen und einsatzbereit.", "buddy");
         }
@@ -1798,7 +1810,7 @@ function processCommand(cmd, confidence) {
         recordAction("Beatmung (30:2 / kontinuierlich)");
         if (isReanimation && !interventionDone) {
             interventionDone = true;
-            addLog("Kritische Basismassnahme (BEATMUNG) bestaetigt!", "buddy");
+            addLog("Kritische Basismassnahme (BEATMUNG) bestätigt!", "buddy");
         }
         speak(advancedAirwayPlaced
             ? "Verstanden, kontinuierliche Beatmung alle 6 Sekunden bei durchgehender Herzdruckmassage."
@@ -1824,9 +1836,9 @@ function processCommand(cmd, confidence) {
         if (hasAny(clean, ["kein aed", "keinen aed", "ohne aed", "kein defi", "ohne defi"])) {
             clearTimeout(aedFetchTimer);
             aedMode = "none";
-            recordAction("CPR ohne AED (kein AED verfuegbar)");
+            recordAction("CPR ohne AED (kein AED verfügbar)");
             addLog("Reanimation ohne AED bis zum Eintreffen des RTW.", "buddy");
-            speak("Verstanden, kein AED verfuegbar – wir reanimieren durchgehend im Wechsel 30 zu 2 bis der RTW eintrifft.", "buddy");
+            speak("Verstanden, kein AED verfügbar – wir reanimieren durchgehend im Wechsel 30 zu 2 bis der RTW eintrifft.", "buddy");
             return;
         }
         if (hasAny(clean, ["angelegt", "klebe", "geklebt", "aufgeklebt", "angeschaltet", "eingeschaltet", "bereit", "analyse", "pads", "peds", "pets", "elektroden"])) {
@@ -1835,7 +1847,7 @@ function processCommand(cmd, confidence) {
             recordAction("AED-Trainer / Pads angelegt");
             if (isReanimation && !interventionDone) interventionDone = true;
             addLog("Physischer AED-Trainer erkannt – Smartphone-AED bleibt stumm, 2-Minuten-Timer gestartet.", "buddy");
-            speak("Verstanden, eigener AED-Trainer angelegt. Ich halte den Funk frei fuer dein Geraet und starte den 2-Minuten-Timer.", "buddy");
+            speak("Verstanden, eigener AED-Trainer angelegt. Ich halte den Funk frei für dein Gerät und starte den 2-Minuten-Timer.", "buddy");
             startAedCycleTimer(true);
             return;
         }
@@ -1848,7 +1860,7 @@ function processCommand(cmd, confidence) {
             recordAction("AED angefordert");
             var fetchSec = Math.floor(Math.random() * 21) + 20;
             addLog("AED wird geholt (Ankunft in ca. " + fetchSec + "s)...", "buddy");
-            speak("Verstanden, AED wird geholt – fuehre solange die Herzdruckmassage fort.", "buddy");
+            speak("Verstanden, AED wird geholt – führe solange die Herzdruckmassage fort.", "buddy");
             clearTimeout(aedFetchTimer);
             aedFetchTimer = setTimeout(function() {
                 if (mode !== "active" || aedMode !== "fetching") return;
@@ -1856,13 +1868,13 @@ function processCommand(cmd, confidence) {
                     aedMode = "virtual";
                     recordAction("AED eingetroffen & geklebt");
                     addLog("AED eingetroffen! Starte Smartphone-AED-Simulation...", "alert");
-                    speak("AED ist da, Elektroden sind auf dem entbloessten Brustkorb geklebt!", "buddy", function() {
+                    speak("AED ist da, Elektroden sind auf dem entblössten Brustkorb geklebt!", "buddy", function() {
                         runVirtualAedAnalysis();
                     });
                 } else {
                     aedMode = "none";
-                    addLog("Kein AED vor Ort verfuegbar – Reanimation ohne AED fortsetzen!", "alert");
-                    speak("Achtung, der Wandkasten ist leer – kein AED vor Ort! Fuehre die Reanimation ohne AED bis zum Eintreffen des RTW fort.", "alert");
+                    addLog("Kein AED vor Ort verfügbar – Reanimation ohne AED fortsetzen!", "alert");
+                    speak("Achtung, der Wandkasten ist leer – kein AED vor Ort! Führe die Reanimation ohne AED bis zum Eintreffen des RTW fort.", "alert");
                 }
             }, fetchSec * 1000);
             return;
@@ -1870,7 +1882,7 @@ function processCommand(cmd, confidence) {
     }
 
     if (hasAny(clean, ["ansprech", "hoeren sie", "alles in ordnung", "hallo", "wach", "reagiert", "reaktion", "schmerzreiz", "bewusstlos"]) && clean.indexOf("bewusstsein") === -1 && clean.indexOf("pupille") === -1) {
-        recordAction("Bewusstseinspruefung");
+        recordAction("Bewusstseinsprüfung");
         if (isReanimation) {
             speak("Patient reagiert nicht auf Ansprache und Schmerzreiz, keine normale Atmung erkennbar – Atem- und Kreislaufstillstand!", "alert");
             return;
@@ -1887,10 +1899,10 @@ function processCommand(cmd, confidence) {
             speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht. Sofort mit der Herzdruckmassage beginnen!", "alert");
             return;
         }
-        if (airwayBlocked) { speak("Achtung, Atemwege verlegt! Keine effektiven Atemzuege hoerbar.", "alert"); return; }
+        if (airwayBlocked) { speak("Achtung, Atemwege verlegt! Keine effektiven Atemzüge hörbar.", "alert"); return; }
         expectedRR = isWorse ? (currentScenario.rr_worse || currentScenario.rr || 24) : (currentScenario.rr || 18);
         if (hiddenThoraxActive && hiddenThoraxFound) expectedRR = Math.max(expectedRR, 30);
-        addLog("Starte 10-Sekunden-Atemgeraeusch (Soll: " + expectedRR + "/min)...", "buddy");
+        addLog("Starte 10-Sekunden-Atemgeräusch (Soll: " + expectedRR + "/min)...", "buddy");
         playBreathingAudio(expectedRR, currentScenario.breathSoundType || "normal");
         return;
     }
@@ -1898,7 +1910,7 @@ function processCommand(cmd, confidence) {
     if (hasAny(clean, ["puls auszaehlen", "puls zaehlen", "pulsfrequenz auszaehlen", "pulsfrequenz zaehlen", "radialispuls auszaehlen", "radialispuls zaehlen"])) {
         var radialEvalCount = getRadialPulseAssessment();
         if (!radialEvalCount.palpable) {
-            recordAction("Radialispuls geprueft (nicht tastbar)");
+            recordAction("Radialispuls geprüft (nicht tastbar)");
             speak(radialEvalCount.text, "alert");
             return;
         }
@@ -1916,13 +1928,13 @@ function processCommand(cmd, confidence) {
     }
 
     if (hasAny(clean, ["recap", "rekap", "rekapillarisierung"])) {
-        recordAction("Recap-Zeit geprueft");
-        if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation laeuft.", "alert"); return; }
-        speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffaellig unter 2 Sekunden."), "app");
+        recordAction("Recap-Zeit geprüft");
+        if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation läuft.", "alert"); return; }
+        speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffällig unter 2 Sekunden."), "app");
         return;
     }
     if (hasAny(clean, ["pupillenreaktion", "pupillen lichtreaktion", "pupillen leuchten", "pupillencheck", "pupillen pruefen", "pupillen untersuchen", "pupillenreaktion pruefen"])) {
-        recordAction("Pupillenreaktion geprueft");
+        recordAction("Pupillenreaktion geprüft");
         speak(currentScenario.pupil_reaction || "Pupillen beidseits isokor und mittelweit mit prompter Lichtreaktion.", "app");
         return;
     }
@@ -1930,13 +1942,13 @@ function processCommand(cmd, confidence) {
     if (hasAny(clean, ["blutzucker", "glukose", "glucose", "zucker"]) || /\bbz\b/.test(clean)) {
         recordAction("Blutzucker gemessen");
         if (currentScenario.bz) {
-            speak("Blutzucker betraegt " + currentScenario.bz + ".", "app");
+            speak("Blutzucker beträgt " + currentScenario.bz + ".", "app");
             return;
         }
         var dStr = currentScenario.d || "";
         var bzMatch = dStr.match(/(?:blutzucker|bz|glukose|glucose)\s*[:=]?\s*(\d+(?:[.,]\d+)?\s*(?:mg\/dl|mmol\/l)?)/i);
         if (bzMatch) {
-            speak("Blutzucker betraegt " + bzMatch[1].trim() + ".", "app");
+            speak("Blutzucker beträgt " + bzMatch[1].trim() + ".", "app");
         } else {
             speak("Blutzucker im Normbereich bei 104 mg/dl.", "app");
         }
@@ -1947,26 +1959,26 @@ function processCommand(cmd, confidence) {
         "befast", "fast schema", "fast test", "fast", "schlaganfall", "apoplex",
         "gleichgewicht", "schwindel", "sehstoerung", "doppelbilder", "gesichtsfeld",
         "laecheln", "mundwinkel", "mimik", "armvorhalte", "arme heben", "arme vorhalten",
-        "haendedruck", "sprache pruefen", "nachsprechen", "sprachstoerung"
+        "haendedruck", "sprache prüfen", "nachsprechen", "sprachstoerung"
     ];
     if (hasAny(clean, befastKeywords)) {
         if (isReanimation) {
-            speak("Unter Reanimation kein BEFAST-Schema moeglich.", "app");
+            speak("Unter Reanimation kein BEFAST-Schema möglich.", "app");
             return;
         }
         befastChecked = true;
-        recordAction("BEFAST-Schema geprueft");
+        recordAction("BEFAST-Schema geprüft");
         for (var bIdx = 0; bIdx < currentScenario.criticalAction.length; bIdx++) {
             var bCrit = currentScenario.criticalAction[bIdx];
             if ((bCrit === "befast" || bCrit === "fast") && !interventionDone) {
                 interventionDone = true;
-                addLog("Kritische Basismassnahme (BEFAST-SCHEMA) bestaetigt!", "buddy");
+                addLog("Kritische Basismassnahme (BEFAST-SCHEMA) bestätigt!", "buddy");
             }
         }
         if (currentScenario.befast) {
             speak(currentScenario.befast, "alert");
         } else {
-            speak("BEFAST unauffaellig: Gleichgewicht und Sehen ohne Ausfaelle, Gesicht symmetrisch, beide Arme werden stabil gehalten, Sprache klar und verstaendlich.", "app");
+            speak("BEFAST unauffällig: Gleichgewicht und Sehen ohne Ausfälle, Gesicht symmetrisch, beide Arme werden stabil gehalten, Sprache klar und verständlich.", "app");
         }
         return;
     }
@@ -2009,12 +2021,12 @@ function processCommand(cmd, confidence) {
     }
 
     var bodycheckPhrases = [
-        "bodycheck", "kopf bis fuss", "ganzkoerper", "koerperliche untersuchung", "dcap",
-        "koerper komplett", "komplett untersuchen", "komplett checken", "komplett abchecken"
+        "bodycheck", "kopf bis fuss", "ganzkoerper", "körperliche untersuchung", "dcap",
+        "körper komplett", "komplett untersuchen", "komplett checken", "komplett abchecken"
     ];
     if (hasAny(clean, bodycheckPhrases)) {
         if (bodycheckRunning) {
-            speak("Der Bodycheck von Kopf bis Fuß laeuft noch, einen Moment...", "buddy");
+            speak("Der Bodycheck von Kopf bis Fuß läuft noch, einen Moment...", "buddy");
             return;
         }
         if (bodycheckDone) {
@@ -2023,8 +2035,8 @@ function processCommand(cmd, confidence) {
         }
         bodycheckRunning = true;
         recordAction("Bodycheck (Kopf bis Fuß)");
-        addLog("Vollstaendiger Bodycheck (Schaedel, HWS, Thorax/Abdomen, Becken, Extremitaeten) laeuft (12s)...", "buddy");
-        speak("Verstanden, fuehre vollstaendigen Bodycheck von Kopf bis Fuß durch...", "buddy");
+        addLog("Vollständiger Bodycheck (Schädel, HWS, Thorax/Abdomen, Becken, Extremitäten) läuft (12s)...", "buddy");
+        speak("Verstanden, führe vollständigen Bodycheck von Kopf bis Fuß durch...", "buddy");
         clearTimeout(bodycheckTimer);
         bodycheckTimer = setTimeout(function() {
             bodycheckRunning = false;
@@ -2045,7 +2057,7 @@ function processCommand(cmd, confidence) {
             var hits = (bM && wM) ? Math.max(bM.length, wM.length) : (aM ? aM.length : 1);
             bloodSweepCount += hits;
         }
-        if (bloodSweepCount >= 5) recordAction("Blood-Sweep (x) vollstaendig");
+        if (bloodSweepCount >= 5) recordAction("Blood-Sweep (x) vollständig");
         if (hiddenBleedActive && !hiddenBleedFound && prevCount < hiddenBleedStep && bloodSweepCount >= hiddenBleedStep) {
             hiddenBleedFound = true; schemaDone.x = false; updateSchemaPills();
             registerHiddenBleedFound(hiddenBleedLocation, hiddenBleedStep);
@@ -2060,16 +2072,16 @@ function processCommand(cmd, confidence) {
     var thoraxRegions = ["box", "oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stichwunde", "schusswunde"];
     var thoraxVerbs = ["check", "untersuch", "pruef", "abtast", "freimach", "frei mach", "entkleid", "inspektion", "anschauen", "ansehen", "absuch", "suchen", "kontrollier"];
     if (hasAny(clean, thoraxRegions) && hasAny(clean, thoraxVerbs)) {
-        if (hiddenThoraxSearching) { speak("Suche laeuft noch, schau weiter nach...", "buddy"); return; }
+        if (hiddenThoraxSearching) { speak("Suche läuft noch, schau weiter nach...", "buddy"); return; }
         if (hiddenThoraxFound) {
             speak(hiddenThoraxType === "open_wound" ? ("Du hast bereits die luftziehende Stichwunde " + hiddenThoraxLocation + " entdeckt.") : "Du hast bereits die Zeichen eines Spannungspneumothorax entdeckt.", "alert");
             return;
         }
         hiddenThoraxSearching = true;
-        recordAction("Box/Oberkoerper/Ruecken/Leiste inspiziert");
+        recordAction("Box/Oberkörper/Rücken/Leiste inspiziert");
         var delaySec = Math.floor(Math.random() * 21) + 10;
-        addLog("Box-, Ruecken- und Leisteninspektion laeuft (" + delaySec + "s)...", "buddy");
-        speak("Suche laeuft, pruefe Box, Flanken und Ruecken...", "buddy");
+        addLog("Box-, Rücken- und Leisteninspektion läuft (" + delaySec + "s)...", "buddy");
+        speak("Suche läuft, prüfe Box, Flanken und Rücken...", "buddy");
         clearTimeout(thoraxSearchTimer);
         thoraxSearchTimer = setTimeout(function() {
             hiddenThoraxSearching = false;
@@ -2081,10 +2093,10 @@ function processCommand(cmd, confidence) {
                     speak("Stopp! Du entdeckst " + hiddenThoraxLocation + " eine blubbernde, luftziehende Stichwunde!", "alert");
                 } else {
                     addLog("MODERATION (B nach " + delaySec + "s): Spannungspneumothorax-Zeichen entdeckt!", "alert");
-                    speak("Achtung! Einseitig fehlendes Atemgeraeusch, hypersonorer Klopfschall und gestaute Halsvenen!", "alert");
+                    speak("Achtung! Einseitig fehlendes Atemgeräusch, hypersonorer Klopfschall und gestaute Halsvenen!", "alert");
                 }
             } else {
-                speak(currentScenario.b_inspect || "Box, Ruecken und Leiste unauffaellig.", "app");
+                speak(currentScenario.b_inspect || "Box, Rücken und Leiste unauffällig.", "app");
             }
         }, delaySec * 1000);
         return;
@@ -2092,7 +2104,7 @@ function processCommand(cmd, confidence) {
 
     if (hasAny(clean, ["pulsoxi", "saettigung", "spo2", "fingerclip", "sauerstoffwert"])) {
         recordAction("Pulsoximetrie (SpO2)");
-        if (isReanimation) { speak("Unter Reanimation keine zuverlaessige Pulsoximetrie ableitbar.", "app"); return; }
+        if (isReanimation) { speak("Unter Reanimation keine zuverlässige Pulsoximetrie ableitbar.", "app"); return; }
         if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
             speak(oxygenGiven
                 ? "Pulsoximeter zeigt trotz Sauerstoffgabe weiterhin kritische 85 Prozent bei einer Herzfrequenz von 136 pro Minute!"
@@ -2115,7 +2127,7 @@ function processCommand(cmd, confidence) {
         recordAction(flow > 0 ? ("Sauerstoff (" + flow + " L/min)") : "Sauerstoffgabe");
         for (var cIdx = 0; cIdx < currentScenario.criticalAction.length; cIdx++) {
             if (currentScenario.criticalAction[cIdx] === "sauerstoff" && !interventionDone) {
-                interventionDone = true; addLog("Kritische Basismassnahme (SAUERSTOFF) bestaetigt!", "buddy");
+                interventionDone = true; addLog("Kritische Basismassnahme (SAUERSTOFF) bestätigt!", "buddy");
             }
         }
         speak(flow > 0
@@ -2125,24 +2137,24 @@ function processCommand(cmd, confidence) {
     }
 
     var actions = [
-        { keywords: ["entlastungspunktion", "thoraxentlastung", "thoraxpunktion", "nadeldekompression", "dekompression", "monaldi", "buelau"], type: "decompression", tag: "Entlastungspunktion (Thorax)", reply: "Verstanden, Entlastungspunktion wird durchgefuehrt – Luft entweicht zischend, der Brustkorb entlastet sich." },
+        { keywords: ["entlastungspunktion", "thoraxentlastung", "thoraxpunktion", "nadeldekompression", "dekompression", "monaldi", "buelau"], type: "decompression", tag: "Entlastungspunktion (Thorax)", reply: "Verstanden, Entlastungspunktion wird durchgeführt – Luft entweicht zischend, der Brustkorb entlastet sich." },
         { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", tag: "Chest Seal", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
         { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", tag: "Tourniquet angelegt", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
         { keywords: ["wundpacking", "gaze stopfen", "gaze einbringen", "haemostyptikum"], type: "packing", tag: "Wundpacking", reply: "Verstanden, Wundpacking wird eingebracht." },
         { keywords: ["druckverband"], type: "bleed", tag: "Druckverband", reply: "Verstanden, Druckverband wird angelegt." },
         { keywords: ["hands on red", "hand on red", "hans on red", "hands on read", "hands on rett", "manueller druck", "manuelle kompression", "direkter druck", "direkte kompression", "kompression", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "abdruecken", "hand auf die wunde", "hand auf die blutung"], type: "manual_pressure", tag: "Hands on Red / Manueller Druck", reply: "Verstanden, Hands on Red – manueller Druck auf die Blutung steht." },
-        { keywords: ["larynxtubus", "laringstubus", "larynx", "larinx", "larings", "supraglottisch"], type: "advanced_airway", tag: "Larynxtubus platziert", reply: "Verstanden, Larynxtubus ist eingefuehrt, geblockt und lagekontrolliert." },
+        { keywords: ["larynxtubus", "laringstubus", "larynx", "larinx", "larings", "supraglottisch"], type: "advanced_airway", tag: "Larynxtubus platziert", reply: "Verstanden, Larynxtubus ist eingeführt, geblockt und lagekontrolliert." },
         { keywords: ["igel", "i gel"], type: "advanced_airway", tag: "i-gel-Maske platziert", reply: "Verstanden, i-gel-Maske ist platziert, Atemwege gesichert." },
         { keywords: ["guedel", "guedeltubus", "guertel", "mundtubus"], type: "airway", tag: "Guedel-Tubus", reply: "Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei." },
         { keywords: ["wendl", "wendel", "nasentubus"], type: "airway", tag: "Wendl-Tubus", reply: "Verstanden, Wendl-Tubus ist eingesetzt, Atemwege frei." },
         { keywords: ["esmarch", "ueberstrecken", "kinn anheben"], type: "airway", tag: "Esmarch-Handgriff", reply: "Verstanden, Atemwege werden durch Esmarch-Handgriff freigehalten." },
         { keywords: ["absaugen", "absaugung"], type: "airway", tag: "Mundraum abgesaugt", reply: "Verstanden, Mundraum wird abgesaugt." },
         { keywords: ["seitenlage"], type: "airway", tag: "Stabile Seitenlage", reply: "Verstanden, Patient wird in stabile Seitenlage gedreht." },
-        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", tag: "Kuehlung", reply: "Verstanden, Kuehlung wird durchgefuehrt." },
-        { keywords: ["oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "halbsitzend", "sitzend lagern"], type: "other", tag: "Oberkoerperhochlagerung", reply: "Verstanden, Oberkoerper wird erhoeht gelagert." },
+        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", tag: "Kühlung", reply: "Verstanden, Kühlung wird durchgeführt." },
+        { keywords: ["oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "halbsitzend", "sitzend lagern"], type: "other", tag: "Oberkörperhochlagerung", reply: "Verstanden, Oberkörper wird erhöht gelagert." },
         { keywords: ["schocklage", "beine hoch"], type: "other", tag: "Schocklage", reply: "Verstanden, Patient wird in Schocklage gebracht." },
-        { keywords: ["waerme", "decke", "rettungsdecke"], type: "other", tag: "Waermeerhalt (Rettungsdecke)", reply: "Verstanden, Waermeerhalt mit Rettungsdecke ist sichergestellt." },
-        { keywords: ["notarzt", "nef"], type: "other", tag: "Notarzt nachgefordert", reply: "Verstanden, Notarzt wird ueber Leitstelle nachgefordert." }
+        { keywords: ["waerme", "decke", "rettungsdecke"], type: "other", tag: "Wärmeerhalt (Rettungsdecke)", reply: "Verstanden, Wärmeerhalt mit Rettungsdecke ist sichergestellt." },
+        { keywords: ["notarzt", "nef"], type: "other", tag: "Notarzt nachgefordert", reply: "Verstanden, Notarzt wird über Leitstelle nachgefordert." }
     ];
 
     var matchedActionReply = null;
@@ -2150,7 +2162,7 @@ function processCommand(cmd, confidence) {
         var act = actions[aIdx];
         if (hasAny(clean, act.keywords)) {
             if (act.type === "decompression" && !allowTensionPneumo) {
-                speak("Hinweis: Die Entlastungspunktion ist aktuell deaktiviert, da sie keine regulaere First-Responder-Massnahme ist.", "alert");
+                speak("Hinweis: Die Entlastungspunktion ist aktuell deaktiviert, da sie keine reguläre First-Responder-Massnahme ist.", "alert");
                 return;
             }
             var spokenLoc = detectRegionInfo(clean);
@@ -2182,7 +2194,7 @@ function processCommand(cmd, confidence) {
                 var crit = currentScenario.criticalAction[crIdx];
                 if ((clean.indexOf(crit) !== -1 || (act.type === "decompression" && (crit.indexOf("entlastung") !== -1 || crit.indexOf("punktion") !== -1)) || (act.type === "tourniquet" && crit === "tourniquet") || (act.type === "packing" && (crit === "wundpacking" || crit === "tamponade" || crit === "wundtamponade")) || (act.type === "manual_pressure" && (crit === "manueller druck" || crit === "manuelle kompression"))) && !interventionDone) {
                     interventionDone = true;
-                    addLog("Kritische Basismassnahme (" + act.tag.toUpperCase() + ") bestaetigt!", "buddy");
+                    addLog("Kritische Basismassnahme (" + act.tag.toUpperCase() + ") bestätigt!", "buddy");
                 }
             }
             matchedActionReply = act.reply;
@@ -2190,7 +2202,7 @@ function processCommand(cmd, confidence) {
                 matchedActionReply += " Wie hältst du gezielte Wundkompression und Gegendruck aufrecht? Am Hals nicht zirkulär abbinden.";
             }
             if (bleedRes.needsLocationPrompt) {
-                matchedActionReply += " An welcher Extremitaet oder Stelle genau?";
+                matchedActionReply += " An welcher Extremität oder Stelle genau?";
             }
             if (bleedRes.bleedId && !bleedRes.needsLocationPrompt && !bleedRes.needsNeckCompressionHint) {
                 matchedActionReply += act.type === "manual_pressure" ? " Blutung bleibt bis zur definitiven Versorgung offen. Welches Material nutzt du?" : " Gibt es weitere Blutungen?";
@@ -2207,7 +2219,7 @@ function processCommand(cmd, confidence) {
             return;
         }
         if (closedKey === "x" && hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
-            speak(hiddenBleedManualPressure ? "Manueller Druck haelt die Blutung auf, aber deine Haende sind gebunden! Versorge die Blutung zuerst dauerhaft." : "Stopp, du hast noch eine unversorgte Blutung entdeckt.", "alert");
+            speak(hiddenBleedManualPressure ? "Manueller Druck hält die Blutung auf, aber deine Hände sind gebunden! Versorge die Blutung zuerst dauerhaft." : "Stopp, du hast noch eine unversorgte Blutung entdeckt.", "alert");
             return;
         }
         var awaitingComp = (closedKey === "x") ? findBleedAwaitingNeckCompression() : null;
@@ -2216,7 +2228,7 @@ function processCommand(cmd, confidence) {
             return;
         }
         if (closedKey === "b" && hiddenThoraxSearching) {
-            speak("Warte kurz, die Inspektion von Box und Ruecken laeuft noch!", "alert");
+            speak("Warte kurz, die Inspektion von Box und Rücken läuft noch!", "alert");
             return;
         }
         if (closedKey === "b" && hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
@@ -2226,7 +2238,7 @@ function processCommand(cmd, confidence) {
             return;
         }
         if (closedKey === "e" && bodycheckRunning) {
-            speak("Warte kurz, der Bodycheck von Kopf bis Fuß laeuft noch!", "alert");
+            speak("Warte kurz, der Bodycheck von Kopf bis Fuß läuft noch!", "alert");
             return;
         }
 
@@ -2234,12 +2246,12 @@ function processCommand(cmd, confidence) {
         updateSchemaPills();
         var layerReplies = {
             x: awaitingComp
-                ? "Verstanden, X-Ebene unter Kontrolle, weiter zu A – denke aber daran, die Kompression am Hals nach dem Wundpacking fuer mehrere Minuten weiterzuhalten."
+                ? "Verstanden, X-Ebene unter Kontrolle, weiter zu A – denke aber daran, die Kompression am Hals nach dem Wundpacking für mehrere Minuten weiterzuhalten."
                 : "Verstanden, X-Ebene unter Kontrolle, weiter zu A.",
             a: "Verstanden, A-Ebene unter Kontrolle, weiter zu B.",
             b: "Verstanden, B-Ebene unter Kontrolle, weiter zu C.",
             c: "Verstanden, C-Ebene unter Kontrolle, weiter zu D.",
-            d: "Verstanden, D-Ebene erfasst und ueberwacht, weiter zu E.",
+            d: "Verstanden, D-Ebene erfasst und überwacht, weiter zu E.",
             e: "Verstanden, E-Ebene abgeschlossen."
         };
         speak((matchedActionReply ? matchedActionReply + " " : "") + layerReplies[closedKey], "buddy");
@@ -2264,7 +2276,7 @@ function processCommand(cmd, confidence) {
     } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") {
         recordAction("Kreislaufstatus (Puls/RR)");
         if (isReanimation) speak("Kein Puls tastbar – Kreislaufstillstand! Herzdruckmassage einleiten.", "alert");
-        else speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
+        else speak(formatTrainerText(isWorse ? currentScenario.c_worse : currentScenario.c), "app");
     } else if (hasAny(clean, ["bewusstsein", "pupillen", "check d"]) || clean === "d") {
         recordAction("Neurologie");
         speak(stripGcsFromText(currentScenario.d), "app");
@@ -2294,9 +2306,9 @@ function triggerHandoverMode() {
     handoverTranscript = ""; handoverRawTranscript = "";
     document.getElementById('handoverCard').classList.remove('hidden');
     updateLiveHandoverUi();
-    setLiveHeardText("RTW-Uebergabe aktiv – sag am Ende 'Uebergabe fertig'", false);
-    setStatusMessage("Uebergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Uebergabe fertig.", '');
-    speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
+    setLiveHeardText("RTW-Übergabe aktiv – sag am Ende 'Übergabe fertig'", false);
+    setStatusMessage("Übergabe an den RTW aktiv. Sprich jetzt und sage am Ende: Übergabe fertig.", '');
+    speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Übergabe an den RTW durch und sage am Ende: Übergabe fertig.", "app");
 }
 
 function matchesHandoverKeyword(transcript, kw) {
@@ -2397,9 +2409,9 @@ function evaluateHandover() {
             missingKeywords.push(kw);
         }
     }
-    if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung", "hals"])) missingKeywords.push("entdeckte Blutung (Uebergabe)");
-    if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken", "entlastung"])) missingKeywords.push("Thoraxbefund / Versorgung (Uebergabe)");
-    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missingKeywords.push("Reanimationsbeginn / CPR (Uebergabe)");
+    if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung", "hals"])) missingKeywords.push("entdeckte Blutung (Übergabe)");
+    if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken", "entlastung"])) missingKeywords.push("Thoraxbefund / Versorgung (Übergabe)");
+    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missingKeywords.push("Reanimationsbeginn / CPR (Übergabe)");
 
     var keywordScore = currentScenario.handoverKeywords.length > 0
         ? Math.round((hits / currentScenario.handoverKeywords.length) * 100)
@@ -2411,9 +2423,9 @@ function evaluateHandover() {
 
     var criticalIssues = [];
     if (isReanimation && !cprStarted) {
-        criticalIssues.push("Keine Herzdruckmassage durchgefuehrt!");
+        criticalIssues.push("Keine Herzdruckmassage durchgeführt!");
     } else if (!interventionDone) {
-        criticalIssues.push("Kritische Basismassnahme (" + currentScenario.criticalAction[0].toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
+        criticalIssues.push("Kritische Basismassnahme (" + formatTrainerText(currentScenario.criticalAction[0]).toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
     }
     for (var abIdx = 0; abIdx < activeBleeds.length; abIdx++) {
         var ab = activeBleeds[abIdx];
@@ -2421,17 +2433,17 @@ function evaluateHandover() {
         if (!bleedIsControlled(ab)) {
             criticalIssues.push("Blutung (" + ab.locationText + ") wurde nicht dauerhaft versorgt!");
         } else if (ab.locationMatched === false && ab.locationNote) {
-            criticalIssues.push("X-Lokalisation pruefen: " + ab.locationNote + ".");
+            criticalIssues.push("X-Lokalisation prüfen: " + ab.locationNote + ".");
         }
         if (ab.bodyPart === "hals" && ab.isNeckPacking && !ab.compressionContinued) {
-            criticalIssues.push("Hals-Wundpacking: Mehrminutige Kompression nach dem Packing nicht explizit weitergefuehrt/angesagt.");
+            criticalIssues.push("Hals-Wundpacking: Mehrminutige Kompression nach dem Packing nicht explizit weitergeführt/angesagt.");
         }
     }
     if (currentScenario.befast && !befastChecked) {
-        criticalIssues.push("BEFAST-Schema wurde unter D nicht geprueft!");
+        criticalIssues.push("BEFAST-Schema wurde unter D nicht geprüft!");
     }
     if (currentScenario.befast && !onsetChecked) {
-        criticalIssues.push("Symptombeginn (Last Seen Well) fuer das Lyse-Zeitfenster nicht erfragt!");
+        criticalIssues.push("Symptombeginn (Last Seen Well) für das Lyse-Zeitfenster nicht erfragt!");
     }
     if (hiddenThoraxFound && !hiddenThoraxTreated) {
         criticalIssues.push(hiddenThoraxType === "open_wound"
@@ -2448,12 +2460,12 @@ function evaluateHandover() {
         if (!schemaDone[schemaKeys[k]]) openLayers.push(schemaKeys[k].toUpperCase());
     }
     if (!isReanimation && openLayers.length > 0) {
-        criticalIssues.push("xABCDE-Ebenen nicht vollstaendig abgeschlossen: " + openLayers.join(", "));
+        criticalIssues.push("xABCDE-Ebenen nicht vollständig abgeschlossen: " + openLayers.join(", "));
     }
 
     document.getElementById('debriefTime').textContent = "Zeit: " + formatSec(elapsed) + " (" + elapsed + "s)";
     var scorePill = document.getElementById('debriefScore');
-    scorePill.textContent = "Uebergabe: " + combinedHandoverScore + "%";
+    scorePill.textContent = "Übergabe: " + combinedHandoverScore + "%";
     scorePill.className = "metric-pill " + (combinedHandoverScore >= 75 ? "good" : (combinedHandoverScore >= 45 ? "mid" : "bad"));
 
     var cleanDispatch = currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, "");
@@ -2470,7 +2482,7 @@ function evaluateHandover() {
     hoKwEl.innerHTML = "";
 
     if (!handoverRawTranscript.trim()) {
-        hoStructEl.innerHTML = "<span style='color:#fca5a5;'>Es wurde kein gesprochener Uebergabetext aufgezeichnet (entweder wurde vor dem Uebergabe-Modus gesprochen oder die Uebergabe sofort beendet).</span>";
+        hoStructEl.innerHTML = "<span style='color:#fca5a5;'>Es wurde kein gesprochener Übergabetext aufgezeichnet (entweder wurde vor dem Übergabe-Modus gesprochen oder die Übergabe sofort beendet).</span>";
         hoTransEl.textContent = "„Keine Sprachaufnahme vorhanden.“";
     } else {
         var structParts = [
@@ -2486,13 +2498,13 @@ function evaluateHandover() {
         for (var hk = 0; hk < hitKeywords.length; hk++) {
             var hChip = document.createElement('span');
             hChip.className = "chip-done";
-            hChip.textContent = "✓ " + hitKeywords[hk];
+            hChip.textContent = "✓ " + formatTrainerText(hitKeywords[hk]);
             hoKwEl.appendChild(hChip);
         }
         for (var mk = 0; mk < missingKeywords.length; mk++) {
             var mChip = document.createElement('span');
             mChip.className = "chip-miss";
-            mChip.textContent = "✗ " + missingKeywords[mk];
+            mChip.textContent = "✗ " + formatTrainerText(missingKeywords[mk]);
             hoKwEl.appendChild(mChip);
         }
     }
@@ -2531,7 +2543,7 @@ function evaluateHandover() {
         var okLi = document.createElement('li');
         okLi.style.color = "#bbf7d0";
         okLi.style.fontWeight = "normal";
-        okLi.textContent = "Keine kritischen Luecken – alle Schluesselmassnahmen und Uebergabepunkte wurden erfasst.";
+        okLi.textContent = "Keine kritischen Lücken – alle Schlüsselmassnahmen und Übergabepunkte wurden erfasst.";
         missingList.appendChild(okLi);
     } else {
         missingBlock.style.borderLeftColor = "var(--red)";
@@ -2547,7 +2559,7 @@ function evaluateHandover() {
         }
         if (missingKeywords.length > 0) {
             var kwLi = document.createElement('li');
-            kwLi.textContent = "In der RTW-Uebergabe nicht genannt: " + missingKeywords.join(", ");
+            kwLi.textContent = "In der RTW-Übergabe nicht genannt: " + missingKeywords.join(", ");
             missingList.appendChild(kwLi);
         }
     }
@@ -2555,15 +2567,15 @@ function evaluateHandover() {
     document.getElementById('debriefCard').classList.remove('hidden');
     document.getElementById('ratingControls').classList.remove('hidden');
     document.getElementById('nextScenarioBtn').classList.remove('hidden');
-    setStatusMessage("Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.", '');
+    setStatusMessage("Einsatz beendet. Prüfe das Debriefing und bewerte deinen Durchlauf.", '');
 
-    var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
+    var spokenFeedback = "Debriefing für " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
     if (criticalIssues.length > 0) {
         spokenFeedback += "Achtung: " + criticalIssues[0] + " ";
     } else {
-        spokenFeedback += "Alle kritischen Massnahmen wurden durchgefuehrt. ";
+        spokenFeedback += "Alle kritischen Massnahmen wurden durchgeführt. ";
     }
-    spokenFeedback += "Uebergabe-Score " + combinedHandoverScore + " Prozent. " + currentScenario.debriefing;
+    spokenFeedback += "Übergabe-Score " + combinedHandoverScore + " Prozent. " + currentScenario.debriefing;
     speak(spokenFeedback, "app");
 }
 
@@ -2571,7 +2583,7 @@ function rateScenario(isConfident) {
     if (!currentScenario) return;
     weights[currentScenario.id] = isConfident ? 1 : 3;
     try { trainerStore.setItem('fr_weights', JSON.stringify(weights)); } catch (e) {}
-    addLog(isConfident ? "Bewertung: Normaler Rhythmus." : "Bewertung: Erscheint oefter.", "alert");
+    addLog(isConfident ? "Bewertung: Normaler Rhythmus." : "Bewertung: Erscheint öfter.", "alert");
     document.getElementById('ratingControls').classList.add('hidden');
 }
 
