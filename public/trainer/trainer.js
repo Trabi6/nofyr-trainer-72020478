@@ -253,7 +253,7 @@ function registerHiddenBleedFound(locationDesc, stepNum) {
     activeBleeds.push({
         id: "hidden_bleed_" + stepNum + "_" + activeBleeds.length,
         source: "Zufällig entdeckt (Blood-Sweep)",
-        locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremitaet"),
+        locationText: isNeck ? "Hals (seitlich unter Kragen)" : (locationDesc || "Extremität"),
         bodyPart: bp,
         side: reg.side || null,
         severity: "massive",
@@ -1611,7 +1611,7 @@ function detectClosedLayer(clean) {
 function updateLiveHandoverUi() {
     var liveBox = document.getElementById('handoverLiveText');
     if (liveBox) {
-        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Uebergabe...";
+        liveBox.textContent = handoverRawTranscript.trim() || "Warte auf deine gesprochene Übergabe...";
     }
     var st = analyzeHandoverStructure(handoverTranscript);
     var map = {
@@ -1930,7 +1930,7 @@ function processCommand(cmd, confidence) {
     if (hasAny(clean, ["recap", "rekap", "rekapillarisierung"])) {
         recordAction("Recap-Zeit geprüft");
         if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation läuft.", "alert"); return; }
-        speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffaellig unter 2 Sekunden."), "app");
+        speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffällig unter 2 Sekunden."), "app");
         return;
     }
     if (hasAny(clean, ["pupillenreaktion", "pupillen lichtreaktion", "pupillen leuchten", "pupillencheck", "pupillen pruefen", "pupillen untersuchen", "pupillenreaktion pruefen"])) {
@@ -2096,7 +2096,7 @@ function processCommand(cmd, confidence) {
                     speak("Achtung! Einseitig fehlendes Atemgeräusch, hypersonorer Klopfschall und gestaute Halsvenen!", "alert");
                 }
             } else {
-                speak(currentScenario.b_inspect || "Box, Ruecken und Leiste unauffaellig.", "app");
+                speak(currentScenario.b_inspect || "Box, Rücken und Leiste unauffällig.", "app");
             }
         }, delaySec * 1000);
         return;
