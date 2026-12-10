@@ -2146,24 +2146,24 @@ function getRadialPulseAssessment() {
     var low = m.raw.toLowerCase();
     var isArrhythmic = low.indexOf("arrhythm") !== -1 || low.indexOf("unregelmaessig") !== -1 || low.indexOf("stolper") !== -1;
 
-    if (m.sys < 80 || low.indexOf("nicht tastbar") !== -1 || low.indexOf("kein radialispuls") !== -1) {
+    if (low.indexOf("nicht tastbar") !== -1 || low.indexOf("kein radialispuls") !== -1 || m.hr <= 0) {
         return {
-            text: "Radialispuls ist nicht mehr tastbar – Hinweis auf kritische Zentralisation mit systolischem Blutdruck unter 80 mmHg! Prüfe den Karotispuls.",
+            text: "Radialispuls ist nicht tastbar. Prüfe den Karotispuls.",
             alert: true,
             palpable: false,
             hr: m.hr
         };
     }
 
-    var quality = (m.sys < 100 || m.hr > 115 || low.indexOf("schwach") !== -1 || low.indexOf("fadenfoermig") !== -1)
+    var quality = (m.hr > 115 || low.indexOf("schwach") !== -1 || low.indexOf("fadenfoermig") !== -1)
         ? "schwach und fadenförmig"
         : "kräftig und gut füllbar";
-    var rhythm = isArrhythmic ? "unregelmässig" : "regelmässig";
+    var rhythm = isArrhythmic ? "unregelmäßig" : "regelmäßig";
     var speedDesc = m.hr > 100 ? "deutlich beschleunigt" : (m.hr < 55 ? "verlangsamt" : "normofrequent");
 
     return {
         text: "Radialispuls ist beidseits tastbar, " + quality + ", " + rhythm + " und " + speedDesc + ".",
-        alert: (m.sys < 100 || m.hr > 120 || m.hr < 50),
+        alert: (m.hr > 120 || m.hr < 50),
         palpable: true,
         hr: m.hr
     };
