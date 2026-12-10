@@ -12,5 +12,5 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Regeln und beide App-Ansichten testen; bestehende Audiofunktionen auf unveränderten Stand prüfen.
 
 # v1.9.3
-- [ ] Sichtbare Umlaute sowie X-/B-Texte korrigieren und Root-Kopie synchronisieren.
-- [ ] Version aktualisieren und beide Ansichten sowie unveränderte Logik prüfen.
+- [x] Sichtbare Umlaute sowie X-/B-Texte korrigieren und Root-Kopie synchronisieren.
+- [x] Version aktualisieren und beide Ansichten sowie unveränderte Logik prüfen.
