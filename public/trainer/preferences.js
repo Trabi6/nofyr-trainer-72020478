@@ -10,7 +10,7 @@
             warning.className = 'rr-banner';
             document.querySelector('.container').prepend(warning);
         }
-        warning.textContent = 'Einstellungen konnten nicht gespeichert werden. Bitte pruefe deine Internetverbindung.';
+        warning.textContent = 'Einstellungen konnten nicht gespeichert werden. Bitte prüfe deine Internetverbindung.';
     }
     window.trainerStore = {
         getItem: function (key) { return values[key] || null; },

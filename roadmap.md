@@ -10,3 +10,7 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Blutungsstatus und gezielte Rückfragen einschließlich Hals-/Junktionalversorgung ergänzen.
 - [x] Versionsanzeige und buildfreie Root-Kopie synchronisieren.
 - [x] Regeln und beide App-Ansichten testen; bestehende Audiofunktionen auf unveränderten Stand prüfen.
+
+# v1.9.3
+- [ ] Sichtbare Umlaute sowie X-/B-Texte korrigieren und Root-Kopie synchronisieren.
+- [ ] Version aktualisieren und beide Ansichten sowie unveränderte Logik prüfen.
