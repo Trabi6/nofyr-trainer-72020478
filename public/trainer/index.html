@@ -422,19 +422,6 @@
             font-style: italic;
         }
 
-        .debrief-log-box {
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--blue);
-            background: var(--card);
-            margin-top: 18px;
-        }
-        .debrief-log-title {
-            margin: 0 0 10px;
-            font-size: 0.95rem;
-            color: var(--blue);
-        }
-        .bleed-item .status-versorgt { color: var(--green); }
-
         .log-wrapper {
             border-radius: 8px;
             background: var(--deep);
@@ -464,6 +451,29 @@
             padding: 14px;
             margin-bottom: 10px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+        }
+        /* Abgesetztes Kästchen für das Einsatzprotokoll im Debriefing */
+        .debrief-log-box {
+            margin-top: 14px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+        }
+
+        .debrief-log-title {
+            margin: 0 0 8px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* Status „versorgt“ unter X in Grün */
+        .status-versorgt {
+            color: #22c55e;
+            font-weight: 700;
         }
         .debrief-header {
             display: flex;

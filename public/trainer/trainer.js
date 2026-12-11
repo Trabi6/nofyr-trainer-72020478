@@ -494,7 +494,7 @@ function buildBleedDebriefHtml(elapsedSec) {
         html += "<strong>" + (i + 1) + ". " + escapeBleedText(b.locationText) + "</strong> <span style='color:#94a3b8;'>(" + escapeBleedText(b.source) + ")</span><br>";
         html += "Empfohlenes Mittel: <span style='color:#e2e8f0;'>" + rec + "</span><br>";
 
-        html += "Status: <strong" + (bleedIsControlled(b) ? " class='status-versorgt'" : "") + ">" + (bleedIsControlled(b) ? "versorgt (angesagt)" : "offen/unversorgt") + "</strong><br>";
+        html += "Status: <strong>" + (bleedIsControlled(b) ? "<span class='status-versorgt'>versorgt</span> (angesagt)" : "offen/unversorgt") + "</strong><br>";
         (b.safetyIssues || []).forEach(function(issue) { html += "<span class='bleed-warn'>" + escapeBleedText(issue) + "</span><br>"; });
         if (b.treatedAt !== null) {
             var sinceFound = b.treatedTimeSec !== null ? b.treatedTimeSec : 0;
