@@ -220,6 +220,12 @@
             z-index: 1;
             text-shadow: 0 1px 4px rgba(2, 4, 8, 0.95);
         }
+        .rr-count-panel { margin: 10px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+        .rr-count-display { display: flex; align-items: center; gap: 18px; min-height: 68px; }
+        .rr-chest { width: 46px; height: 48px; margin: 7px; flex-shrink: 0; border: 2px solid var(--blue); border-radius: 45% 45% 30% 30%; background: rgba(96,165,250,.12); position: relative; }
+        .rr-chest::after { content: ''; position: absolute; top: 8px; bottom: 8px; left: 50%; border-left: 1px solid var(--blue); }
+        .rr-count-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .rr-count-controls button { width: auto; margin: 0; min-height: 40px; padding: 8px 16px; }
         .rr-banner {
             background: rgba(245, 158, 11, 0.14);
             border: 1px solid var(--amber);
@@ -1019,6 +1025,19 @@
             <div class="timer" id="timer">00:00</div>
         </div>
     </header>
+
+    <section class="rr-count-panel hidden" id="rrCountPanel" aria-label="Atemzählung B">
+        <div class="rr-count-display">
+            <div class="rr-chest" id="rrChest" role="img" aria-label="Brustkorbbewegung"></div>
+            <div><strong>Atemzählung · B</strong><div id="rrCountStatus" role="status">Freie Atemzählung</div><span id="rrCountElapsed">0 s</span></div>
+        </div>
+        <div class="rr-count-controls" id="rrControls">
+            <button type="button" class="secondary" onclick="setBreathingCountDuration(10)">10s</button>
+            <button type="button" class="secondary" onclick="setBreathingCountDuration(15)">15s</button>
+            <button type="button" class="secondary" onclick="setBreathingCountDuration(30)">30s</button>
+            <button type="button" class="secondary" onclick="stopBreathingCount()">Stopp</button>
+        </div>
+    </section>
 
     <div class="rr-banner hidden" id="rrBanner">
         <span id="rrLabel">Atemgeräusch läuft</span>: <span id="rrCountdown">10</span>s
