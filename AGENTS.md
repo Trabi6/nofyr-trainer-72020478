@@ -40,3 +40,5 @@ use the editor.
 
 - Bleeding status is derived from explicit location, suitable treatment and required neck/junctional compression; keep this logic in the standalone trainer so Pages and Cloud share the same training rules.
 - Keep normalized speech/assessment keywords and parser source texts unchanged during copy edits; format their displayed labels separately so spelling cannot change clinical evaluation.
+
+- Set the further-bleed-search confirmation state through askForFurtherBleeds so only replies to the Buddy prompt enter that path; keep speech engine controls separate.
