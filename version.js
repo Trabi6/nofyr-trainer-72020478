@@ -1,9 +1,10 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.3";
+var NOFYR_VERSION = "v1.9.4";
 var NOFYR_CHANGES = [
-    "Umlaut-Korrekturen in sichtbaren Texten und Szenarioausgaben",
-    "X-Box: Extremitäten checken und Blutungen kontrollieren",
-    "B-Box: SpO2 messen statt Pulsoxi"
+    "Buddy erkennt „ich suche“ und „ich untersuche“ nach der Frage nach weiteren Blutungen",
+    "Keine wiederholte Hals-Rückfrage nach Hands on Red und Druckverband",
+    "Blutdruckmessung nennt ausschließlich den Wert in mmHg",
+    "Einsatzprotokoll mit eigener Überschrift und abgesetztem Kästchen"
 ];
 (function () {
     function init() {

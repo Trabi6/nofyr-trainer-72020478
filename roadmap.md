@@ -14,3 +14,8 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 # v1.9.3
 - [x] Sichtbare Umlaute sowie X-/B-Texte korrigieren und Root-Kopie synchronisieren.
 - [x] Version aktualisieren und beide Ansichten sowie unveränderte Logik prüfen.
+
+# v1.9.4
+- [ ] Buddy-Suchbestätigung, Hals-Rückfragen und reine Blutdruckausgabe gezielt anpassen.
+- [ ] Einsatzprotokoll absetzen und beide App-Kopien samt Version synchronisieren.
+- [ ] Regeln testen und unveränderte Audio-/Timer-/Radialispulsfunktionen prüfen.

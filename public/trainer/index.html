@@ -422,6 +422,19 @@
             font-style: italic;
         }
 
+        .debrief-log-box {
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--blue);
+            background: var(--card);
+            margin-top: 18px;
+        }
+        .debrief-log-title {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            color: var(--blue);
+        }
+        .status-versorgt { color: var(--green); }
+
         .log-wrapper {
             border-radius: 8px;
             background: var(--deep);
@@ -1136,7 +1149,8 @@
     </div>
     <button id="nextScenarioBtn" class="hidden" type="button" style="width: 100%; margin-bottom: 10px;" onclick="startScenario()">Nächster Einsatz</button>
 
-    <div class="card hidden" id="logCard">
+    <div class="card debrief-log-box hidden" id="logCard">
+        <h3 class="debrief-log-title">Einsatzprotokoll</h3>
         <div class="log-wrapper">
             <div class="log" id="logBox"></div>
         </div>
