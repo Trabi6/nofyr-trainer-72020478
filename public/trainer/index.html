@@ -452,6 +452,29 @@
             margin-bottom: 10px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
         }
+        /* Abgesetztes Kästchen für das Einsatzprotokoll im Debriefing */
+        .debrief-log-box {
+            margin-top: 14px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+        }
+
+        .debrief-log-title {
+            margin: 0 0 8px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* Status „versorgt“ unter X in Grün */
+        .status-versorgt {
+            color: #22c55e;
+            font-weight: 700;
+        }
         .debrief-header {
             display: flex;
             justify-content: space-between;
@@ -1136,7 +1159,8 @@
     </div>
     <button id="nextScenarioBtn" class="hidden" type="button" style="width: 100%; margin-bottom: 10px;" onclick="startScenario()">Nächster Einsatz</button>
 
-    <div class="card hidden" id="logCard">
+    <div class="card debrief-log-box hidden" id="logCard">
+        <h3 class="debrief-log-title">Einsatzprotokoll</h3>
         <div class="log-wrapper">
             <div class="log" id="logBox"></div>
         </div>

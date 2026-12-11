@@ -29,6 +29,7 @@ var activeBleeds = [];
 var pendingBleedLocationBleedId = null;
 var pendingBleedTreatment = null;
 var pendingBleedReport = false;
+var awaitingBleedSearchConfirmation = false;
 var pendingBleedMaterialLocation = "";
 
 function setStatusMessage(msg, colorHex) {
@@ -211,6 +212,7 @@ function initScenarioBleeds(sc, nowMs) {
     pendingBleedLocationBleedId = null;
     pendingBleedTreatment = null;
     pendingBleedReport = false;
+    awaitingBleedSearchConfirmation = false;
     pendingBleedMaterialLocation = "";
     var combinedDesc = ((sc.dispatch || "") + " " + (sc.x || "")).toLowerCase();
     combinedDesc = combinedDesc.replace(/\bkeine?\b[^.!?,;]*\bblutung(?:en)?\b[^.!?,;]*/g, "");
@@ -301,6 +303,11 @@ function renderBleedTracking() {
             escapeBleedText(b.locationText) + '</strong> · ' + escapeBleedText(b.toolUsed || 'keine Maßnahme') +
             ' · ' + (ok ? 'versorgt (angesagt)' : 'offen/unversorgt') + note + '</li>';
     }).join('');
+}
+
+function askForFurtherBleeds() {
+    awaitingBleedSearchConfirmation = true;
+    return "Gibt es weitere Blutungen?";
 }
 
 function findOpenBleedTarget(region) {
@@ -434,7 +441,8 @@ function handleBleedDefinitiveTreatment(act, cleanCmd) {
     }
     target.isNeckPacking = junction;
     target.packingAt = act.type === "packing" ? now : target.packingAt;
-    target.compressionContinued = !junction || isNeckCompressionContinuation(cleanCmd);
+    target.compressionContinued = !junction || target.compressionContinued ||
+        isNeckCompressionContinuation(cleanCmd) || (target.bodyPart === "hals" && act.type === "bleed");
     target.compressionAt = target.compressionContinued ? now : null;
     target.treatedAt = act.type === "manual_pressure" ? null : now;
     target.treatedTimeSec = Math.max(0, Math.round((now - target.foundAt) / 1000));
@@ -443,7 +451,8 @@ function handleBleedDefinitiveTreatment(act, cleanCmd) {
     if (target.id.indexOf("hidden_bleed_") === 0) hiddenBleedTreated = bleedIsControlled(target);
     renderBleedTracking();
     return { bleedId: target.id, needsLocationPrompt: false,
-        needsNeckCompressionHint: junction && !target.compressionContinued };
+        needsNeckCompressionHint: junction && !target.compressionContinued &&
+            !(target.bodyPart === "hals" && act.type === "manual_pressure") };
 }
 
 function confirmNeckCompressionContinuation(cleanCmd) {
@@ -455,7 +464,7 @@ function confirmNeckCompressionContinuation(cleanCmd) {
     recordAction("Gezielte Kompression/Gegendruck (" + escapeBleedText(b.locationText) + ") weitergeführt");
     if (b.id.indexOf("hidden_bleed_") === 0) hiddenBleedTreated = bleedIsControlled(b);
     renderBleedTracking();
-    speak("Gezielte Wundkompression und Gegendruck an " + escapeBleedText(b.locationText) + " notiert. Druck aufrechterhalten, Blutung kontrollieren. Am Hals niemals zirkulär abbinden. Gibt es weitere Blutungen?", "buddy");
+    speak("Gezielte Wundkompression und Gegendruck an " + escapeBleedText(b.locationText) + " notiert. Druck aufrechterhalten, Blutung kontrollieren. " + askForFurtherBleeds(), "buddy");
     return true;
 }
 
@@ -469,7 +478,7 @@ function resolvePendingBleedLocation(cleanCmd) {
     speak(result.invalidTool ? "Am Hals und im Junktionalbereich kein Tourniquet. Welche geeignete Maßnahme nutzt du?" :
         result.needsLocationPrompt ? "Die Stelle passt noch nicht. Wo genau sitzt die Blutung?" :
         result.needsNeckCompressionHint ? "Lokalisation notiert. Wie hältst du gezielte Kompression und Gegendruck aufrecht?" :
-        "Lokalisation und Maßnahme notiert. Gibt es weitere Blutungen?", "buddy");
+        "Lokalisation und Maßnahme notiert. " + askForFurtherBleeds(), "buddy");
     return true;
 }
 
@@ -485,7 +494,7 @@ function buildBleedDebriefHtml(elapsedSec) {
         html += "<strong>" + (i + 1) + ". " + escapeBleedText(b.locationText) + "</strong> <span style='color:#94a3b8;'>(" + escapeBleedText(b.source) + ")</span><br>";
         html += "Empfohlenes Mittel: <span style='color:#e2e8f0;'>" + rec + "</span><br>";
 
-        html += "Status: <strong>" + (bleedIsControlled(b) ? "versorgt (angesagt)" : "offen/unversorgt") + "</strong><br>";
+        html += "Status: <strong>" + (bleedIsControlled(b) ? "<span class='status-versorgt'>versorgt</span> (angesagt)" : "offen/unversorgt") + "</strong><br>";
         (b.safetyIssues || []).forEach(function(issue) { html += "<span class='bleed-warn'>" + escapeBleedText(issue) + "</span><br>"; });
         if (b.treatedAt !== null) {
             var sinceFound = b.treatedTimeSec !== null ? b.treatedTimeSec : 0;
@@ -1668,6 +1677,16 @@ function processCommand(cmd, confidence) {
         return;
     }
 
+    if (awaitingBleedSearchConfirmation && /\bich (suche|untersuche)\b/.test(clean) &&
+        !/\b(kein\w*|nicht)\b/.test(clean) && !detectRegionInfo(clean).bodyPart &&
+        !hasAny(clean, ["blutung", "wunde", "druckverband", "tourniquet", "packing"])) {
+        awaitingBleedSearchConfirmation = false;
+        lowConfidenceCount = 0;
+        recordAction("Suche nach weiteren Blutungen bestätigt");
+        speak("Verstanden, du suchst nach weiteren Blutungen. Melde mir deinen Befund.", "buddy");
+        return;
+    }
+
     if (/\b(blutung|wunde)\b.*\b(versorgen|behandeln|stoppen)\b/.test(clean) &&
         !hasAny(clean, ["druckverband", "tourniquet", "packing", "tamponade", "kompression", "druck"])) {
         pendingBleedMaterialLocation = clean;
@@ -1904,6 +1923,13 @@ function processCommand(cmd, confidence) {
         if (hiddenThoraxActive && hiddenThoraxFound) expectedRR = Math.max(expectedRR, 30);
         addLog("Starte 10-Sekunden-Atemgeräusch (Soll: " + expectedRR + "/min)...", "buddy");
         playBreathingAudio(expectedRR, currentScenario.breathSoundType || "normal");
+        return;
+    }
+
+    if (hasAny(clean, ["blutdruck", "rr messen", "rr messung"])) {
+        var bloodPressure = parseCirculationMetrics();
+        recordAction("Blutdruck gemessen");
+        speak(bloodPressure.sys + "/" + bloodPressure.dia + " mmHg", "app");
         return;
     }
 
@@ -2205,7 +2231,7 @@ function processCommand(cmd, confidence) {
                 matchedActionReply += " An welcher Extremität oder Stelle genau?";
             }
             if (bleedRes.bleedId && !bleedRes.needsLocationPrompt && !bleedRes.needsNeckCompressionHint) {
-                matchedActionReply += act.type === "manual_pressure" ? " Blutung bleibt bis zur definitiven Versorgung offen. Welches Material nutzt du?" : " Gibt es weitere Blutungen?";
+                matchedActionReply += act.type === "manual_pressure" ? " Blutung bleibt bis zur definitiven Versorgung offen. Welches Material nutzt du?" : " " + askForFurtherBleeds();
             }
             renderBleedTracking();
             break;
