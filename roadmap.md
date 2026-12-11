@@ -19,3 +19,8 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Buddy-Suchbestätigung, Hals-Rückfragen und reine Blutdruckausgabe gezielt anpassen.
 - [x] Einsatzprotokoll absetzen und beide App-Kopien samt Version synchronisieren.
 - [x] Regeln testen und unveränderte Audio-/Timer-/Radialispulsfunktionen prüfen.
+
+# v1.9.5 – Atemzählung B
+- [ ] Freie Atemzählung mit Animation, Zeitbuttons und sauberem Stopp ergänzen.
+- [ ] Abschluss und genannte Frequenz übernehmen; Stillstand berücksichtigen.
+- [ ] Beide Kopien synchronisieren und gezielt testen.

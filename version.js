@@ -1,10 +1,9 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.4";
+var NOFYR_VERSION = "v1.9.5";
 var NOFYR_CHANGES = [
-    "Buddy erkennt „ich suche“ und „ich untersuche“ nach der Frage nach weiteren Blutungen",
-    "Keine wiederholte Hals-Rückfrage nach Hands on Red und Druckverband",
-    "Blutdruckmessung nennt ausschließlich den Wert in mmHg",
-    "Einsatzprotokoll mit eigener Überschrift und abgesetztem Kästchen"
+    "Freie Atemzählung in B mit Atemgeräusch und Brustkorbbewegung",
+    "10s, 15s, 30s und Stopp; Abschluss auch per Sprachbefehl",
+    "Genannte Atemfrequenz wird direkt als Zählwert übernommen"
 ];
 (function () {
     function init() {

@@ -1256,24 +1256,72 @@ function deliverAedShock() {
     startAedCycleTimer(false);
 }
 
-function playBreathingAudio(rrPerMin, soundType) {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-    var banner = document.getElementById('rrBanner');
-    var labelEl = document.getElementById('rrLabel');
-    var countdownEl = document.getElementById('rrCountdown');
-    if (labelEl) labelEl.textContent = "Atemgeräusch läuft";
-    banner.classList.remove('hidden');
-    var secLeft = 10;
-    countdownEl.textContent = secLeft;
-    var cdInterval = setInterval(function() {
-        secLeft--;
-        if (secLeft > 0) countdownEl.textContent = secLeft;
-        else { clearInterval(cdInterval); banner.classList.add('hidden'); }
-    }, 1000);
+// B-only counting state; never owns the global speech or mission timers.
+var rrCounting = false, countedRR = null, rrStartedAt = 0, rrDeadline = 0;
+var rrTick = null, rrAnimation = null, rrSource = null, rrFilter = null;
+var rrScenario = null, rrAudioStartedAt = 0;
 
-    try {
+function getCountingRR() {
+    var sc = currentScenario || {};
+    var finding = normalizeText(isWorse ? (sc.b_worse || sc.b || "") : (sc.b || ""));
+    if (sc.reanimation || isReanimation || airwayBlocked ||
+        /atemstillstand|keine (?:normale |regulaere )?(?:eigenatmung|atmung)|keine effektiven atemzuege/.test(finding)) return 0;
+    var rate = isWorse && sc.rr_worse != null ? sc.rr_worse : sc.rr;
+    return rate == null ? (isWorse ? 24 : 18) : Math.max(0, Number(rate) || 0);
+}
+
+function clearBreathingResources() {
+    clearInterval(rrTick); rrTick = null;
+    if (rrAnimation != null) cancelAnimationFrame(rrAnimation);
+    rrAnimation = null;
+    if (rrSource) { try { rrSource.stop(); } catch (e) {} rrSource.disconnect(); rrSource = null; }
+    if (rrFilter) { rrFilter.disconnect(); rrFilter = null; }
+    var chest = document.getElementById('rrChest');
+    if (chest) chest.style.transform = 'scale(1)';
+}
+
+function stopBreathingCount(value, silent) {
+    rrCounting = false;
+    clearBreathingResources();
+    var controls = document.getElementById('rrControls');
+    if (controls) controls.classList.add('hidden');
+    var panel = document.getElementById('rrCountPanel');
+    if (silent) { if (panel) panel.classList.add('hidden'); waitingForRRCount = false; return; }
+    waitingForRRCount = value == null;
+    if (value != null) {
+        countedRR = value;
+        lowConfidenceCount = 0;
+        recordAction("Atemfrequenz gezählt (" + value + "/min)");
+        document.getElementById('rrCountStatus').textContent = "Gezählte Atemfrequenz: " + value + "/min";
+        if (Math.abs(value - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + value + " pro Minute korrekt.", "buddy");
+        else speak("Du hast " + value + " gezählt, tatsächlich sind es " + expectedRR + " pro Minute.", "alert");
+    } else {
+        document.getElementById('rrCountStatus').textContent = "Zählung beendet – nenne die Atemfrequenz pro Minute.";
+        setStatusMessage("Zählung beendet – nenne die Atemfrequenz!", '');
+    }
+}
+
+function setBreathingCountDuration(seconds) {
+    if (!rrCounting || [10, 15, 30].indexOf(seconds) === -1) return;
+    rrDeadline = Date.now() + seconds * 1000;
+    document.getElementById('rrCountStatus').textContent = "Zählung läuft: noch " + seconds + " s";
+}
+
+function playBreathingAudio(rrPerMin, soundType) {
+    clearBreathingResources();
+    rrCounting = true; waitingForRRCount = true; countedRR = null;
+    rrScenario = currentScenario; rrStartedAt = Date.now(); rrDeadline = 0;
+    expectedRR = rrPerMin;
+    var panel = document.getElementById('rrCountPanel');
+    panel.classList.remove('hidden');
+    document.getElementById('rrControls').classList.remove('hidden');
+    document.getElementById('rrCountStatus').textContent = rrPerMin > 0 ? "Freie Atemzählung läuft" : "Keine reguläre Atmung – Zählung läuft";
+    document.getElementById('rrCountElapsed').textContent = "0 s";
+    var cycle = rrPerMin > 0 ? 60 / rrPerMin : 0;
+    rrAudioStartedAt = 0;
+    if (cycle > 0) try {
         unlockAudioContext();
-        var duration = 10.0, sr = audioCtx.sampleRate, len = sr * duration;
+        var sr = audioCtx.sampleRate, len = Math.ceil(sr * cycle);
         var buffer = audioCtx.createBuffer(1, len, sr), data = buffer.getChannelData(0);
         var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
         for (var i = 0; i < len; i++) {
@@ -1281,38 +1329,42 @@ function playBreathingAudio(rrPerMin, soundType) {
             b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759;
             b2 = 0.96900 * b2 + w * 0.1538520; b3 = 0.86650 * b3 + w * 0.3104856;
             b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
-            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.12;
+            var phase = i / len;
+            var envelope = phase < 0.2 ? phase * 5 : phase < 0.4 ? 1 - (phase - 0.2) * 4 :
+                phase < 0.6 ? 0.2 + (phase - 0.4) * 2.5 : phase < 0.9 ? 0.7 - (phase - 0.6) * 2.3 : 0.01;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.12 * envelope;
             b6 = w * 0.115926;
         }
-        var src = audioCtx.createBufferSource(); src.buffer = buffer;
-        var flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass';
-        flt.frequency.value = soundType === "wheeze" ? 650 : 420;
-        flt.Q.value = soundType === "wheeze" ? 3.5 : 1.2;
-        var gain = audioCtx.createGain(), now = audioCtx.currentTime;
-        gain.gain.setValueAtTime(0.001, now);
-        var cycle = 60 / rrPerMin;
-        for (var t = 0; t < duration; t += cycle) {
-            var iEnd = t + cycle * 0.4, eEnd = Math.min(t + cycle * 0.9, duration);
-            if (iEnd <= duration) {
-                gain.gain.linearRampToValueAtTime(1.0, now + t + cycle * 0.2);
-                gain.gain.linearRampToValueAtTime(0.2, now + iEnd);
-                gain.gain.linearRampToValueAtTime(0.7, now + t + cycle * 0.6);
-                gain.gain.linearRampToValueAtTime(0.01, now + eEnd);
-            }
-        }
-        src.connect(flt); flt.connect(gain); gain.connect(audioCtx.destination);
-        isSpeaking = true;
-        setStatusMessage("10-Sekunden-Messung läuft... Zähle mit!", '');
-        src.start(now); src.stop(now + duration);
-        setTimeout(function() {
-            isSpeaking = false; waitingForRRCount = true; banner.classList.add('hidden');
-            setStatusMessage("Messung beendet - nenne Atemfrequenz!", '');
-            speak("10 Sekunden sind um. Wie hoch ist die Atemfrequenz pro Minute?", "app");
-        }, 10200);
+        rrSource = audioCtx.createBufferSource(); rrSource.buffer = buffer; rrSource.loop = true;
+        rrFilter = audioCtx.createBiquadFilter(); rrFilter.type = 'bandpass';
+        rrFilter.frequency.value = soundType === "wheeze" ? 650 : 420;
+        rrFilter.Q.value = soundType === "wheeze" ? 3.5 : 1.2;
+        rrSource.connect(rrFilter); rrFilter.connect(audioCtx.destination);
+        rrAudioStartedAt = audioCtx.currentTime; rrSource.start(rrAudioStartedAt);
     } catch (e) {
-        isSpeaking = false; banner.classList.add('hidden');
-        speak("Audio nicht verfügbar. Atemfrequenz beträgt " + rrPerMin + " pro Minute.", "app");
+        document.getElementById('rrCountStatus').textContent = "Audio nicht verfügbar – Brustkorbbewegung mitzählen.";
     }
+    var chest = document.getElementById('rrChest');
+    function animate() {
+        if (!rrCounting) return;
+        var elapsed = rrSource ? audioCtx.currentTime - rrAudioStartedAt : (Date.now() - rrStartedAt) / 1000;
+        var phase = cycle ? (elapsed % cycle) / cycle : 0;
+        var lift = cycle ? (phase < 0.4 ? phase / 0.4 : (1 - phase) / 0.6) : 0;
+        chest.style.transform = 'scale(' + (1 + lift * 0.12) + ',' + (1 + lift * 0.20) + ')';
+        rrAnimation = requestAnimationFrame(animate);
+    }
+    rrAnimation = requestAnimationFrame(animate);
+    rrTick = setInterval(function() {
+        if (mode !== "active" || currentScenario !== rrScenario) { stopBreathingCount(null, true); return; }
+        var rate = getCountingRR();
+        if (rate !== expectedRR) { var deadline = rrDeadline; playBreathingAudio(rate, soundType); rrDeadline = deadline; return; }
+        document.getElementById('rrCountElapsed').textContent = Math.floor((Date.now() - rrStartedAt) / 1000) + " s";
+        if (rrDeadline) {
+            var remaining = Math.max(0, Math.ceil((rrDeadline - Date.now()) / 1000));
+            document.getElementById('rrCountStatus').textContent = "Zählung läuft: noch " + remaining + " s";
+            if (!remaining) stopBreathingCount();
+        }
+    }, 100);
 }
 
 function playPulseAudio(hrPerMin) {
@@ -1727,14 +1779,12 @@ function processCommand(cmd, confidence) {
     }
 
     if (waitingForRRCount) {
-        var m = clean.match(/(\d+)/);
-        if (m) {
-            waitingForRRCount = false;
-            lowConfidenceCount = 0;
-            var uRR = parseInt(m[1], 10);
-            recordAction("Atemfrequenz gezählt (" + uRR + "/min)");
-            if (Math.abs(uRR - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + uRR + " pro Minute korrekt.", "buddy");
-            else speak("Du hast " + uRR + " gezählt, tatsächlich sind es " + expectedRR + " pro Minute.", "alert");
+        var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
+        var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
+            clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
+            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/);
+        if (rrFinished || rrValue) {
+            stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
             return;
         }
     }
@@ -1913,15 +1963,10 @@ function processCommand(cmd, confidence) {
         speak("Der Patient hat leider kein eigenes Notfallset und keinen Autoinjektor dabei.", "app");
         return;
     }
-    if (hasAny(clean, ["atemfrequenz", "atemzuege"]) || (clean.indexOf("auszaehlen") !== -1 && clean.indexOf("puls") === -1)) {
-        if (isReanimation) {
-            speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht. Sofort mit der Herzdruckmassage beginnen!", "alert");
-            return;
-        }
-        if (airwayBlocked) { speak("Achtung, Atemwege verlegt! Keine effektiven Atemzüge hörbar.", "alert"); return; }
-        expectedRR = isWorse ? (currentScenario.rr_worse || currentScenario.rr || 24) : (currentScenario.rr || 18);
-        if (hiddenThoraxActive && hiddenThoraxFound) expectedRR = Math.max(expectedRR, 30);
-        addLog("Starte 10-Sekunden-Atemgeräusch (Soll: " + expectedRR + "/min)...", "buddy");
+    if (hasAny(clean, ["atemfrequenz", "atemzuege"]) ||
+        (hasAny(clean, ["auszaehlen", "zaehle", "zaehlen"]) && hasAny(clean, ["atmung", "atem"]) && clean.indexOf("puls") === -1)) {
+        expectedRR = getCountingRR();
+        addLog("Starte freie Atemzählung...", "buddy");
         playBreathingAudio(expectedRR, currentScenario.breathSoundType || "normal");
         return;
     }
