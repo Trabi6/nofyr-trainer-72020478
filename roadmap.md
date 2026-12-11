@@ -16,6 +16,6 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Version aktualisieren und beide Ansichten sowie unveränderte Logik prüfen.
 
 # v1.9.4
-- [ ] Buddy-Suchbestätigung, Hals-Rückfragen und reine Blutdruckausgabe gezielt anpassen.
-- [ ] Einsatzprotokoll absetzen und beide App-Kopien samt Version synchronisieren.
-- [ ] Regeln testen und unveränderte Audio-/Timer-/Radialispulsfunktionen prüfen.
+- [x] Buddy-Suchbestätigung, Hals-Rückfragen und reine Blutdruckausgabe gezielt anpassen.
+- [x] Einsatzprotokoll absetzen und beide App-Kopien samt Version synchronisieren.
+- [x] Regeln testen und unveränderte Audio-/Timer-/Radialispulsfunktionen prüfen.
