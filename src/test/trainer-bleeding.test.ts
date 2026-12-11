@@ -11,6 +11,11 @@ function trainer() {
     normalizeText: (text: string) => text.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'),
   });
   vm.runInContext(runtime.slice(0, runtime.indexOf('// Optionaler Toggle:')), context);
+  vm.runInContext(runtime.slice(runtime.indexOf('function parseCirculationMetrics()'), runtime.indexOf('function extractSamplerPart(')), context);
+  vm.runInContext(runtime.slice(runtime.indexOf('function processCommand('), runtime.indexOf('function triggerHandoverMode(')), context);
+  vm.runInContext(`var replies = []; speak = function(text) { replies.push(text); };
+    var waitingForRRCount = false, waitingForHRCount = false, isWorse = false,
+      isReanimation = false, cprPerformer = 'none';`, context);
   return (code: string) => vm.runInContext(code, context);
 }
 const packing = `{type:'packing',tag:'Wundpacking'}`;
@@ -73,5 +78,33 @@ describe('v1.9.2 bleeding rules', () => {
     const run = trainer(); run(`registerHiddenBleedFound('linker arm',2); registerHiddenBleedFound('rechtes bein',4); handleBleedDefinitiveTreatment(${dressing},'druckverband am linken arm')`);
     expect(run('activeBleeds.filter(bleedIsControlled).length')).toBe(1);
     expect(run('activeBleeds.filter(b => !bleedIsControlled(b)).length')).toBe(1);
+  });
+  it.each(['ich suche', 'ich untersuche'])('accepts the requested search confirmation: %s', command => {
+    const run = trainer();
+    run('askForFurtherBleeds(); lowConfidenceCount = 1;');
+    run(`processCommand(${JSON.stringify(command)}, 0.2)`);
+    expect(run('awaitingBleedSearchConfirmation')).toBe(false);
+    expect(run('lowConfidenceCount')).toBe(0);
+    expect(run('replies.length')).toBe(1);
+    expect(run('replies[0]')).toContain('Verstanden');
+  });
+  it('does not repeat a neck compression question after manual pressure or a dressing', () => {
+    const run = trainer();
+    expect(run(`handleBleedDefinitiveTreatment({type:'manual_pressure',tag:'Hands on Red'},'hands on red am hals').needsNeckCompressionHint`)).toBe(false);
+    expect(run('bleedIsControlled(activeBleeds[0])')).toBe(false);
+    expect(run(`handleBleedDefinitiveTreatment(${dressing},'druckverband am hals').needsNeckCompressionHint`)).toBe(false);
+    expect(run('activeBleeds.length')).toBe(1);
+    expect(run('bleedIsControlled(activeBleeds[0])')).toBe(true);
+  });
+  it('retains confirmed neck compression when a subsequent dressing is applied', () => {
+    const run = trainer();
+    run(`handleBleedDefinitiveTreatment({type:'manual_pressure',tag:'Hands on Red'},'hands on red am hals mit gegendruck'); handleBleedDefinitiveTreatment(${dressing},'druckverband am hals')`);
+    expect(run('activeBleeds[0].compressionContinued')).toBe(true);
+  });
+  it.each([false, true])('reports only the parsed blood pressure, worsened: %s', worse => {
+    const run = trainer();
+    run(`var currentScenario = {c:'Puls 110/min, Blutdruck 120/75 mmHg, Haut blass',c_worse:'HF 130, RR 85/50 mmHg, Haut kalt'}; isWorse = ${worse};`);
+    run(`processCommand('Blutdruck messen', 1)`);
+    expect(run('replies')).toEqual([worse ? '85/50 mmHg' : '120/75 mmHg']);
   });
 });
