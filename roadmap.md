@@ -33,4 +33,4 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 # v1.9.7 – Manueller A-Abschluss
 - [x] Button ausschließlich in der A-Box ergänzen und vorhandenen Sprachpfad verwenden.
 - [x] Beide App-Kopien und Versionsanzeige synchronisieren.
-- [ ] Status, Buddy-Bestätigung und Atemwegssperre testen; unveränderte Abläufe prüfen.
+- [x] Status, Buddy-Bestätigung und Atemwegssperre in beiden Kopien testen; 50 Tests bestanden, Trainer-Laufzeit und Szenario-Dateien unverändert.
