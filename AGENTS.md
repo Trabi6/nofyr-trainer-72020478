@@ -44,3 +44,5 @@ use the editor.
 - Set the further-bleed-search confirmation state through askForFurtherBleeds so only replies to the Buddy prompt enter that path; keep speech engine controls separate.
 
 - Keep B breathing-count resources local and independently stoppable; never use global isSpeaking or mission timers for the count, so spoken completion remains available.
+
+- The manual A completion button delegates to the existing processCommand path only during active training, so airway validation and Buddy speech stay identical without changing runtime logic.
