@@ -1026,19 +1026,6 @@
         </div>
     </header>
 
-    <section class="rr-count-panel hidden" id="rrCountPanel" aria-label="Atemzählung B">
-        <div class="rr-count-display">
-            <div class="rr-chest" id="rrChest" role="img" aria-label="Brustkorbbewegung"></div>
-            <div><strong>Atemzählung · B</strong><div id="rrCountStatus" role="status">Freie Atemzählung</div><span id="rrCountElapsed">0 s</span></div>
-        </div>
-        <div class="rr-count-controls" id="rrControls">
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(10)">10s</button>
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(15)">15s</button>
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(30)">30s</button>
-            <button type="button" class="secondary" onclick="stopBreathingCount()">Stopp</button>
-        </div>
-    </section>
-
     <div class="rr-banner hidden" id="rrBanner">
         <span id="rrLabel">Atemgeräusch läuft</span>: <span id="rrCountdown">10</span>s
     </div>
@@ -1066,6 +1053,18 @@
             <div class="pill" id="pill-d">D</div>
             <div class="pill" id="pill-e">E</div>
         </div>
+        <section class="rr-count-panel hidden" id="rrCountPanel" aria-label="Atemzählung im B-Untersuchungsbereich">
+            <div class="rr-count-display">
+                <div class="rr-chest" id="rrChest" role="img" aria-label="Brustkorbbewegung"></div>
+                <div><strong>B · Atemzählung</strong><div id="rrCountStatus" role="status">Freie Atemzählung</div><span id="rrCountElapsed">0 s</span></div>
+            </div>
+            <div class="rr-count-controls" id="rrControls">
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(10)">10s</button>
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(15)">15s</button>
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(30)">30s</button>
+                <button type="button" class="secondary" onclick="stopBreathingCount()">Stopp</button>
+            </div>
+        </section>
         <section class="bleed-tracking hidden" id="bleedTracking" aria-label="Blutungsübersicht">
             <strong id="bleedTrackingSummary" role="status"></strong>
             <ul id="bleedTrackingList"></ul>

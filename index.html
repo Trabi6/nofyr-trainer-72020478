@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>No FYR – xABCDE Tactical Trainer</title>
-    <link id="appFavicon" rel="icon" type="image/png" href="favicon.png">
-    <link id="appTouchIcon" rel="apple-touch-icon" href="favicon.png">
-    <link id="appManifest" rel="manifest" href="manifest.webmanifest">
+    <link id="appFavicon" rel="icon" type="image/png" href="/favicon.png">
+    <link id="appTouchIcon" rel="apple-touch-icon" href="/favicon.png">
+    <link id="appManifest" rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#05070b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -220,10 +220,10 @@
             z-index: 1;
             text-shadow: 0 1px 4px rgba(2, 4, 8, 0.95);
         }
-        .rr-count-panel { margin: 10px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-        .rr-count-display { display: flex; align-items: center; gap: 18px; min-height: 68px; }
-        .rr-chest { width: 46px; height: 48px; margin: 7px; flex-shrink: 0; border: 2px solid var(--blue); border-radius: 45% 45% 30% 30%; background: rgba(96,165,250,.12); position: relative; }
-        .rr-chest::after { content: ''; position: absolute; top: 8px; bottom: 8px; left: 50%; border-left: 1px solid var(--blue); }
+        .rr-count-panel { margin: 10px 0; padding: 16px; border: 1px solid var(--blue); border-radius: 10px; background: var(--card); }
+        .rr-count-display { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 132px; }
+        .rr-chest { width: clamp(104px, 24vw, 136px); height: clamp(100px, 22vw, 128px); margin: 8px; flex-shrink: 0; border: 3px solid var(--blue); border-radius: 45% 45% 30% 30%; background: rgba(96,165,250,.16); position: relative; transform-origin: center bottom; }
+        .rr-chest::after { content: ''; position: absolute; top: 14px; bottom: 14px; left: 50%; border-left: 2px solid var(--blue); }
         .rr-count-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .rr-count-controls button { width: auto; margin: 0; min-height: 40px; padding: 8px 16px; }
         .rr-banner {
@@ -448,7 +448,7 @@
         .log-entry.buddy { color: var(--green); }
         .log-entry.alert { color: var(--amber); font-weight: bold; }
 
-/* Debriefing Card */
+        /* Debriefing Card */
         .debrief-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -458,7 +458,6 @@
             margin-bottom: 10px;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
         }
-
         /* Abgesetztes Kästchen für das Einsatzprotokoll im Debriefing */
         .debrief-log-box {
             margin-top: 14px;
@@ -1027,19 +1026,6 @@
         </div>
     </header>
 
-    <section class="rr-count-panel hidden" id="rrCountPanel" aria-label="Atemzählung B">
-        <div class="rr-count-display">
-            <div class="rr-chest" id="rrChest" role="img" aria-label="Brustkorbbewegung"></div>
-            <div><strong>Atemzählung · B</strong><div id="rrCountStatus" role="status">Freie Atemzählung</div><span id="rrCountElapsed">0 s</span></div>
-        </div>
-        <div class="rr-count-controls" id="rrControls">
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(10)">10s</button>
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(15)">15s</button>
-            <button type="button" class="secondary" onclick="setBreathingCountDuration(30)">30s</button>
-            <button type="button" class="secondary" onclick="stopBreathingCount()">Stopp</button>
-        </div>
-    </section>
-
     <div class="rr-banner hidden" id="rrBanner">
         <span id="rrLabel">Atemgeräusch läuft</span>: <span id="rrCountdown">10</span>s
     </div>
@@ -1067,6 +1053,18 @@
             <div class="pill" id="pill-d">D</div>
             <div class="pill" id="pill-e">E</div>
         </div>
+        <section class="rr-count-panel hidden" id="rrCountPanel" aria-label="Atemzählung im B-Untersuchungsbereich">
+            <div class="rr-count-display">
+                <div class="rr-chest" id="rrChest" role="img" aria-label="Brustkorbbewegung"></div>
+                <div><strong>B · Atemzählung</strong><div id="rrCountStatus" role="status">Freie Atemzählung</div><span id="rrCountElapsed">0 s</span></div>
+            </div>
+            <div class="rr-count-controls" id="rrControls">
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(10)">10s</button>
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(15)">15s</button>
+                <button type="button" class="secondary" onclick="setBreathingCountDuration(30)">30s</button>
+                <button type="button" class="secondary" onclick="stopBreathingCount()">Stopp</button>
+            </div>
+        </section>
         <section class="bleed-tracking hidden" id="bleedTracking" aria-label="Blutungsübersicht">
             <strong id="bleedTrackingSummary" role="status"></strong>
             <ul id="bleedTrackingList"></ul>
@@ -1387,7 +1385,6 @@
 window.trainerStore={getItem:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},setItem:function(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}};
 </script>
 <script>
-
 
 
 var statusText = document.getElementById('statusText');
@@ -3112,6 +3109,19 @@ function processCommand(cmd, confidence) {
     }
     if (mode !== "active") return;
 
+    // While B counting is active, completion always wins over a new start trigger.
+    if (rrCounting || waitingForRRCount) {
+        var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
+        var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
+            clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
+            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/) ||
+            (rrFinished && clean.match(/(\d+)/));
+        if (rrFinished || rrValue) {
+            stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
+            return;
+        }
+    }
+
     if (hasAny(clean, ["funkpause", "funk pause", "kurz pause", "sprechpause", "kurz sortieren", "kurz notieren"])) {
         commPaused = true;
         setStatusMessage("Funkpause aktiv – sag 'Weiter funken' für Kommandos.", '#f59e0b');
@@ -3167,18 +3177,6 @@ function processCommand(cmd, confidence) {
     if (isNeckCompressionContinuation(clean) && confirmNeckCompressionContinuation(clean)) {
         lowConfidenceCount = 0;
         return;
-    }
-
-    if (waitingForRRCount) {
-        var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
-        var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
-            clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
-            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/) ||
-            (rrFinished && clean.match(/(\d+)/));
-        if (rrFinished || rrValue) {
-            stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
-            return;
-        }
     }
 
     if (waitingForHRCount) {
@@ -4132,7 +4130,7 @@ function buildFyrAppIcon() {
             if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
         } catch (e) {}
     };
-    img.src = 'reaper.png';
+    img.src = '/__l5e/assets-v1/a5be233a-fcdf-412d-8c93-f5c8b619d42f/reaper.png';
 }
 buildFyrAppIcon();
 

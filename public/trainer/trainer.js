@@ -1791,18 +1791,6 @@ function processCommand(cmd, confidence) {
         return;
     }
 
-    if (waitingForRRCount) {
-        var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
-        var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
-            clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
-            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/) ||
-            (rrFinished && clean.match(/(\d+)/));
-        if (rrFinished || rrValue) {
-            stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
-            return;
-        }
-    }
-
     if (waitingForHRCount) {
         var hm = clean.match(/(\d+)/);
         if (hm) {
