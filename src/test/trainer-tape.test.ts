@@ -87,7 +87,7 @@ describe('isolated white tape overlay', () => {
     canvas.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 80, clientY: 60 }));
     click('tapeDone');
     expect(document.getElementById('tapeEditor')).toHaveAttribute('hidden');
-    expect(calls('tapeCanvasX', 'stroke')).toHaveLength(1);
+    expect(contextFor(canvas).calls.filter(call => call.name === 'stroke')).toHaveLength(1);
     const thumbnail = document.querySelector('#tapeSectionX canvas') as HTMLCanvasElement;
     expect(contextFor(thumbnail).calls.some(call => call.name === 'drawImage' && call.args[0] === canvas)).toBe(true);
   });
@@ -95,14 +95,16 @@ describe('isolated white tape overlay', () => {
   it('clears only the currently opened section', () => {
     click('tapeToggle');
     click('tapeSectionX');
+    const xCanvas = document.getElementById('tapeCanvasX') as HTMLCanvasElement;
     click('tapeStamp');
     click('tapeDone');
     click('tapeSectionA');
+    const aCanvas = document.getElementById('tapeCanvasA') as HTMLCanvasElement;
     click('tapeStamp');
-    const xClears = calls('tapeCanvasX', 'fillRect').length;
+    const xClears = contextFor(xCanvas).calls.filter(call => call.name === 'fillRect').length;
     click('tapeClear');
-    expect(calls('tapeCanvasX', 'fillRect')).toHaveLength(xClears);
-    expect(calls('tapeCanvasA', 'fillRect').length).toBeGreaterThan(1);
+    expect(contextFor(xCanvas).calls.filter(call => call.name === 'fillRect')).toHaveLength(xClears);
+    expect(contextFor(aCanvas).calls.filter(call => call.name === 'fillRect').length).toBeGreaterThan(1);
     expect(document.getElementById('tapeStatus')?.textContent).toBe('Nur Feld A wurde geleert.');
   });
 
