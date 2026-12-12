@@ -37,4 +37,4 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 
 # v1.9.8 – Changelog / Teststand
 - [x] Kompakten Button mit Teststand, Funktionen in Erprobung und Testerfokus ergänzen.
-- [ ] Versionskopien synchronisieren und Panel in beiden Ansichten prüfen; geschützte Dateien unverändert lassen.
+- [x] Versionskopien synchronisieren; Panel in beiden Ansichten auf Desktop und Smartphone geprüft, 50 Tests bestanden und geschützte Dateien unverändert.
