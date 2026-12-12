@@ -1,15 +1,22 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.8";
+var NOFYR_VERSION = "v1.9.9";
 var NOFYR_CHANGES = [
-    "Kompakter Button „Changelog / Teststand“ mit aktuellen Testerhinweisen",
-    "B-Atemzählung und manueller A-Abschluss als Funktionen in Erprobung gekennzeichnet"
+    "Changelog / Teststand dezent in den Footer verschoben",
+    "Chronologische Meilensteine seit der v1.9-Baseline und aktueller Testerfokus ergänzt"
 ];
 var NOFYR_TESTSTAND = [
-    { title: "Neu / in Erprobung", items: [
-        "B · Atemzählung: 10s / 15s / 30s und Stopp, Sprach-Stopp mit Zahlenübernahme sowie größere Thorax-Darstellung.",
-        "A · Manueller Button „A unter Kontrolle“ in der Taschenkarte – im Testbetrieb."
+    { title: "v1.9-Baseline", items: [
+        "Stabile Ausgangsbasis für Einsatzablauf, Spracherkennung, Funk und Szenarien."
     ] },
-    { title: "Fokus für Tester", items: [
+    { title: "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1)", items: [
+        "Geführtes Auszählen mit 10s / 15s / 30s-Buttons und Stopp-Option.",
+        "Vergrößerte Brustkorb-Animation direkt im B-Untersuchungsbereich.",
+        "Priorisierter Sprach-Abbruch und Zahlenübernahme: „Ich habe … gezählt“ beendet die Zählung ohne Neustart."
+    ] },
+    { title: "Bereich A – Manueller Abschluss (Mini-Prompt 2)", items: [
+        "Direkter Button „A unter Kontrolle“ in der Taschenkarte inklusive akustischer Buddy-Bestätigung – im Testbetrieb."
+    ] },
+    { title: "Aktueller Fokus für Tester", items: [
         "Spracherkennung mit und ohne Headset prüfen: Werden Befehle und gezählte Atemfrequenzen richtig erkannt?",
         "Funkdisziplin prüfen: kurze, klare Befehle, Buddy ausreden lassen und Funkpause / Weiter funken testen.",
         "Szenarien prüfen: Zufallsmodus und gezielte Fallauswahl mit unterschiedlichen Befunden durchspielen."
@@ -26,8 +33,8 @@ var NOFYR_TESTSTAND = [
             '#versionInfo summary::-webkit-details-marker{display:none}' +
             '#versionInfo .vbadge{border:1px solid var(--border,#1b2434);border-radius:999px;padding:2px 8px;color:var(--text,#f1f5f9);font-weight:600}' +
             '#versionInfo ul{margin:8px 0 0;padding:10px 10px 10px 26px;background:var(--card,#0b0f17);border:1px solid var(--border,#1b2434);border-radius:8px;color:var(--text,#f1f5f9);line-height:1.5}' +
-            '#teststandToggle{display:block;margin:6px 0 10px;padding:7px 12px;font-size:12px;min-height:36px}' +
-            '#teststandPanel{margin:0 0 12px;padding:14px;background:var(--card,#0b0f17);border:1px solid var(--border,#1b2434);border-radius:10px;color:var(--text,#f1f5f9);font-size:13px;line-height:1.5}' +
+            '#teststandToggle{display:block;margin:10px auto 0;padding:7px 12px;font-size:12px;min-height:36px;color:var(--muted,#7c8ba1);box-shadow:none}' +
+            '#teststandPanel{margin:12px 0 0;padding:14px;background:var(--card,#0b0f17);border:1px solid var(--border,#1b2434);border-radius:10px;color:var(--text,#f1f5f9);font-size:13px;line-height:1.5;text-align:left}' +
             '#teststandPanel[hidden]{display:none}' +
             '#teststandPanel h2{margin:0 0 10px;font-size:15px}#teststandPanel h3{margin:10px 0 4px;font-size:13px}' +
             '#teststandPanel ul{margin:4px 0;padding-left:20px}#teststandPanel li{margin:4px 0}' +
@@ -56,7 +63,7 @@ var NOFYR_TESTSTAND = [
         panel.setAttribute('aria-labelledby', 'teststandTitle');
         var title = document.createElement('h2');
         title.id = 'teststandTitle';
-        title.textContent = 'Aktueller Teststand · ' + NOFYR_VERSION;
+        title.textContent = 'Änderungshistorie / Teststand · ' + NOFYR_VERSION;
         panel.appendChild(title);
         NOFYR_TESTSTAND.forEach(function (group) {
             var heading = document.createElement('h3');
@@ -88,8 +95,11 @@ var NOFYR_TESTSTAND = [
             toggle.setAttribute('aria-expanded', 'false');
             toggle.focus();
         });
-        d.insertAdjacentElement('afterend', toggle);
-        toggle.insertAdjacentElement('afterend', panel);
+        var footer = document.querySelector('.version-footer');
+        if (footer) {
+            footer.appendChild(toggle);
+            footer.appendChild(panel);
+        }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
