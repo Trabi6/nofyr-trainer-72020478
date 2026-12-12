@@ -12,6 +12,7 @@
     var timeChoice;
     var sources = {};
     var thumbnails = {};
+    var previewRatios = {};
     var sectionButtons = {};
     var hasInk = {};
     var activeSection = null;
@@ -53,6 +54,14 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, thumbnail.width, thumbnail.height);
         ctx.drawImage(source, 0, 0, thumbnail.width, thumbnail.height);
+        // Preserve the visible drawing proportions, including the existing mobile editor size.
+        // Read before the editor canvas is detached; never resize or rotate that canvas.
+        var rect = source.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) previewRatios[section] = rect.width / rect.height;
+        var ratio = previewRatios[section] || source.width / source.height;
+        var height = hasInk[section] ? 96 : 24;
+        thumbnail.style.width = (height * ratio) + 'px';
+        thumbnail.style.height = height + 'px';
         sectionButtons[section].classList.toggle('tape-section-filled', !!hasInk[section]);
         timeLabels[section].textContent = timestamps[section].join(' | ');
     }
@@ -223,10 +232,9 @@
             '.tape-line{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:4px;width:100%;min-width:0;margin:0;padding:2px 6px;background:#fff;color:#111827;border:0;border-bottom:1px solid #cbd5e1;border-radius:0;box-shadow:none;text-align:left;min-height:38px}' +
             '.tape-line:last-child{border-bottom:0}.tape-line:active{transform:none;background:#f1f5f9}' +
             '.tape-line:focus-visible{outline:3px solid var(--blue,#60a5fa);outline-offset:-3px}' +
-            '.tape-line-number{font-size:.65rem;color:#64748b}.tape-line-content{min-width:0}' +
-            '.tape-thumb{display:block;width:100%;height:24px;background:#fff;pointer-events:none}' +
-            '.tape-section-filled .tape-thumb{height:42px}' +
-            '.tape-line-times{display:block;color:#111827;font:11px monospace;overflow-wrap:anywhere;line-height:1.3}' +
+            '.tape-lines{min-width:0}.tape-line-number{font-size:.65rem;color:#64748b}.tape-line-content{display:block;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y}' +
+            '.tape-thumb{display:block;max-width:none;background:#fff;pointer-events:none}' +
+            '.tape-line-times{display:block;width:max-content;min-height:0;color:#111827;font:13px monospace;white-space:nowrap;line-height:1.5}' +
             '.tape-editor-times{color:#111827;background:#fff;padding:8px;border-radius:5px;font:14px monospace;overflow-wrap:anywhere}' +
             '.tape-time-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.tape-time-controls label{grid-column:1/-1;font-size:.8rem;color:var(--text,#f1f5f9)}' +
             '.tape-time-controls select{width:100%;margin-top:4px;min-height:40px}.tape-time-controls button{margin:0;min-width:0;white-space:normal;padding:8px;font-size:.85rem}' +

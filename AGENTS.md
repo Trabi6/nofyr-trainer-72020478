@@ -50,3 +50,5 @@ use the editor.
 - Keep the white xABCDE tape as an isolated overlay in tape.js and its identical root copy; it may add its own buttons and canvases but must never call trainer runtime, audio, microphone, timer, radio, or handover controls.
 
 - Keep tape timestamps as per-line metadata separate from drawing canvases; appending or replacing a selected timestamp must preserve all ink and other lines.
+
+- Size tape previews using the last visible editor aspect ratio before detaching its canvas; fixed preview height and line-local horizontal overflow preserve perceived ink proportions without changing editor geometry.
