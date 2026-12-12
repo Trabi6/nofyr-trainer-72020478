@@ -49,12 +49,6 @@ function click(id: string) {
   control.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 }
 
-function calls(id: string, name: string) {
-  const canvas = document.getElementById(id) as HTMLCanvasElement | null;
-  if (!canvas) throw new Error(`Missing ${id}`);
-  return contextFor(canvas).calls.filter(call => call.name === name);
-}
-
 beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
     return contextFor(this);
@@ -70,8 +64,9 @@ afterEach(() => {
 });
 
 describe('isolated white tape overlay', () => {
-  it('offers exactly six prelabelled xABCDE drawing sections', () => {
+  it('offers six prelabelled sections with three independent lines each', () => {
     expect(document.querySelectorAll('#tapeBand .tape-section')).toHaveLength(6);
+    expect(document.querySelectorAll('#tapeBand .tape-line')).toHaveLength(18);
     expect([...document.querySelectorAll('.tape-section-label')].map(node => node.textContent)).toEqual(['X', 'A', 'B', 'C', 'D', 'E']);
     click('tapeToggle');
     expect(document.getElementById('tapeOverlay')).not.toHaveAttribute('hidden');
@@ -80,43 +75,88 @@ describe('isolated white tape overlay', () => {
 
   it('copies the active freehand note into its compact preview on Done', () => {
     click('tapeToggle');
-    click('tapeSectionX');
-    const canvas = document.getElementById('tapeCanvasX') as HTMLCanvasElement;
+    click('tapeLineX1');
+    const canvas = document.getElementById('tapeCanvasX1') as HTMLCanvasElement;
     canvas.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 20 }));
     canvas.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 80, clientY: 60 }));
     canvas.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 80, clientY: 60 }));
     click('tapeDone');
     expect(document.getElementById('tapeEditor')).toHaveAttribute('hidden');
     expect(contextFor(canvas).calls.filter(call => call.name === 'stroke')).toHaveLength(1);
-    const thumbnail = document.querySelector('#tapeSectionX canvas') as HTMLCanvasElement;
+    const thumbnail = document.querySelector('#tapeLineX1 canvas') as HTMLCanvasElement;
     expect(contextFor(thumbnail).calls.some(call => call.name === 'drawImage' && call.args[0] === canvas)).toBe(true);
   });
 
   it('clears only the currently opened section', () => {
     click('tapeToggle');
-    click('tapeSectionX');
-    const xCanvas = document.getElementById('tapeCanvasX') as HTMLCanvasElement;
+    click('tapeLineX1');
+    const xCanvas = document.getElementById('tapeCanvasX1') as HTMLCanvasElement;
     click('tapeStamp');
     click('tapeDone');
-    click('tapeSectionA');
-    const aCanvas = document.getElementById('tapeCanvasA') as HTMLCanvasElement;
+    click('tapeLineA1');
+    const aCanvas = document.getElementById('tapeCanvasA1') as HTMLCanvasElement;
     click('tapeStamp');
     const xClears = contextFor(xCanvas).calls.filter(call => call.name === 'fillRect').length;
     click('tapeClear');
     expect(contextFor(xCanvas).calls.filter(call => call.name === 'fillRect')).toHaveLength(xClears);
     expect(contextFor(aCanvas).calls.filter(call => call.name === 'fillRect').length).toBeGreaterThan(1);
-    expect(document.getElementById('tapeStatus')?.textContent).toBe('Nur Feld A wurde geleert.');
+    expect(document.getElementById('tapeStatus')?.textContent).toBe('Nur A · Zeile 1 wurde geleert.');
   });
 
-  it('stamps the current local time as a compact canvas hint', () => {
+  it('appends local timestamps without clearing any ink', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 12, 8, 1, 5));
+    vi.setSystemTime(new Date(2026, 11, 12, 13, 15));
     click('tapeToggle');
-    click('tapeSectionC');
+    click('tapeLineC1');
+    const canvas = document.getElementById('tapeCanvasC1') as HTMLCanvasElement;
+    canvas.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 20 }));
+    canvas.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    const before = contextFor(canvas).calls.length;
     click('tapeStamp');
-    const now = new Date();
-    const expected = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    expect(calls('tapeCanvasC', 'fillText').some(call => call.args[0] === expected)).toBe(true);
+    vi.setSystemTime(new Date(2026, 11, 12, 13, 20));
+    click('tapeStamp');
+    expect(document.getElementById('tapeEditorTimes')?.textContent).toBe('13:15 | 13:20');
+    expect(contextFor(canvas).calls).toHaveLength(before);
+    click('tapeDone');
+    expect(document.querySelector('#tapeLineC1 .tape-line-times')?.textContent).toBe('13:15 | 13:20');
+  });
+
+  it('replaces only the selected timestamp without changing canvas strokes', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 12, 13, 15));
+    click('tapeToggle');
+    click('tapeLineX1');
+    const canvas = document.getElementById('tapeCanvasX1') as HTMLCanvasElement;
+    click('tapeStamp');
+    vi.setSystemTime(new Date(2026, 11, 12, 13, 20));
+    click('tapeStamp');
+    (document.getElementById('tapeTimeChoice') as HTMLSelectElement).value = '0';
+    const before = contextFor(canvas).calls.length;
+    vi.setSystemTime(new Date(2026, 11, 12, 13, 25));
+    click('tapeReplaceTime');
+    expect(document.getElementById('tapeEditorTimes')?.textContent).toBe('13:25 | 13:20');
+    expect(contextFor(canvas).calls).toHaveLength(before);
+  });
+
+  it('keeps notes and times in neighbouring lines when clearing one line', () => {
+    click('tapeToggle');
+    click('tapeLineX1');
+    const canvas = document.getElementById('tapeCanvasX1') as HTMLCanvasElement;
+    canvas.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 20 }));
+    canvas.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    click('tapeStamp');
+    click('tapeDone');
+    const times = document.querySelector('#tapeLineX1 .tape-line-times')?.textContent;
+    const before = contextFor(canvas).calls.length;
+    click('tapeLineX2');
+    click('tapeStamp');
+    click('tapeClear');
+    expect(document.getElementById('tapeEditorTimes')?.textContent).toBe('Noch kein Zeitstempel');
+    click('tapeDone');
+    expect(document.querySelector('#tapeLineX1 .tape-line-times')?.textContent).toBe(times);
+    expect(contextFor(canvas).calls).toHaveLength(before);
+    expect(document.getElementById('tapeLineX1')).toHaveClass('tape-section-filled');
+    expect(document.getElementById('tapeLineX2')).not.toHaveClass('tape-section-filled');
   });
 
   it('opens directly from RTW handover without calling trainer controls', () => {
