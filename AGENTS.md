@@ -46,3 +46,4 @@ use the editor.
 - Keep B breathing-count resources local and independently stoppable; never use global isSpeaking or mission timers for the count, so spoken completion remains available.
 
 - The manual A completion button delegates to the existing processCommand path only during active training, so airway validation and Buddy speech stay identical without changing runtime logic.
+- Keep the test-stand content and isolated disclosure UI in version.js and its identical root copy; the panel must never call trainer runtime controls, so viewing it cannot interrupt training.

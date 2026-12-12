@@ -34,3 +34,7 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Button ausschließlich in der A-Box ergänzen und vorhandenen Sprachpfad verwenden.
 - [x] Beide App-Kopien und Versionsanzeige synchronisieren.
 - [x] Status, Buddy-Bestätigung und Atemwegssperre in beiden Kopien testen; 50 Tests bestanden, Trainer-Laufzeit und Szenario-Dateien unverändert.
+
+# v1.9.8 – Changelog / Teststand
+- [x] Kompakten Button mit Teststand, Funktionen in Erprobung und Testerfokus ergänzen.
+- [x] Versionskopien synchronisieren; Panel in beiden Ansichten auf Desktop und Smartphone geprüft, 50 Tests bestanden und geschützte Dateien unverändert.
