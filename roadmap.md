@@ -52,6 +52,6 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] RTW-Zugriff, Desktop/Smartphone und geschützte Trainer-Abläufe geprüft; 57 Tests bestanden, geschützte Dateien unverändert.
 
 # v1.9.12 – Vertikales Tapeband
-- [ ] Übergabe-Buttons entzerren und Tape in eigener Reihe anzeigen.
-- [ ] Drei unabhängige Zeilen pro Buchstabe mit Freihandnotiz und anhängbaren/ersetzbaren Zeitstempeln ergänzen.
-- [ ] Beide Kopien, Zeilenregeln, RTW-Zugriff und Desktop/Smartphone prüfen; geschützte Abläufe unverändert lassen.
+- [x] Übergabe-Buttons entzerren und Tape in eigener Reihe anzeigen.
+- [x] Drei unabhängige Zeilen pro Buchstabe mit Freihandnotiz und anhängbaren/ersetzbaren Zeitstempeln ergänzen.
+- [x] Beide Kopien auf Desktop/Smartphone samt RTW-Zugriff geprüft; 59 Tests bestanden, geschützte Trainer-Dateien unverändert.
