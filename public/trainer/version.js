@@ -1,8 +1,8 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.12";
+var NOFYR_VERSION = "v1.9.13";
 var NOFYR_CHANGES = [
-    "Vertikales xABCDE-Tapeband mit drei einzeln anwählbaren Zeilen pro Buchstabe",
-    "Zeitstempel pro Zeile anhängen oder gezielt ersetzen; Tape-Kachel unter breiten Übergabe-Buttons"
+    "Tapeband-Übersicht: Zeichnungen unverzerrt und mit mehr Zeilenhöhe",
+    "Lesbare Zeitstempel und horizontales Scrollen innerhalb der Zeile; Zoom bleibt unverändert"
 ];
 var NOFYR_TESTSTAND = [
     { title: "Bisherige Änderungen ab v1.9", items: [

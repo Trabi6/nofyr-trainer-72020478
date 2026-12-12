@@ -55,3 +55,7 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Übergabe-Buttons entzerren und Tape in eigener Reihe anzeigen.
 - [x] Drei unabhängige Zeilen pro Buchstabe mit Freihandnotiz und anhängbaren/ersetzbaren Zeitstempeln ergänzen.
 - [x] Beide Kopien auf Desktop/Smartphone samt RTW-Zugriff geprüft; 59 Tests bestanden, geschützte Trainer-Dateien unverändert.
+
+# v1.9.13 – Unverzerrte Tapeband-Übersicht
+- [x] Nur Vorschauproportionen, Zeilenhöhe und lesbare horizontal scrollbare Zeiten anpassen; Zoom unverändert lassen.
+- [x] Beide Kopien auf Desktop und Smartphone geprüft: sichtbare Proportionen, 96px-Vorschau, horizontales Scrollen, Zeichen-/Zeitstempel-/Lösch-/Übergabefunktionen; 59 Tests bestanden und geschützte Dateien unverändert.
