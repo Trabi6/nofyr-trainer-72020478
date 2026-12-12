@@ -58,4 +58,4 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 
 # v1.9.13 – Unverzerrte Tapeband-Übersicht
 - [x] Nur Vorschauproportionen, Zeilenhöhe und lesbare horizontal scrollbare Zeiten anpassen; Zoom unverändert lassen.
-- [ ] Beide Kopien auf Desktop und Smartphone prüfen; Zeichen-, Zeitstempel-, Lösch- und Übergabefunktionen sowie geschützte Dateien kontrollieren.
+- [x] Beide Kopien auf Desktop und Smartphone geprüft: sichtbare Proportionen, 96px-Vorschau, horizontales Scrollen, Zeichen-/Zeitstempel-/Lösch-/Übergabefunktionen; 59 Tests bestanden und geschützte Dateien unverändert.
