@@ -1,8 +1,8 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.10";
+var NOFYR_VERSION = "v1.9.11";
 var NOFYR_CHANGES = [
-    "Changelog als kompakte Gesamtübersicht mit drei klar getrennten Blöcken strukturiert",
-    "Fahrplan mit weißem Tapeband, Bugfixes, Szenario-Varianten und Offline-Fähigkeit ergänzt"
+    "Weißes Tapeband mit X, A, B, C, D, E und Tap-to-Zoom-Freihandnotizen",
+    "Fertig-, Löschen- und Uhrzeit-Funktionen sowie direkter Tapeband-Zugriff bei der RTW-Übergabe"
 ];
 var NOFYR_TESTSTAND = [
     { title: "Bisherige Änderungen ab v1.9", items: [
