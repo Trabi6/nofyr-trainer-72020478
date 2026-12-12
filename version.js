@@ -9,14 +9,14 @@ var NOFYR_TESTSTAND = [
         "v1.9-Baseline: Saubere Ausgangsbasis mit bestehendem Einsatzablauf, Timer, Funk, Spracherkennung und Szenarien.",
         "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1): 10s/15s/30s-Buttons, Stopp-Option, vergrößerte Thorax-Animation im B-Bereich sowie priorisierter Sprach-Abbruch und Zahlenübernahme („Ich habe … gezählt“).",
         "Bereich A – Manueller Abschluss (Mini-Prompt 2): Button „A unter Kontrolle“ in der Taschenkarte inkl. akustischer Buddy-Bestätigung (im Testbetrieb).",
+        "Weißes Tapeband: xABCDE-Vorbeschriftung, Tap-to-Zoom-Fingerzeichnung ohne OCR sowie Einblendung bei der RTW-Übergabe.",
         "Changelog & Teststand-Info: Übersichtliche Historie und Fokus für Tester."
     ] },
     { title: "Aktueller Fokus für Tester", items: [
-        "Atemzählung in Bereich B und „A unter Kontrolle“-Button im Praxistest prüfen.",
+        "Atemzählung in Bereich B, „A unter Kontrolle“-Button und weißes Tapeband im Praxistest prüfen.",
         "Weiterhin im Blick: Spracherkennung (mit/ohne Headset), Funkdisziplin und Szenarien."
     ] },
     { title: "Fahrplan / Nächste Schritte", items: [
-        "Digitales weißes Tapeband (xABCDE-Vorbeschriftung, Tap-to-Zoom-Fingerzeichnung ohne OCR, Einblendung bei der RTW-Übergabe).",
         "Weitere Bugfixes, Szenario-Varianten und Offline-Fähigkeit (PWA)."
     ] }
 ];
