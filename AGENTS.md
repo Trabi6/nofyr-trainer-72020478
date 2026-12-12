@@ -47,3 +47,4 @@ use the editor.
 
 - The manual A completion button delegates to the existing processCommand path only during active training, so airway validation and Buddy speech stay identical without changing runtime logic.
 - Keep the chronological test-stand content and isolated disclosure UI in version.js and its identical root copy, attached to .version-footer; never call trainer runtime controls, so viewing it cannot interrupt training.
+- Keep the white xABCDE tape as an isolated overlay in tape.js and its identical root copy; it may add its own buttons and canvases but must never call trainer runtime, audio, microphone, timer, radio, or handover controls.
