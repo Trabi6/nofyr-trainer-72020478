@@ -48,5 +48,5 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Darstellung auf Desktop/Smartphone geprüft; 50 Tests bestanden, geschützte Dateien unverändert.
 
 # v1.9.11 – Weißes Tapeband
-- [ ] Isoliertes xABCDE-Tapeband mit Tap-to-Zoom, Freihandnotizen, Löschen und Uhrzeit in beiden Kopien ergänzen.
-- [ ] RTW-Zugriff, Desktop/Smartphone und geschützte Trainer-Abläufe prüfen.
+- [x] Isoliertes xABCDE-Tapeband mit Tap-to-Zoom, Freihandnotizen, Löschen und Uhrzeit in beiden Kopien ergänzen.
+- [x] RTW-Zugriff, Desktop/Smartphone und geschützte Trainer-Abläufe geprüft; 57 Tests bestanden, geschützte Dateien unverändert.
