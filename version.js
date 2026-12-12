@@ -9,14 +9,18 @@ var NOFYR_TESTSTAND = [
         "v1.9-Baseline: Saubere Ausgangsbasis mit bestehendem Einsatzablauf, Timer, Funk, Spracherkennung und Szenarien.",
         "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1): 10s/15s/30s-Buttons, Stopp-Option, vergrößerte Thorax-Animation im B-Bereich sowie priorisierter Sprach-Abbruch und Zahlenübernahme („Ich habe … gezählt“).",
         "Bereich A – Manueller Abschluss (Mini-Prompt 2): Button „A unter Kontrolle“ in der Taschenkarte inkl. akustischer Buddy-Bestätigung (im Testbetrieb).",
-        "Weißes Tapeband: vertikale xABCDE-Vorlage mit drei einzelnen Zeilen pro Buchstabe, Tap-to-Zoom-Fingerzeichnung ohne OCR, anhängbaren/ersetzbaren Zeitstempeln und direktem RTW-Zugriff.",
+        "Weißes Tapeband: vertikale xABCDE-Vorlage mit drei einzelnen Zeilen pro Buchstabe, Tap-to-Zoom-Fingerzeichnung ohne OCR, anhängbaren/ersetzbaren Zeitstempeln, direkter Einblendung bei der RTW-Übergabe sowie unverzerrter Übersicht mit mehr Zeilenhöhe und horizontalem Scrollen.",
+        "Button-Layout: „Tape“-Button sauber unterhalb der Übergabe-Aktionen platziert, damit Beschriftungen wie „Einsatzübernahme“ und „Übergabe an den RTW“ nicht gequetscht werden.",
         "Changelog & Teststand-Info: Übersichtliche Historie und Fokus für Tester."
     ] },
     { title: "Aktueller Fokus für Tester", items: [
-        "Atemzählung in Bereich B, „A unter Kontrolle“-Button und weißes Tapeband im Praxistest prüfen.",
+        "Atemzählung in Bereich B, „A unter Kontrolle“-Button und weißes Tapeband (inkl. Zeilen-Zeitstempel und Übersicht) im Praxistest prüfen.",
+        "Einschätzen, ob eine Tapeband-Einblendung im Debriefing sinnvoll ist oder eher unnötige Komplexität bringt.",
         "Weiterhin im Blick: Spracherkennung (mit/ohne Headset), Funkdisziplin und Szenarien."
     ] },
     { title: "Fahrplan / Nächste Schritte", items: [
+        "Feedback aus der Testrunde auswerten und ggf. Debriefing-Ansicht prüfen.",
+        "Beschreibbare Patientenkarte (Button neben „Tape“) als weitere Dokumentationsoption umsetzen.",
         "Weitere Bugfixes, Szenario-Varianten und Offline-Fähigkeit (PWA)."
     ] }
 ];
