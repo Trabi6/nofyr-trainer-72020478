@@ -220,10 +220,10 @@
             z-index: 1;
             text-shadow: 0 1px 4px rgba(2, 4, 8, 0.95);
         }
-        .rr-count-panel { margin: 10px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-        .rr-count-display { display: flex; align-items: center; gap: 18px; min-height: 68px; }
-        .rr-chest { width: 46px; height: 48px; margin: 7px; flex-shrink: 0; border: 2px solid var(--blue); border-radius: 45% 45% 30% 30%; background: rgba(96,165,250,.12); position: relative; }
-        .rr-chest::after { content: ''; position: absolute; top: 8px; bottom: 8px; left: 50%; border-left: 1px solid var(--blue); }
+        .rr-count-panel { margin: 10px 0; padding: 16px; border: 1px solid var(--blue); border-radius: 10px; background: var(--card); }
+        .rr-count-display { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 132px; }
+        .rr-chest { width: clamp(104px, 24vw, 136px); height: clamp(100px, 22vw, 128px); margin: 8px; flex-shrink: 0; border: 3px solid var(--blue); border-radius: 45% 45% 30% 30%; background: rgba(96,165,250,.16); position: relative; transform-origin: center bottom; }
+        .rr-chest::after { content: ''; position: absolute; top: 14px; bottom: 14px; left: 50%; border-left: 2px solid var(--blue); }
         .rr-count-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .rr-count-controls button { width: auto; margin: 0; min-height: 40px; padding: 8px 16px; }
         .rr-banner {

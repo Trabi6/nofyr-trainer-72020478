@@ -1,9 +1,9 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.5";
+var NOFYR_VERSION = "v1.9.6";
 var NOFYR_CHANGES = [
-    "Freie Atemzählung in B mit Atemgeräusch und Brustkorbbewegung",
-    "10s, 15s, 30s und Stopp; Abschluss auch per Sprachbefehl",
-    "Genannte Atemfrequenz wird direkt als Zählwert übernommen"
+    "Abschluss- und Zählkommandos haben Vorrang vor einem Neustart der Atemzählung",
+    "Zählwerte mit Zwischenwörtern wie „Atemzüge pro Minute“ werden zuverlässig übernommen",
+    "Deutlich größere Brustkorb-Animation direkt im B-Untersuchungsbereich"
 ];
 (function () {
     function init() {

@@ -1721,6 +1721,19 @@ function processCommand(cmd, confidence) {
     }
     if (mode !== "active") return;
 
+    // While B counting is active, completion always wins over a new start trigger.
+    if (rrCounting || waitingForRRCount) {
+        var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
+        var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
+            clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
+            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/) ||
+            (rrFinished && clean.match(/(\d+)/));
+        if (rrFinished || rrValue) {
+            stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
+            return;
+        }
+    }
+
     if (hasAny(clean, ["funkpause", "funk pause", "kurz pause", "sprechpause", "kurz sortieren", "kurz notieren"])) {
         commPaused = true;
         setStatusMessage("Funkpause aktiv – sag 'Weiter funken' für Kommandos.", '#f59e0b');

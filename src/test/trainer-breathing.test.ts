@@ -28,6 +28,16 @@ describe('B breathing count', () => {
     const run=trainer();run(`processCommand('Ich zähle die Atmung aus',1)`);
     expect(run('rrCounting')).toBe(true); expect(run('rrDeadline')).toBe(0);expect(run('isSpeaking')).toBe(false);
   });
+  it.each([
+    ['Ich habe 28 gezählt', 28],
+    ['Ich habe 28 Atemzüge pro Minute gezählt', 28],
+    ['Atemfrequenz 24', 24],
+  ])('prioritizes active-count completion %s without restarting', (command, value) => {
+    const run=trainer();run(`processCommand('Ich zähle die Atmung aus',1)`);
+    const startedAt=run('rrStartedAt');
+    run(`playBreathingAudio=function(){throw new Error('unexpected restart')};processCommand(${JSON.stringify(command)},1)`);
+    expect(run('rrCounting')).toBe(false);expect(run('countedRR')).toBe(value);expect(run('rrStartedAt')).toBe(startedAt);
+  });
   it.each(['Ich habe gezählt','Ich habe fertig gezählt'])('stops on %s without inventing a result', command => {
     const run=trainer();run(`playBreathingAudio(24,'normal');processCommand(${JSON.stringify(command)},1)`);
     expect(run('rrCounting')).toBe(false);expect(run('rrTick')).toBe(null);expect(run('rrAnimation')).toBe(null);expect(run('countedRR')).toBe(null);

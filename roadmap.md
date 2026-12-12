@@ -24,3 +24,8 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Freie Atemzählung mit Animation, Zeitbuttons und sauberem Stopp ergänzen.
 - [x] Abschluss und genannte Frequenz übernehmen; Stillstand berücksichtigen.
 - [x] Beide Kopien synchronisieren und gezielt testen.
+
+# v1.9.6 – Atemzählung priorisieren und vergrößern
+- [ ] Abschluss- und Zählkommandos vor einem Neustart auswerten und mit Zwischenwörtern testen.
+- [ ] Brustkorb-Animation vergrößern und im B-Untersuchungsbereich platzieren.
+- [ ] Beide App-Kopien synchronisieren und unveränderte Abläufe sowie Bedienung prüfen.
