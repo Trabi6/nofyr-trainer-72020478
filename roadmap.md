@@ -50,3 +50,8 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 # v1.9.11 – Weißes Tapeband
 - [x] Isoliertes xABCDE-Tapeband mit Tap-to-Zoom, Freihandnotizen, Löschen und Uhrzeit in beiden Kopien ergänzen.
 - [x] RTW-Zugriff, Desktop/Smartphone und geschützte Trainer-Abläufe geprüft; 57 Tests bestanden, geschützte Dateien unverändert.
+
+# v1.9.12 – Vertikales Tapeband
+- [x] Übergabe-Buttons entzerren und Tape in eigener Reihe anzeigen.
+- [x] Drei unabhängige Zeilen pro Buchstabe mit Freihandnotiz und anhängbaren/ersetzbaren Zeitstempeln ergänzen.
+- [x] Beide Kopien auf Desktop/Smartphone samt RTW-Zugriff geprüft; 59 Tests bestanden, geschützte Trainer-Dateien unverändert.

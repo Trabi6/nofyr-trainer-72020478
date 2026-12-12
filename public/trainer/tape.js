@@ -4,7 +4,12 @@
 
     var SECTIONS = ['X', 'A', 'B', 'C', 'D', 'E'];
     var CANVAS_WIDTH = 1200;
-    var CANVAS_HEIGHT = 800;
+    var CANVAS_HEIGHT = 500;
+    var LINES_PER_SECTION = 3;
+    var timestamps = {};
+    var timeLabels = {};
+    var editorTimes;
+    var timeChoice;
     var sources = {};
     var thumbnails = {};
     var sectionButtons = {};
@@ -49,6 +54,7 @@
         ctx.fillRect(0, 0, thumbnail.width, thumbnail.height);
         ctx.drawImage(source, 0, 0, thumbnail.width, thumbnail.height);
         sectionButtons[section].classList.toggle('tape-section-filled', !!hasInk[section]);
+        timeLabels[section].textContent = timestamps[section].join(' | ');
     }
 
     function pointFromEvent(canvas, event) {
@@ -128,7 +134,8 @@
         activeSection = section;
         compactView.hidden = true;
         editorView.hidden = false;
-        editorTitle.textContent = section + ' · Freihandnotiz';
+        editorTitle.textContent = lineLabel(section) + ' · Freihandnotiz';
+        updateTimeControls();
         editorHost.replaceChildren(sources[section]);
         statusText.textContent = 'Schwarzer Stift. Ziehen mit Finger, Maus oder Stift; keine Texterkennung.';
     }
@@ -152,35 +159,55 @@
         toggle.focus({ preventScroll: true });
     }
 
-    function stampTime() {
+    function lineLabel(key) {
+        return key.charAt(0) + ' · Zeile ' + key.slice(1);
+    }
+
+    function updateTimeControls() {
+        var times = timestamps[activeSection] || [];
+        editorTimes.textContent = times.length ? times.join(' | ') : 'Noch kein Zeitstempel';
+        timeChoice.replaceChildren();
+        times.forEach(function (time, index) {
+            var option = element('option', '', (index + 1) + '. · ' + time);
+            option.value = String(index);
+            timeChoice.appendChild(option);
+        });
+        timeChoice.disabled = !times.length;
+        document.getElementById('tapeReplaceTime').disabled = !times.length;
+    }
+
+    function stampTime(replace) {
         if (!activeSection) return;
         var now = new Date();
         var time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-        var ctx = context2d(sources[activeSection]);
-        if (!ctx) return;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(18, CANVAS_HEIGHT - 74, 190, 58);
-        ctx.fillStyle = '#111111';
-        ctx.font = '32px monospace';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(time, 30, CANVAS_HEIGHT - 44);
-        hasInk[activeSection] = true;
-        statusText.textContent = 'Uhrzeit ' + time + ' in Feld ' + activeSection + ' eingetragen.';
+        var times = timestamps[activeSection];
+        if (replace) {
+            var index = Number(timeChoice.value);
+            if (!times.length || !Number.isInteger(index) || index < 0 || index >= times.length) return;
+            times[index] = time;
+        } else {
+            times.push(time);
+        }
+        updateTimeControls();
+        statusText.textContent = 'Uhrzeit ' + time + ' in ' + lineLabel(activeSection) + (replace ? ' ersetzt.' : ' angehängt.');
     }
 
     function clearActive() {
         if (!activeSection) return;
         clearCanvas(sources[activeSection]);
         hasInk[activeSection] = false;
-        statusText.textContent = 'Nur Feld ' + activeSection + ' wurde geleert.';
+        timestamps[activeSection] = [];
+        updateTimeControls();
+        statusText.textContent = 'Nur ' + lineLabel(activeSection) + ' wurde geleert.';
     }
 
     function addStyles() {
         var style = element('style');
         style.id = 'tapeStyles';
         style.textContent =
-            '#mainControls.tape-main-controls{grid-template-columns:repeat(3,minmax(0,1fr))}' +
-            '#tapeToggle{white-space:nowrap}' +
+            '#mainControls.tape-main-controls{grid-template-columns:repeat(2,minmax(0,1fr))}' +
+            '#mainControls.tape-main-controls>button{min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.35;padding:12px 8px;min-height:54px}' +
+            '#mainControls #tapeToggle{grid-column:1/-1;min-height:44px}' +
             '#handoverTapeBtn{display:block;width:100%;margin:0 0 8px}' +
             '.tape-overlay[hidden],.tape-view[hidden]{display:none!important}' +
             '.tape-overlay{position:fixed;inset:0;z-index:220;background:rgba(2,4,8,.94);padding:12px;display:flex;align-items:center;justify-content:center}' +
@@ -189,14 +216,20 @@
             '.tape-header h2{margin:0;font-size:1.1rem;color:var(--text,#f1f5f9)}' +
             '.tape-close{margin:0;padding:7px 12px;min-height:40px}' +
             '.tape-help{margin:0;color:var(--muted,#7c8ba1);font-size:.84rem;line-height:1.4}' +
-            '.tape-band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#f8fafc;border:2px solid #cbd5e1;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}' +
-            '.tape-section{position:relative;min-width:0;margin:0;padding:8px 5px 10px;background:transparent;color:#111827;border:0;border-right:2px dashed #94a3b8;border-radius:0;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:6px}' +
-            '.tape-section:last-child{border-right:0}' +
-            '.tape-section:active{transform:none;background:#e2e8f0}' +
-            '.tape-section:focus-visible{outline:3px solid var(--blue,#60a5fa);outline-offset:-3px}' +
-            '.tape-section-label{font-size:1.65rem;line-height:1;font-weight:900;color:#111827;text-align:center}' +
-            '.tape-thumb{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#fff;border:1px solid #cbd5e1;pointer-events:none}' +
-            '.tape-section-filled::after{content:"Notiz";position:absolute;top:5px;right:5px;padding:1px 4px;background:#111827;color:#fff;border-radius:3px;font-size:.58rem}' +
+            '.tape-band{display:flex;flex-direction:column;background:#fff;border:2px solid #cbd5e1;border-radius:6px;overflow:hidden;margin-top:10px}' +
+            '.tape-section{display:grid;grid-template-columns:38px minmax(0,1fr);border-bottom:2px solid #94a3b8}' +
+            '.tape-section:last-child{border-bottom:0}' +
+            '.tape-section-label{display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#111827;border-right:1px solid #94a3b8;background:#f8fafc}' +
+            '.tape-line{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:4px;width:100%;min-width:0;margin:0;padding:2px 6px;background:#fff;color:#111827;border:0;border-bottom:1px solid #cbd5e1;border-radius:0;box-shadow:none;text-align:left;min-height:38px}' +
+            '.tape-line:last-child{border-bottom:0}.tape-line:active{transform:none;background:#f1f5f9}' +
+            '.tape-line:focus-visible{outline:3px solid var(--blue,#60a5fa);outline-offset:-3px}' +
+            '.tape-line-number{font-size:.65rem;color:#64748b}.tape-line-content{min-width:0}' +
+            '.tape-thumb{display:block;width:100%;height:24px;background:#fff;pointer-events:none}' +
+            '.tape-section-filled .tape-thumb{height:42px}' +
+            '.tape-line-times{display:block;color:#111827;font:11px monospace;overflow-wrap:anywhere;line-height:1.3}' +
+            '.tape-editor-times{color:#111827;background:#fff;padding:8px;border-radius:5px;font:14px monospace;overflow-wrap:anywhere}' +
+            '.tape-time-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.tape-time-controls label{grid-column:1/-1;font-size:.8rem;color:var(--text,#f1f5f9)}' +
+            '.tape-time-controls select{width:100%;margin-top:4px;min-height:40px}.tape-time-controls button{margin:0;min-width:0;white-space:normal;padding:8px;font-size:.85rem}' +
             '.tape-atmist{color:var(--muted,#7c8ba1);font-size:.8rem;line-height:1.5}' +
             '.tape-atmist summary{cursor:pointer;color:var(--blue,#60a5fa)}' +
             '.tape-atmist p{margin:7px 0 0}' +
@@ -205,13 +238,49 @@
             '.tape-editor-heading h3{margin:0;color:var(--text,#f1f5f9);font-size:1.05rem}' +
             '.tape-editor-heading span{font-size:.75rem;color:var(--muted,#7c8ba1)}' +
             '.tape-editor-host{background:#fff;border:3px solid #cbd5e1;border-radius:6px;overflow:hidden;line-height:0}' +
-            '.tape-editor-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#fff;touch-action:none;cursor:crosshair}' +
-            '.tape-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
+            '.tape-editor-canvas{display:block;width:100%;height:auto;aspect-ratio:12/5;background:#fff;touch-action:none;cursor:crosshair}' +
+            '.tape-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}' +
             '.tape-controls button{margin:0;min-height:46px;padding:9px}' +
             '.tape-status{min-height:1.4em;margin:0;color:var(--muted,#7c8ba1);font-size:.78rem;line-height:1.4}' +
-            '@media(max-width:560px){.tape-overlay{padding:7px}.tape-panel{max-height:calc(100dvh - 14px);padding:10px;gap:9px}.tape-band{grid-template-columns:repeat(3,minmax(0,1fr))}.tape-section:nth-child(3){border-right:0}.tape-section:nth-child(-n+3){border-bottom:2px dashed #94a3b8}.tape-section-label{font-size:1.4rem}.tape-controls{gap:6px}.tape-controls button{font-size:.85rem;padding:8px 5px}}' +
-            '@media(prefers-reduced-motion:no-preference){.tape-section{transition:background .15s ease}}';
+            '@media(max-width:560px){.tape-overlay{padding:7px}.tape-panel{max-height:calc(100dvh - 14px);padding:10px;gap:9px}.tape-header h2{font-size:.95rem}.tape-editor-canvas{height:40dvh;aspect-ratio:auto}.tape-controls{gap:6px}.tape-controls button{font-size:.85rem;padding:8px 5px}}';
         document.head.appendChild(style);
+    }
+
+    function buildLine(section, number, host) {
+        var key = section + number;
+        var button = element('button', 'tape-line');
+        button.type = 'button';
+        button.id = 'tapeLine' + key;
+        button.setAttribute('aria-label', lineLabel(key) + ' vergrößern');
+        button.appendChild(element('span', 'tape-line-number', String(number)));
+        var content = element('span', 'tape-line-content');
+        var thumbnail = document.createElement('canvas');
+        thumbnail.className = 'tape-thumb';
+        thumbnail.width = 480;
+        thumbnail.height = 200;
+        thumbnail.setAttribute('aria-hidden', 'true');
+        content.appendChild(thumbnail);
+        var times = element('span', 'tape-line-times');
+        content.appendChild(times);
+        button.appendChild(content);
+        button.addEventListener('click', function () { openSection(key); });
+        thumbnails[key] = thumbnail;
+        sectionButtons[key] = button;
+        timeLabels[key] = times;
+        timestamps[key] = [];
+        host.appendChild(button);
+        var source = document.createElement('canvas');
+        source.width = CANVAS_WIDTH;
+        source.height = CANVAS_HEIGHT;
+        source.className = 'tape-editor-canvas';
+        source.id = 'tapeCanvas' + key;
+        source.setAttribute('role', 'img');
+        source.setAttribute('aria-label', 'Freihand-Zeichenfläche ' + lineLabel(key));
+        clearCanvas(source);
+        attachDrawing(source, key);
+        sources[key] = source;
+        hasInk[key] = false;
+        updateThumbnail(key);
     }
 
     function buildOverlay() {
@@ -235,41 +304,22 @@
 
         compactView = element('div', 'tape-view');
         compactView.id = 'tapeCompact';
-        compactView.appendChild(element('p', 'tape-help', 'Abschnitt antippen, mit dem Finger schreiben oder skizzieren und mit „Fertig“ verkleinert übernehmen.'));
+        compactView.appendChild(element('p', 'tape-help', 'Eine Zeile antippen, mit dem Finger schreiben und mit „Fertig“ übernehmen. Zeiten pro Maßnahme anhängen oder gezielt ersetzen.'));
         var band = element('div', 'tape-band');
         band.id = 'tapeBand';
         band.setAttribute('role', 'group');
         band.setAttribute('aria-label', 'xABCDE-Tapeband');
         SECTIONS.forEach(function (section) {
-            var button = element('button', 'tape-section');
-            button.type = 'button';
-            button.id = 'tapeSection' + section;
-            button.dataset.section = section;
-            button.setAttribute('aria-label', section + '-Feld vergrößern');
-            button.appendChild(element('span', 'tape-section-label', section));
-            var thumbnail = document.createElement('canvas');
-            thumbnail.className = 'tape-thumb';
-            thumbnail.width = 240;
-            thumbnail.height = 160;
-            thumbnail.setAttribute('aria-hidden', 'true');
-            button.appendChild(thumbnail);
-            button.addEventListener('click', function () { openSection(section); });
-            thumbnails[section] = thumbnail;
-            sectionButtons[section] = button;
-            band.appendChild(button);
-
-            var source = document.createElement('canvas');
-            source.width = CANVAS_WIDTH;
-            source.height = CANVAS_HEIGHT;
-            source.className = 'tape-editor-canvas';
-            source.id = 'tapeCanvas' + section;
-            source.setAttribute('role', 'img');
-            source.setAttribute('aria-label', 'Freihand-Zeichenfläche ' + section);
-            clearCanvas(source);
-            attachDrawing(source, section);
-            sources[section] = source;
-            hasInk[section] = false;
-            updateThumbnail(section);
+            var group = element('div', 'tape-section');
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', section + '-Abschnitt');
+            group.appendChild(element('span', 'tape-section-label', section));
+            var lines = element('div', 'tape-lines');
+            for (var number = 1; number <= LINES_PER_SECTION; number++) {
+                buildLine(section, number, lines);
+            }
+            group.appendChild(lines);
+            band.appendChild(group);
         });
         compactView.appendChild(band);
         var atmist = element('details', 'tape-atmist');
@@ -296,19 +346,35 @@
         done.addEventListener('click', function () {
             var finished = activeSection;
             showCompact(finished);
-            statusText.textContent = 'Notiz in Feld ' + finished + ' übernommen.';
+            statusText.textContent = 'Notiz in ' + lineLabel(finished) + ' übernommen.';
         });
         var clear = element('button', 'secondary', 'Löschen');
         clear.id = 'tapeClear';
         clear.type = 'button';
         clear.addEventListener('click', clearActive);
-        var stamp = element('button', 'secondary', 'Uhrzeit');
+        editorTimes = element('p', 'tape-editor-times');
+        editorTimes.id = 'tapeEditorTimes';
+        editorView.appendChild(editorTimes);
+        var timeControls = element('div', 'tape-time-controls');
+        var stamp = element('button', 'secondary', 'Uhrzeit anhängen');
         stamp.id = 'tapeStamp';
         stamp.type = 'button';
-        stamp.addEventListener('click', stampTime);
+        stamp.addEventListener('click', function () { stampTime(false); });
+        var replace = element('button', 'secondary', 'Zeitstempel ersetzen');
+        replace.id = 'tapeReplaceTime';
+        replace.type = 'button';
+        replace.addEventListener('click', function () { stampTime(true); });
+        var choiceLabel = element('label', '', 'Zeitstempel zum Ersetzen');
+        timeChoice = element('select');
+        timeChoice.id = 'tapeTimeChoice';
+        choiceLabel.htmlFor = timeChoice.id;
+        choiceLabel.appendChild(timeChoice);
+        timeControls.appendChild(stamp);
+        timeControls.appendChild(replace);
+        timeControls.appendChild(choiceLabel);
+        editorView.appendChild(timeControls);
         controls.appendChild(done);
         controls.appendChild(clear);
-        controls.appendChild(stamp);
         editorView.appendChild(controls);
         panel.appendChild(editorView);
 
