@@ -21,6 +21,6 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Regeln testen und unveränderte Audio-/Timer-/Radialispulsfunktionen prüfen.
 
 # v1.9.5 – Atemzählung B
-- [ ] Freie Atemzählung mit Animation, Zeitbuttons und sauberem Stopp ergänzen.
-- [ ] Abschluss und genannte Frequenz übernehmen; Stillstand berücksichtigen.
-- [ ] Beide Kopien synchronisieren und gezielt testen.
+- [x] Freie Atemzählung mit Animation, Zeitbuttons und sauberem Stopp ergänzen.
+- [x] Abschluss und genannte Frequenz übernehmen; Stillstand berücksichtigen.
+- [x] Beide Kopien synchronisieren und gezielt testen.

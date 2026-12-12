@@ -1357,7 +1357,7 @@ function playBreathingAudio(rrPerMin, soundType) {
     rrTick = setInterval(function() {
         if (mode !== "active" || currentScenario !== rrScenario) { stopBreathingCount(null, true); return; }
         var rate = getCountingRR();
-        if (rate !== expectedRR) { var deadline = rrDeadline; playBreathingAudio(rate, soundType); rrDeadline = deadline; return; }
+        if (rate !== expectedRR) { var deadline = rrDeadline, startedAt = rrStartedAt; playBreathingAudio(rate, soundType); rrDeadline = deadline; rrStartedAt = startedAt; return; }
         document.getElementById('rrCountElapsed').textContent = Math.floor((Date.now() - rrStartedAt) / 1000) + " s";
         if (rrDeadline) {
             var remaining = Math.max(0, Math.ceil((rrDeadline - Date.now()) / 1000));
@@ -1782,7 +1782,8 @@ function processCommand(cmd, confidence) {
         var rrFinished = /\bich habe\b.*\b(?:fertig )?gezaehlt\b/.test(clean);
         var rrValue = clean.match(/\batemfrequenz\s+(\d+)\b/) ||
             clean.match(/\bich habe\s+(?:fertig\s+)?(\d+)\s+(?:atemzuege\s+)?gezaehlt\b/) ||
-            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/);
+            clean.match(/^(\d+)(?:\s+(?:pro minute|atemzuege))?$/) ||
+            (rrFinished && clean.match(/(\d+)/));
         if (rrFinished || rrValue) {
             stopBreathingCount(rrValue ? parseInt(rrValue[1], 10) : null);
             return;
@@ -1964,7 +1965,8 @@ function processCommand(cmd, confidence) {
         return;
     }
     if (hasAny(clean, ["atemfrequenz", "atemzuege"]) ||
-        (hasAny(clean, ["auszaehlen", "zaehle", "zaehlen"]) && hasAny(clean, ["atmung", "atem"]) && clean.indexOf("puls") === -1)) {
+        (clean.indexOf("auszaehlen") !== -1 && clean.indexOf("puls") === -1) ||
+        (hasAny(clean, ["zaehle", "zaehlen"]) && hasAny(clean, ["atmung", "atem"]) && clean.indexOf("puls") === -1)) {
         expectedRR = getCountingRR();
         addLog("Starte freie Atemzählung...", "buddy");
         playBreathingAudio(expectedRR, currentScenario.breathSoundType || "normal");
