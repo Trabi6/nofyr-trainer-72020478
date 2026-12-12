@@ -1,15 +1,15 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.11";
+var NOFYR_VERSION = "v1.9.12";
 var NOFYR_CHANGES = [
-    "Weißes Tapeband mit X, A, B, C, D, E und Tap-to-Zoom-Freihandnotizen",
-    "Fertig-, Löschen- und Uhrzeit-Funktionen sowie direkter Tapeband-Zugriff bei der RTW-Übergabe"
+    "Vertikales xABCDE-Tapeband mit drei einzeln anwählbaren Zeilen pro Buchstabe",
+    "Zeitstempel pro Zeile anhängen oder gezielt ersetzen; Tape-Kachel unter breiten Übergabe-Buttons"
 ];
 var NOFYR_TESTSTAND = [
     { title: "Bisherige Änderungen ab v1.9", items: [
         "v1.9-Baseline: Saubere Ausgangsbasis mit bestehendem Einsatzablauf, Timer, Funk, Spracherkennung und Szenarien.",
         "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1): 10s/15s/30s-Buttons, Stopp-Option, vergrößerte Thorax-Animation im B-Bereich sowie priorisierter Sprach-Abbruch und Zahlenübernahme („Ich habe … gezählt“).",
         "Bereich A – Manueller Abschluss (Mini-Prompt 2): Button „A unter Kontrolle“ in der Taschenkarte inkl. akustischer Buddy-Bestätigung (im Testbetrieb).",
-        "Weißes Tapeband: xABCDE-Vorbeschriftung, Tap-to-Zoom-Fingerzeichnung ohne OCR sowie Einblendung bei der RTW-Übergabe.",
+        "Weißes Tapeband: vertikale xABCDE-Vorlage mit drei einzelnen Zeilen pro Buchstabe, Tap-to-Zoom-Fingerzeichnung ohne OCR, anhängbaren/ersetzbaren Zeitstempeln und direktem RTW-Zugriff.",
         "Changelog & Teststand-Info: Übersichtliche Historie und Fokus für Tester."
     ] },
     { title: "Aktueller Fokus für Tester", items: [
