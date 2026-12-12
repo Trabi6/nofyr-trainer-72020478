@@ -1,9 +1,8 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.6";
+var NOFYR_VERSION = "v1.9.7";
 var NOFYR_CHANGES = [
-    "Abschluss- und Zählkommandos haben Vorrang vor einem Neustart der Atemzählung",
-    "Zählwerte mit Zwischenwörtern wie „Atemzüge pro Minute“ werden zuverlässig übernommen",
-    "Deutlich größere Brustkorb-Animation direkt im B-Untersuchungsbereich"
+    "Manueller Button „A unter Kontrolle“ direkt im A-Untersuchungsbereich",
+    "Gleicher Statuswechsel und gleiche Buddy-Bestätigung wie beim Sprachbefehl"
 ];
 (function () {
     function init() {

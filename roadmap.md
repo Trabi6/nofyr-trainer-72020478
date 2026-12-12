@@ -29,3 +29,8 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 - [x] Abschluss- und Zählkommandos vor einem Neustart auswerten und mit Zwischenwörtern testen.
 - [x] Brustkorb-Animation vergrößern und im B-Untersuchungsbereich platzieren.
 - [x] Beide App-Kopien synchronisieren und unveränderte Abläufe sowie Bedienung prüfen.
+
+# v1.9.7 – Manueller A-Abschluss
+- [x] Button ausschließlich in der A-Box ergänzen und vorhandenen Sprachpfad verwenden.
+- [x] Beide App-Kopien und Versionsanzeige synchronisieren.
+- [ ] Status, Buddy-Bestätigung und Atemwegssperre testen; unveränderte Abläufe prüfen.
