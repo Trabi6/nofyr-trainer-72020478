@@ -1,25 +1,23 @@
 /* Zentrale Versionsangabe – bei jeder Änderung hier Version und Stichpunkte anpassen. */
-var NOFYR_VERSION = "v1.9.9";
+var NOFYR_VERSION = "v1.9.10";
 var NOFYR_CHANGES = [
-    "Changelog / Teststand dezent in den Footer verschoben",
-    "Chronologische Meilensteine seit der v1.9-Baseline und aktueller Testerfokus ergänzt"
+    "Changelog als kompakte Gesamtübersicht mit drei klar getrennten Blöcken strukturiert",
+    "Fahrplan mit weißem Tapeband, Bugfixes, Szenario-Varianten und Offline-Fähigkeit ergänzt"
 ];
 var NOFYR_TESTSTAND = [
-    { title: "v1.9-Baseline", items: [
-        "Stabile Ausgangsbasis für Einsatzablauf, Spracherkennung, Funk und Szenarien."
-    ] },
-    { title: "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1)", items: [
-        "Geführtes Auszählen mit 10s / 15s / 30s-Buttons und Stopp-Option.",
-        "Vergrößerte Brustkorb-Animation direkt im B-Untersuchungsbereich.",
-        "Priorisierter Sprach-Abbruch und Zahlenübernahme: „Ich habe … gezählt“ beendet die Zählung ohne Neustart."
-    ] },
-    { title: "Bereich A – Manueller Abschluss (Mini-Prompt 2)", items: [
-        "Direkter Button „A unter Kontrolle“ in der Taschenkarte inklusive akustischer Buddy-Bestätigung – im Testbetrieb."
+    { title: "Bisherige Änderungen ab v1.9", items: [
+        "v1.9-Baseline: Saubere Ausgangsbasis mit bestehendem Einsatzablauf, Timer, Funk, Spracherkennung und Szenarien.",
+        "Bereich B – Atemfrequenz-Zählung (Mini-Prompt 1): 10s/15s/30s-Buttons, Stopp-Option, vergrößerte Thorax-Animation im B-Bereich sowie priorisierter Sprach-Abbruch und Zahlenübernahme („Ich habe … gezählt“).",
+        "Bereich A – Manueller Abschluss (Mini-Prompt 2): Button „A unter Kontrolle“ in der Taschenkarte inkl. akustischer Buddy-Bestätigung (im Testbetrieb).",
+        "Changelog & Teststand-Info: Übersichtliche Historie und Fokus für Tester."
     ] },
     { title: "Aktueller Fokus für Tester", items: [
-        "Spracherkennung mit und ohne Headset prüfen: Werden Befehle und gezählte Atemfrequenzen richtig erkannt?",
-        "Funkdisziplin prüfen: kurze, klare Befehle, Buddy ausreden lassen und Funkpause / Weiter funken testen.",
-        "Szenarien prüfen: Zufallsmodus und gezielte Fallauswahl mit unterschiedlichen Befunden durchspielen."
+        "Atemzählung in Bereich B und „A unter Kontrolle“-Button im Praxistest prüfen.",
+        "Weiterhin im Blick: Spracherkennung (mit/ohne Headset), Funkdisziplin und Szenarien."
+    ] },
+    { title: "Fahrplan / Nächste Schritte", items: [
+        "Digitales weißes Tapeband (xABCDE-Vorbeschriftung, Tap-to-Zoom-Fingerzeichnung ohne OCR, Einblendung bei der RTW-Übergabe).",
+        "Weitere Bugfixes, Szenario-Varianten und Offline-Fähigkeit (PWA)."
     ] }
 ];
 (function () {

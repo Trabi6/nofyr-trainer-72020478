@@ -42,3 +42,7 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 # v1.9.9 – Footer-Changelog
 - [x] Changelog-Button in den Footer verschieben und chronologische Meilensteine ergänzen.
 - [x] Beide Kopien synchronisiert; Footer, chronologische Inhalte und Schließen auf Desktop/Smartphone geprüft; 50 Tests bestanden, geschützte Dateien unverändert.
+
+# v1.9.10 – Changelog-Gesamtübersicht
+- [x] Drei Textblöcke für bisherige Änderungen, Testerfokus und Fahrplan in beiden Kopien ergänzen.
+- [x] Darstellung auf Desktop/Smartphone geprüft; 50 Tests bestanden, geschützte Dateien unverändert.
