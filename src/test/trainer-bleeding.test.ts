@@ -14,7 +14,7 @@ function trainer() {
   vm.runInContext(runtime.slice(runtime.indexOf('function parseCirculationMetrics()'), runtime.indexOf('function extractSamplerPart(')), context);
   vm.runInContext(runtime.slice(runtime.indexOf('function processCommand('), runtime.indexOf('function triggerHandoverMode(')), context);
   vm.runInContext(`var replies = []; speak = function(text) { replies.push(text); };
-    var waitingForRRCount = false, waitingForHRCount = false, isWorse = false,
+    var rrCounting = false, waitingForRRCount = false, waitingForHRCount = false, isWorse = false,
       isReanimation = false, cprPerformer = 'none';`, context);
   return (code: string) => vm.runInContext(code, context);
 }
