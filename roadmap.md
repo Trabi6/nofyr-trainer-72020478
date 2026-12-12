@@ -41,4 +41,4 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 
 # v1.9.9 – Footer-Changelog
 - [x] Changelog-Button in den Footer verschieben und chronologische Meilensteine ergänzen.
-- [ ] Beide Kopien synchronisieren und Position, Inhalt sowie unveränderte Trainer-Dateien prüfen.
+- [x] Beide Kopien synchronisiert; Footer, chronologische Inhalte und Schließen auf Desktop/Smartphone geprüft; 50 Tests bestanden, geschützte Dateien unverändert.
