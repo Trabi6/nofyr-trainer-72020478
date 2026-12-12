@@ -1,0 +1,136 @@
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const source = readFileSync('public/trainer/tape.js', 'utf8');
+type Call = { name: string; args: unknown[] };
+type MockContext = CanvasRenderingContext2D & { calls: Call[] };
+const contexts = new WeakMap<HTMLCanvasElement, MockContext>();
+
+function contextFor(canvas: HTMLCanvasElement): MockContext {
+  const existing = contexts.get(canvas);
+  if (existing) return existing;
+  const calls: Call[] = [];
+  const record = (name: string) => (...args: unknown[]) => { calls.push({ name, args }); };
+  const context = {
+    canvas,
+    calls,
+    fillStyle: '#ffffff',
+    strokeStyle: '#111111',
+    lineWidth: 1,
+    lineCap: 'butt',
+    lineJoin: 'miter',
+    font: '',
+    textBaseline: 'alphabetic',
+    fillRect: record('fillRect'),
+    drawImage: record('drawImage'),
+    beginPath: record('beginPath'),
+    arc: record('arc'),
+    fill: record('fill'),
+    moveTo: record('moveTo'),
+    lineTo: record('lineTo'),
+    stroke: record('stroke'),
+    fillText: record('fillText'),
+  } as unknown as MockContext;
+  contexts.set(canvas, context);
+  return context;
+}
+
+function boot() {
+  document.body.innerHTML = `
+    <div class="btn-grid" id="mainControls"></div>
+    <div id="handoverCard"><div id="handoverLiveText"></div></div>`;
+  new Function('window', 'document', source)(window, document);
+  document.dispatchEvent(new Event('DOMContentLoaded'));
+}
+
+function click(id: string) {
+  const control = document.getElementById(id);
+  if (!control) throw new Error(`Missing ${id}`);
+  control.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+}
+
+function calls(id: string, name: string) {
+  const canvas = document.getElementById(id) as HTMLCanvasElement | null;
+  if (!canvas) throw new Error(`Missing ${id}`);
+  return contextFor(canvas).calls.filter(call => call.name === name);
+}
+
+beforeEach(() => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+    return contextFor(this);
+  });
+  boot();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+  document.body.innerHTML = '';
+  document.head.querySelectorAll('#tapeStyles').forEach(style => style.remove());
+});
+
+describe('isolated white tape overlay', () => {
+  it('offers exactly six prelabelled xABCDE drawing sections', () => {
+    expect(document.querySelectorAll('#tapeBand .tape-section')).toHaveLength(6);
+    expect([...document.querySelectorAll('.tape-section-label')].map(node => node.textContent)).toEqual(['X', 'A', 'B', 'C', 'D', 'E']);
+    click('tapeToggle');
+    expect(document.getElementById('tapeOverlay')).not.toHaveAttribute('hidden');
+    expect(document.getElementById('tapeToggle')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('copies the active freehand note into its compact preview on Done', () => {
+    click('tapeToggle');
+    click('tapeSectionX');
+    const canvas = document.getElementById('tapeCanvasX') as HTMLCanvasElement;
+    canvas.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 20, clientY: 20 }));
+    canvas.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 80, clientY: 60 }));
+    canvas.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 80, clientY: 60 }));
+    click('tapeDone');
+    expect(document.getElementById('tapeEditor')).toHaveAttribute('hidden');
+    expect(calls('tapeCanvasX', 'stroke')).toHaveLength(1);
+    const thumbnail = document.querySelector('#tapeSectionX canvas') as HTMLCanvasElement;
+    expect(contextFor(thumbnail).calls.some(call => call.name === 'drawImage' && call.args[0] === canvas)).toBe(true);
+  });
+
+  it('clears only the currently opened section', () => {
+    click('tapeToggle');
+    click('tapeSectionX');
+    click('tapeStamp');
+    click('tapeDone');
+    click('tapeSectionA');
+    click('tapeStamp');
+    const xClears = calls('tapeCanvasX', 'fillRect').length;
+    click('tapeClear');
+    expect(calls('tapeCanvasX', 'fillRect')).toHaveLength(xClears);
+    expect(calls('tapeCanvasA', 'fillRect').length).toBeGreaterThan(1);
+    expect(document.getElementById('tapeStatus')?.textContent).toBe('Nur Feld A wurde geleert.');
+  });
+
+  it('stamps the current local time as a compact canvas hint', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 12, 8, 1, 5));
+    click('tapeToggle');
+    click('tapeSectionC');
+    click('tapeStamp');
+    const now = new Date();
+    const expected = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    expect(calls('tapeCanvasC', 'fillText').some(call => call.args[0] === expected)).toBe(true);
+  });
+
+  it('opens directly from RTW handover without calling trainer controls', () => {
+    const processCommand = vi.fn();
+    const speak = vi.fn();
+    Object.assign(window, { processCommand, speak });
+    click('handoverTapeBtn');
+    expect(document.getElementById('tapeOverlay')).not.toHaveAttribute('hidden');
+    expect(document.querySelector('.tape-atmist')?.textContent).toContain('ATMIST');
+    expect(processCommand).not.toHaveBeenCalled();
+    expect(speak).not.toHaveBeenCalled();
+  });
+});
+
+describe.each(['public/trainer/index.html', 'index.html'])('tape integration in %s', path => {
+  it('loads the standalone tape module', () => {
+    expect(readFileSync(path, 'utf8')).toContain('<script src="tape.js"></script>');
+  });
+});
