@@ -38,3 +38,7 @@ Real-device voice, audible output, wake-lock, and actual home-screen installatio
 # v1.9.8 – Changelog / Teststand
 - [x] Kompakten Button mit Teststand, Funktionen in Erprobung und Testerfokus ergänzen.
 - [x] Versionskopien synchronisieren; Panel in beiden Ansichten auf Desktop und Smartphone geprüft, 50 Tests bestanden und geschützte Dateien unverändert.
+
+# v1.9.9 – Footer-Changelog
+- [x] Changelog-Button in den Footer verschieben und chronologische Meilensteine ergänzen.
+- [ ] Beide Kopien synchronisieren und Position, Inhalt sowie unveränderte Trainer-Dateien prüfen.
